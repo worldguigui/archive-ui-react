@@ -13,8 +13,8 @@
 ## 2. 边界
 
 - 不做业务校验、不生成错误文案；只消费 `invalid`。
-- 不内置清除按钮；需要清除时由调用方在 `endAdornment` 中放 IconButton，并自行更新值。
-- 不内置密码显隐切换；可由调用方用 adornment 组合。
+- 不内置清除按钮；需要清除时由调用方在 `suffix` 中放 IconButton，并自行更新值。
+- 不内置密码显隐切换；可由调用方用 `prefix` / `suffix` 组合。
 - 不做富文本、掩码、自动完成逻辑；原生 `autoComplete` 等属性透传。
 - 不允许 `type="number"`：数值输入使用 NumberInput，避免两套数值语义。
 
@@ -26,8 +26,8 @@
 | `size` | `Size` | `'md'` | 控件高度 32/40/48 |
 | `invalid` | `boolean` | `false` | 映射 `aria-invalid`；不执行校验 |
 | `fullWidth` | `boolean` | `false` | 占满容器 |
-| `startAdornment` | `ReactNode` | — | 前置装饰（图标、前缀） |
-| `endAdornment` | `ReactNode` | — | 后置装饰（图标、单位、操作） |
+| `prefix` | `ReactNode` | — | 前置装饰（图标、短前缀） |
+| `suffix` | `ReactNode` | — | 后置装饰（图标、单位、操作） |
 | `value` / `defaultValue` | `string` | — | 原生受控/非受控 |
 | `onChange` | `ChangeEventHandler<HTMLInputElement>` | — | 原生 change |
 
@@ -43,8 +43,8 @@ export interface InputProps
   size?: Size;
   invalid?: boolean;
   fullWidth?: boolean;
-  startAdornment?: ReactNode;
-  endAdornment?: ReactNode;
+  prefix?: ReactNode;
+  suffix?: ReactNode;
   value?: string;
   defaultValue?: string;
   onChange?: ChangeEventHandler<HTMLInputElement>;
@@ -72,14 +72,15 @@ export interface InputProps
 - 高度按 size；表面等级 0–1，无 paper/film 纹理；边框 hairline。
 - 文字使用 UI 字体；等宽编号可由调用方使用 className/numeric 字体。
 - 装饰槽不改变输入区域最小宽度；图标 `aria-hidden`；可点击装饰必须是真实的按钮并自行处理焦点。
-- 错误态使用 danger 色（Token 缺口）；焦点环使用 border-lit + glow。
+- 错误态使用 `--au-color-status-danger-*`（色值待确认）；焦点环使用 `--au-color-focus-ring`。
 - `fullWidth` 只影响宽度，不改变高度。
 
 ## 7. 组合与扩展
 
 - 与 FormField 组合获得标签、描述与错误关联；单独使用时调用方负责 `<label>`。
-- `startAdornment` / `endAdornment` 适合图标与短单位；复杂操作建议外置。
-- 不提供 `prefix` / `suffix` 字符串 prop（与原生 RDFa 冲突且表达力弱）。
+- `prefix` / `suffix` 适合图标与短单位；复杂操作建议外置。
+- 已 `Omit` 原生 RDFa 的 `prefix` 字符串属性，改为 ReactNode；`suffix` 无原生冲突。
+- 图标遵循 Q13：`1em`、`currentColor`、默认 `aria-hidden`。
 
 ## 8. 无障碍
 
@@ -94,7 +95,7 @@ export interface InputProps
 
 ```tsx
 <Input placeholder="档案编号" />
-<Input startAdornment={<SearchIcon aria-hidden />} placeholder="检索卷宗" />
+<Input prefix={<SearchIcon aria-hidden />} placeholder="检索卷宗" />
 <Input size="sm" invalid aria-describedby="id-error" />
 <FormField id="email" invalid={!!error}>
   <FormField.Label>联系邮箱</FormField.Label>

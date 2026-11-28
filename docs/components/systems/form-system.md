@@ -7,7 +7,7 @@
 | 类别 | 组件 | 状态模型 | 事件 |
 | --- | --- | --- | --- |
 | 原生控件型 | Input、Textarea、Checkbox、Switch | 原生 `value` / `checked` | 原生 `onChange(event)` |
-| 原生控件型（分组） | Radio（由 RadioGroup 管理） | `checked` 由 Group context 提供 | RadioGroup 内部处理原生 change，公开 `onValueChange` |
+| 原生控件型（分组） | RadioGroupItem（由 RadioGroup 管理） | `checked` 由 Group context 提供 | RadioGroup 内部处理原生 change，公开 `onValueChange` |
 | 抽象控件型 | Select、NumberInput、Slider、DatePicker、RadioGroup | 受控值 + 非受控初值 | `onValueChange(next)` |
 
 选择依据：直接包裹 `input`/`textarea` 的控件保留原生事件，保证 react-hook-form 等表单库、浏览器自动填充与原生校验可用；值类型与 DOM 不一致或没有单一原生宿主的控件使用 `onValueChange`。
@@ -30,9 +30,9 @@ interface FormControlBase {
 
 - `invalid` 是**展示状态**，不是校验器。组件不判断值是否合法，也不生成错误文案。
 - `required` 只表达必填语义与原生属性；是否显示星号由 FormField / 调用方决定。
-- `readOnly` 仅在原生支持且语义合理时出现：Input、Textarea。Checkbox/Radio/Switch 不提供。
+- `readOnly` 仅在原生支持且语义合理时出现：Input、Textarea。Checkbox/RadioGroupItem/Switch 不提供。
 - `size` 不适用于 Input 的原生数值 `size`；Input 必须 `Omit` 原生 `size`。
-- 共用样式使用组件级 CSS 变量实现，不新增全局 Token；禁用/错误色依赖 §7 的 Token 缺口。
+- 共用样式使用组件级 CSS 变量实现；禁用/错误/焦点色使用 `tokens.md` 中已确认的 Token（具体状态色值待视觉批准）。
 
 ## 3. 标签、描述与错误的关联
 
@@ -53,40 +53,48 @@ interface FormControlBase {
 - `FormField.Control` 使用内部 Slot（`cloneElement`）向唯一子元素注入 `id`、`aria-labelledby`、`aria-describedby`、`aria-invalid`、`required`；不覆盖调用方显式传入的同名值。`aria-labelledby` 是为了让 Slider 等非 labelable 控件也能获得名称。
 - `FormField.Label` 的 `htmlFor` 指向 `controlId`，并带有 `labelId` 供 `aria-labelledby` 使用。
 - `aria-describedby` 同时包含描述与错误（若存在），保证屏幕阅读器能听到辅助信息。
-- `FormField.Error` 使用 `role="alert"`（或 `aria-live="polite"`）并在 `invalid` 为真时渲染；错误消失后不再播报。
+- `FormField.Error` 使用 `role="alert"`（或 `aria-live="polite"`）；错误消失后不再播报。
+- `invalid` 判定：显式 `invalid` prop 优先；未提供时，如果存在非空的 `FormField.Error` 直接子元素，则推断为 invalid（Q11 决策）。该规则只检查直接子元素，嵌套包装器不在推断范围内。
 - 没有 FormField 时，调用方必须自行提供 `<label>` 或 `aria-label`、`aria-describedby`、`aria-invalid`。
 
 不采用 render prop 作为主 API：它会把关联责任推给每个调用点，且与 React 习惯不符。不采用“自动查找第一个 input”的 DOM 查询方案：它对复合控件与 SSR 不可靠。
 
-### 3.1 Checkbox / Radio 的标签
+### 3.1 Checkbox / RadioGroupItem 的标签
 
-Checkbox、Radio、Switch 的根是 `<label>`，`children` 作为可见标签；组件内部 `<input>` 接收 `id`、`name`、`value` 与原生事件。FormField 可用于整组说明，但单个选项必须有自己的可见文本。
+Checkbox、RadioGroupItem、Switch 的根是 `<label>`，`children` 作为可见标签；组件内部 `<input>` 接收 `id`、`name`、`value` 与原生事件。FormField 可用于整组说明，但单个选项必须有自己的可见文本。
 
-RadioGroup 使用 `<fieldset>` + `legend`（或 `aria-label`）承担组标签；每个 Radio 的 `children` 承担选项标签。
+RadioGroup 使用 `<fieldset>` + `legend` 承担组标签；`legend` 是 RadioGroup 的一个 prop，不单独公开 Legend 子组件。每个 RadioGroupItem 的 `children` 承担选项标签。若用 FormField 包裹 RadioGroup，则 FormField.Label 与 `legend` 二选一，避免重复组名。
 
 ## 4. 分组与选中
 
-### 4.1 RadioGroup（建议新增公开子组件）
+### 4.1 RadioGroup / RadioGroupItem（Q6 已确认）
 
-Radio 单独存在没有完整语义。RadioGroup 统一管理：
+独立 `Radio` 不再公开；公开 `RadioGroup` 与 `RadioGroupItem`。RadioGroup 统一管理：
 
 ```ts
 interface RadioGroupProps {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
-  name: string;                 // 必填，保证原生单选分组
+  name?: string;                // 可选；未提供时内部生成，表单提交需显式提供
   required?: boolean;
   disabled?: boolean;
   invalid?: boolean;
   size?: Size;
   orientation?: Orientation;
   legend?: ReactNode;           // 或由调用方传 aria-label
-  children: ReactNode;          // Radio 子项
+  children: ReactNode;          // RadioGroupItem 子项
+}
+
+interface RadioGroupItemProps {
+  value: string;                // 必填，组内唯一
+  children?: ReactNode;         // 可见标签
+  disabled?: boolean;
+  id?: string;
 }
 ```
 
-Radio 从 context 读取 `name`、`checked`、`disabled`、`size`、`invalid`，不重复接收 `checked` / `onChange`。该组件是“新增正式组件”，需确认；若不允许新增，则 Radio 必须要求调用方手写 `<input type="radio" name>`，不建议。
+RadioGroupItem 从 context 读取 `name`、`checked`、`disabled`、`size`、`invalid`、`required`，不重复接收 `checked` / `onChange` / `name`。脱离 RadioGroup 使用时开发环境警告，生产行为不保证。该决策已确认，不再需要维护者批准。
 
 ### 4.2 Checkbox 分组
 
@@ -100,7 +108,7 @@ V1 不新增 `CheckboxGroup`。多选组使用原生 `<fieldset>` + 多个 Check
 | --- | --- | --- | --- |
 | Input / Textarea | `string` | `''` | 原生受控 |
 | Checkbox | `boolean` | `false` | 原生 `checked` |
-| RadioGroup | `string` | `undefined` | 必填 `name` |
+| RadioGroup | `string` | `undefined` | `name` 可选；表单提交时需显式提供 |
 | Switch | `boolean` | `false` | 原生 checkbox + `role="switch"` |
 | Select | `string \| null` | `null` | 选项值必须唯一；`null` 表示未选 |
 | NumberInput | `number \| null` | `null` | 空输入合法；失焦按 `clampOnBlur` 处理 |
@@ -169,26 +177,26 @@ interface SelectOption {
 - 表单控件使用 **UI 无衬线字体**，不得继承 `base.css` 的 editorial 字体。
 - 输入表面采用 `plain` 材质等级 0–1；不使用 paper/film 纹理，避免干扰输入。
 - 高度：`sm` 32 / `md` 40 / `lg` 48（建议值）。
-- 边框：默认 `--au-color-border-subtle`；hover `--au-color-border-metal`；focus-visible `--au-color-border-lit` + glow；invalid 需 danger Token（缺口见 §9）。
+- 边框：默认 `--au-color-border-subtle`；hover `--au-color-border-metal`；focus-visible `--au-color-focus-ring`；invalid 使用 `--au-color-status-danger-*`（值待确认）。
 - 禁用态：降低对比度、去除 glow、光标 `not-allowed`；不得仅靠 `opacity` 导致文字不可读。
 - 必填标记与可选标记的文案由 FormField 提供，组件不硬编码中英文。
 
-## 9. Token 缺口
+## 9. Token 状态
 
-以下缺口会直接影响 M2：
+Q2/Q3 已确认新增以下 Token（规范见 `tokens.md`，尚未写入 CSS）：
 
-1. `--au-color-feedback-danger`（及背景/边框派生）用于 invalid。
+1. `--au-color-status-danger-{text|bg|border}` 用于 invalid；具体色值待视觉确认。
 2. `--au-color-text-disabled` / `--au-color-bg-disabled` / `--au-color-border-disabled`。
-3. `--au-color-focus-ring` 或明确的 focus ring 组合（当前只能用 border-lit + glow 组合）。
-4. 控件高度/内边距 Token：可先使用组件局部变量，但需确认是否纳入全局 Token。
-5. DatePicker 的日历网格尺寸、星期标题样式尚未在视觉规范中定义。
+3. `--au-color-focus-ring` / `--au-focus-ring-width` / `--au-focus-ring-offset`。
+4. 控件高度/内边距仍使用组件局部变量；是否纳入全局 Token 暂不决定。
+5. DatePicker 的日历网格尺寸、星期标题样式仍需视觉校准。
 
-在缺口补齐前，M2 可以先实现视觉中性版本；`invalid` 的最终配色不得用 accent 代替并宣称完成。
+在状态色值批准前，不得发布带 success/warning/danger/info 的最终视觉；`invalid` 不得用 accent 冒充 danger 并宣称完成。
 
 ## 10. 测试要求
 
 - 原生控件：标签关联、`aria-invalid`、必填、禁用、受控/非受控、清除/重置。
-- RadioGroup：方向键切换、roving tabindex、表单提交值。
+- RadioGroup / RadioGroupItem：方向键切换、roving tabindex、表单提交值、脱离 Group 警告。
 - Select / DatePicker：打开/关闭、Escape、外部点击、焦点恢复、键盘选择、隐藏 input 提交值。
 - NumberInput：非法输入、空值、边界钳制、步进按钮标签。
 - Slider：方向键/Home/End、`aria-valuetext`、`onValueCommit` 时机。

@@ -6,11 +6,11 @@
 ## 1. 结论先行
 
 1. 所有浮层共享**一套内部浮层基础设施**，不各自实现定位、Portal、外部点击与焦点。
-2. 现阶段不引入第三方 Headless Primitive；但**完整实现前必须做一次依赖决策**。推荐优先评估 `@floating-ui/react`（仅定位与 dismiss）或 Radix Primitives 的对应模块；生产依赖需维护者批准。
+2. Q1 已确认：定位使用 `@floating-ui/react`；Portal、DismissableLayer、FocusScope、LayerStack、键盘与菜单逻辑仍由本项目封装。不把 Floating UI 当成完整浮层组件库，也不引入其视觉体系。
 3. Tooltip、Popover、DropdownMenu、ContextMenu、Select、DatePicker 共用定位与层叠能力，但**语义与键盘模型各自独立**，不能互相替代。
 4. 浮层状态统一使用 `open` / `defaultOpen` / `onOpenChange`；受控时不自行关闭。
 5. Portal 默认挂载到 `document.body`；通过 `portalContainer` 支持 Shadow DOM / iframe / 测试容器；SSR 首次渲染不挂载 Portal。
-6. z-index、遮罩、动效时长目前没有完整 Token；在补齐前不得硬编码分散的层级数字。
+6. z-index、遮罩、动效时长使用 `tokens.md` 的 Token（Q3 已确认）；在 Token 落地前不得硬编码分散的层级数字。
 
 ## 2. 内部基础设施（非公开 API）
 
@@ -22,7 +22,7 @@
 | `FocusScope` | 模态焦点陷阱、初始焦点、焦点恢复 | 否 |
 | `LayerStack` | 嵌套浮层层级、顶层判定、滚动锁计数 | 否 |
 | `Presence` | 退出动画期间保持挂载 | 否 |
-| `RovingFocus` | Tabs / Menu / Tree / RadioGroup 的方向键与 tabindex | 否 |
+| `RovingFocus` | Tabs / Menu / Tree 的方向键与 tabindex；RadioGroup 使用原生 radio 键盘语义，不套用 RovingFocus | 否 |
 | `Typeahead` | Select / Menu / Tree 的字符搜索 | 否 |
 
 公共组件只使用这些能力的公开 Props，不暴露其内部实现。内部基础设施没有独立 npm 子路径。
@@ -70,7 +70,7 @@ interface OverlayStateProps {
 1. 默认 `document.body`；`portalContainer` 可传 `null` 表示当前父节点（测试/受限环境），但生产不推荐。
 2. 首次客户端挂载后才创建 Portal；服务端渲染不输出浮层内容。
 3. 浮层内容必须位于触发元素的层叠上下文之外；触发元素若创建了 `transform`/`filter` 上下文，调用方应使用 `portalContainer` 指定容器。
-4. z-index 由内部层级栈分配，不暴露 `zIndex` prop。当前没有 `--au-z-*` Token，实施前需新增。
+4. z-index 由内部层级栈分配，不暴露 `zIndex` prop；基础层级使用 `--au-z-dropdown/modal/toast/tooltip`（见 `tokens.md`），嵌套由 LayerStack 递增。
 5. 嵌套浮层：子层高于父层；Escape 只关闭最顶层；外部点击关闭命中的层及其后代，祖先按自身边界独立判断。
 6. 模态 Dialog 打开时锁定 body 滚动，使用引用计数，支持多个模态嵌套；Toast 不锁滚动。
 7. **NavigationMenu 例外**：V1 的导航浮层采用本地定位，不使用 Portal，以保持 Tab 顺序和 `<nav>` 结构；若页面 `overflow` 裁切，由调用方调整容器。未来若改为 Portal，必须重新验证焦点顺序。
@@ -131,7 +131,7 @@ interface OverlayStateProps {
 - 浮层表面采用 `plain` 材质等级 0–1 或专用表面；不在浮层里叠加 paper/film 的强纹理，避免正文可读性下降。档案馆藏语境可用 paper 作为 Dialog 可选预设，但 V1 不开放 `material`，待视觉验证。
 - 阴影使用 `--au-shadow-deep`；边框 hairline + `--au-color-border-metal`。
 - 遮罩使用 `--au-color-overlay`；不使用纯黑不透明遮罩。
-- 动效使用 `--au-transition-base`；当前缺少专用 enter/exit 时长 Token，实施前需补齐或只用 base。
+- 动效使用 `--au-duration-fast/base/slow` 与 `--au-ease-standard/out`（见 `tokens.md`）；保留 `--au-transition-base` 兼容现有样式。
 - 必须尊重 `prefers-reduced-motion`；关闭位移/缩放，仅保留即时显示。
 - 箭头（Tooltip/Popover）是装饰，`aria-hidden`。
 
@@ -145,15 +145,19 @@ interface OverlayStateProps {
 - DatePicker 的日期网格使用 `role="grid"`；选中日期 `aria-selected`；当前日期与选中日期分别表达。
 - Toast 使用 live region：普通消息 `polite`，错误/危险可 `assertive`；同一条消息只播报一次。
 
-## 11. 依赖决策（必须确认）
+## 11. 依赖决策（Q1 已确认）
 
-| 方案 | 优点 | 风险 |
-| --- | --- | --- |
-| 内部自研 | 零运行时依赖、视觉完全可控 | 定位/flip/嵌套/焦点边界复杂，易产生可访问性缺陷 |
-| `@floating-ui/react` | 定位与 dismiss 成熟，体积可控 | 新增生产依赖；需确认版本与许可 |
-| Radix Primitives | 完整 a11y 行为 | 依赖多、包体大、视觉需完全重做，API 可能反向影响本设计 |
+| 能力 | 方案 |
+| --- | --- |
+| 定位、flip/shift、箭头偏移 | `@floating-ui/react` |
+| Portal、DismissableLayer、FocusScope、LayerStack | 本库内部封装 |
+| 菜单键盘、typeahead、Toast 队列 | 本库内部封装 |
+| 视觉与组件 API | 本库完全负责；不采用 Floating UI 的样式 |
 
-推荐：**定位与 dismiss 使用 Floating UI；焦点陷阱、菜单键盘、Toast 队列仍由本库实现**。若维护者坚持零依赖，则 M1 只实现 Tooltip 的简化定位，M3 浮层整体延后，不能以“先凑合”的方式交付。
+- 不引入 Radix 等完整组件库。
+- Floating UI 的版本、license、React 18 兼容性与 tree-shaking 在引入时验证；本阶段不修改 `package.json`。
+- M1 的 Tooltip 可以使用 Floating UI 定位 + 最小 Portal/Dismiss；完整浮层基础设施在 M3 前完善。
+- 若 Floating UI 的定位无法覆盖某个场景，优先补充内部 Positioner，而不是引入第二套定位库。
 
 ## 12. 测试重点
 

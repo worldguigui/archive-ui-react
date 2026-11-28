@@ -27,7 +27,7 @@
 | `title` | `ReactNode` | **必填** | 可访问标题 |
 | `description` | `ReactNode` | — | 说明 |
 | `children` | `ReactNode` | — | 额外内容（可选） |
-| `tone` | `'neutral' \| 'warning' \| 'danger'` | `'neutral'` | 视觉语义；warning/danger 缺 Token |
+| `tone` | `'neutral' \| 'warning' \| 'danger'` | `'neutral'` | 视觉语义；warning/danger 使用 status Token（色值待确认） |
 | `confirmText` | `string` | **必填** | 确认按钮文本 |
 | `cancelText` | `string` | `'取消'` | 取消按钮文本 |
 | `onConfirm` | `() => void` | **必填** | 确认回调 |
@@ -141,5 +141,5 @@ export interface AlertDialogProps
 
 - 依赖 Dialog 的内部结构或共享模态基础设施；不重复实现焦点陷阱。
 - 使用 Button 与 Spinner；图标为内部资源。
-- `tone="danger"` 依赖缺失状态 Token；在 Token 补齐前不得用 accent 冒充“危险”并标记完成。
+- `tone="danger"` 使用 `--au-color-status-danger-*`（色值待确认）；不得用 accent 冒充“危险”并标记完成。
 - 不把确认逻辑放进组件；组件不执行删除/请求。

@@ -69,6 +69,15 @@ archive-ui-react/
 
 ## 版本变更
 
+### v0.2.2 2026-11-29 阶段一组件 API 设计与视觉方案
+
+1. 完成 M1–M4 全量组件 API 设计文档：57 个组件条目，其中 54 个公开、3 个不公开，见 `docs/components/`。
+2. 确认 Q1–Q18 工程决策：Floating UI 定位、状态/disabled/focus/z-index/motion Token、Panel `variant`、RadioGroup / RadioGroupItem、ToastProvider / useToast、Tag `archive`、SurfaceMaterial、事件双轨制与按域目录结构。
+3. 完成四项视觉方案与 Playground 原型：状态色、Panel Editorial、Image Treatment、FilmFrame；规范与参数见 `docs/components/visual-specs/`，对比截图见 `docs/components/assets/visual/`。
+4. 状态色完成暗/亮主题 Badge、Alert、Toast 与禁用态对比；Panel Editorial 完成 Default/Editorial 信息层级对比；Image Treatment 完成人物/风景/插画的 Original / Archival / Film 对比。
+5. Playground 新增 Visual Spec 评审页，使用 `pg-` 前缀与局部变量，不修改正式 Token；截图由 Chromium 实际渲染生成。
+6. 补充 Token 增补规范（状态色、disabled、focus、z-index、motion）、组件依赖图、导出策略与全局一致性审查；`typecheck`、`lint`、13 项单元测试通过。
+
 ### v0.2.1 2026-11-25 组件开发文档
 
 1. 文档待审阅

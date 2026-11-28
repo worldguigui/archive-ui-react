@@ -65,7 +65,7 @@ export interface MenuProps extends HTMLAttributes<HTMLDivElement> {
 ## 6. 视觉
 
 - 与 DropdownMenu 共享项样式，但无浮层阴影/边框包裹；可有一层轻表面或完全透明。
-- 分组标签使用 caption；分隔符为结构线；危险项使用 danger 色（Token 缺口）。
+- 分组标签使用 caption；分隔符为结构线；危险项使用 `--au-color-status-danger-*`（色值待确认）。
 - 常驻菜单应比浮层菜单更克制：hover 背景弱、无强阴影。
 - 水平方向用于工具栏式命令，仍保持 role=menu 语义；不要同时混入链接列表。
 - 字号使用 UI 字体；快捷键使用 numeric/UI 小字。
@@ -118,5 +118,5 @@ export interface MenuProps extends HTMLAttributes<HTMLDivElement> {
 
 - 依赖与 DropdownMenu 相同的菜单核心、RovingFocus、Typeahead、Icons。
 - 不依赖 OverlayPortal；Menu 不是浮层。
-- 不硬编码颜色；danger/warning 依赖状态 Token。
+- 不硬编码颜色；danger/warning 使用 status Token（色值待确认）。
 - 与 DropdownMenu 的类型共享必须在公共入口导出 `MenuEntry`，避免调用方从内部路径导入。

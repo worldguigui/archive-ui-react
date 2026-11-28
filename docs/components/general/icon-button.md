@@ -102,4 +102,4 @@ export interface IconButtonProps
 - 依赖 Button 的视觉/状态基础或共享样式；依赖 Spinner。
 - 不依赖 Tooltip，避免低层组件反向依赖浮层组件。
 - 图标颜色使用 `currentColor`，不硬编码。
-- `danger` tone 等待状态 Token；当前不得以 accent 冒充。
+- `danger` tone 使用 `--au-color-status-danger-*`（色值待确认）；不得以 accent 冒充。

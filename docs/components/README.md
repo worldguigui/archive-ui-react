@@ -5,7 +5,10 @@
 
 ## 1. 本阶段的范围
 
-- 覆盖任务书列出的 56 个候选组件（M1 10 + M2 10 + M3 25 + M4 11）。
+- 原始任务书列出 56 个候选组件；Q6 新增 `RadioGroup` 后，文档共 **57 个组件条目**：
+  - **54 个公开草案**；
+  - 3 个不公开条目：`ArchiveLabel`（并入 Tag）、`ImageLayer`（内部）、`PaperSheet`（内部）。
+- `FilmFrame` 为公开候选，最终视觉待确认；`Toast` 的公开入口为 `ToastProvider` + `useToast`，仍算一个组件条目。
 - 只做职责、边界、Props、事件、状态、视觉映射、无障碍、依赖与导出设计。
 - 不实现 React 组件，不修改 `src/` 下的代码、Token、材质或构建配置。
 - 对现有工程与文档的冲突，只记录并给出建议，不擅自选定最终方案。
@@ -14,8 +17,11 @@
 
 | 文档 | 作用 |
 | --- | --- |
-| [inventory.md](./inventory.md) | 56 个组件的类型、公开状态与一句话职责 |
-| [api-conventions.md](./api-conventions.md) | **先读**。命名、通用属性、继承、Ref、受控、事件、样式扩展与公共类型 |
+| [decisions-q1-q18.md](./decisions-q1-q18.md) | **先读**。Q1–Q18 已确认决策与剩余待确认项 |
+| [tokens.md](./tokens.md) | Q2/Q3 的 Token 增补规范、状态色候选值与视觉待确认项 |
+| [visual-specs/README.md](./visual-specs/README.md) | 状态色 / Editorial / Image Treatment / FilmFrame 视觉原型与截图 |
+| [inventory.md](./inventory.md) | 57 个组件条目的类型、公开状态与一句话职责 |
+| [api-conventions.md](./api-conventions.md) | 命名、通用属性、继承、Ref、受控、事件、样式扩展与公共类型 |
 | [systems/form-system.md](./systems/form-system.md) | 表单控件共同模型、校验、ID 关联 |
 | [systems/overlay-system.md](./systems/overlay-system.md) | 浮层基础设施、焦点、Portal、嵌套、关闭策略 |
 | [systems/navigation-system.md](./systems/navigation-system.md) | 导航组件的模式选择与边界 |
@@ -48,7 +54,7 @@
 [Input](./form/input.md) ·
 [Textarea](./form/textarea.md) ·
 [Checkbox](./form/checkbox.md) ·
-[Radio / RadioGroup](./form/radio.md) ·
+[RadioGroup / RadioGroupItem](./form/radio.md) ·
 [Switch](./form/switch.md) ·
 [Select](./form/select.md) ·
 [NumberInput](./form/number-input.md) ·
@@ -69,47 +75,46 @@
 
 ### M4 · 档案特色 `archive/`
 
-ArchiveCard、ArchivePanel、ArchiveHeader、ArchiveMetadata、ArchiveStamp、ArchiveLabel、ArchiveCover、ArchiveIndex、ImageLayer、FilmFrame、PaperSheet
+公开：ArchiveCard、ArchivePanel、ArchiveHeader、ArchiveMetadata、ArchiveStamp、ArchiveCover、ArchiveIndex、FilmFrame（公开候选，视觉待确认）
+合并/内部：ArchiveLabel（并入 Tag）、ImageLayer（内部）、PaperSheet（内部）
 （见 [archive/](./archive/)）
 
-## 4. 组件范围调整建议（待确认）
+## 4. Q1–Q18 范围决策
 
-以下不是“已删除”，而是**建议在正式实现前由维护者裁决**。详情见
-[consistency-review.md](./consistency-review.md) 与各组件文档的状态标记。
-
-| 建议 | 对象 | 理由摘要 |
+| 决策 | 对象 | 结果 |
 | --- | --- | --- |
-| 新增公开子组件 | `RadioGroup` | 单选框脱离分组没有完整语义；原生 `name` 与选中值必须由分组统一管理 |
-| 新增公开入口 | `ToastProvider` + `useToast` | Toast 需要队列、计时与 live region，单个展示组件无法独立工作 |
-| 合并 | `ArchiveLabel` → `Tag` 的 `variant="archive"` | 与 Tag 职责重叠，差异主要是视觉预设 |
-| 内部化 | `ImageLayer` | 只是图片叠层能力；公开后与 `Image` / `ArchiveCover` 的 treatment 重叠 |
-| 内部化 | `FilmFrame` | 是图片/面板的边框预设，不是独立交互语义；建议作为 `frame="film"` 预设 |
-| 内部化 | `PaperSheet` | 是 paper 材质 + 撕边装饰的表面能力；建议由 `Surface`/`Panel` 预设承载 |
-| 保留但降级实现 | `ArchiveMetadata` | 与 `Descriptions` 结构相近；建议保留档案语义，内部作为 Descriptions 预设实现 |
-| 正式化既有组件 | `Panel` | 当前 Panel 是工程验证组件；本阶段给出可替换的正式 API，需确认破坏性变更 |
+| 新增公开组件 | `RadioGroup` + `RadioGroupItem` | 已确认（Q6）；独立 `Radio` 不再公开 |
+| 新增公开入口 | `ToastProvider` + `useToast` | 已确认（Q7）；支持 success/warning/error/info |
+| 合并 | `ArchiveLabel` → `Tag variant="archive"` | 已确认（Q8） |
+| 内部化 | `ImageLayer` | 已确认（Q9） |
+| 内部化 | `PaperSheet` | 已确认（Q9） |
+| 公开候选 | `FilmFrame` | Q9 部分确认；最终视觉待确认 |
+| 保留独立公开 | `ArchiveMetadata` | 已确认（Q10）；内部可复用 Descriptions |
+| 正式化既有组件 | `Panel` | 删除 `tier`，使用 `variant="default\|editorial"`；默认无 hover（Q4/Q5） |
 
-## 5. 强制前置基础设施（不在本阶段实施）
+## 5. 前置基础设施（不在本阶段实施）
 
-在进入 M1 前，至少需要以下内部能力或决策；否则部分组件无法可靠实现：
+已确认方向、仍需在实现前落地：
 
-1. 浮层基础设施：Portal、定位、焦点陷阱、外部点击、Escape、嵌套层级。
-2. 状态语义 Token：success / warning / danger / info、disabled、focus ring、z-index、动效时长。
-3. 内部图标集：chevron、check、close、plus/minus、calendar、arrow 等（不引入第三方图标库）。
+1. 浮层定位：`@floating-ui/react`（Q1）；Portal/Dismiss/Focus/键盘由本库统一封装。
+2. 状态语义 Token（Q2）与 disabled/focus/z-index/motion Token（Q3）：规范见 [tokens.md](./tokens.md)；具体状态色值待视觉确认。
+3. 内部图标集（Q13）：chevron、check、close、plus/minus、calendar、arrow 等；不公开 Icon 组件。
 4. 共享 hooks：`useControllableState`、`useId` 兼容封装、ref 合并、存在性动画。
 5. 日期工具：仅在本地日历语义下解析 `YYYY-MM-DD`，不引入日期库。
 6. 字体基线处理：`base.css` 对所有 `au-*` 应用 editorial 字体，表单/操作组件必须显式切换为 UI 角色。
 
-详见 [consistency-review.md](./consistency-review.md) §10 与 [open-questions.md](./open-questions.md)。
-
 ## 6. 关于“最终 API”
 
-本阶段所有接口均为 **Draft**。尤其是以下部分在确认前不能视为稳定：
+本阶段所有接口均为 **Draft**。以下内容已确定方向，但仍不能视为视觉/实现已完成：
 
-- 状态色 `success` / `warning` / `danger` / `info`（Token 尚未存在）。
-- 浮层实现依赖（自研 vs Headless Primitive）。
-- Archive 组件的合并/内部化建议。
-- Panel 的正式 API 与现有验证 API 的差异。
+- 状态色的具体取值与对比度（Q2；见 tokens.md §4）。
+- Panel `editorial` 的具体视觉（Q4）。
+- FilmFrame 的最终视觉形态与正式公开（Q9）。
+- Tag `archive` variant 的最终视觉（Q8）。
+- disabled 文本/背景/边框的对比度（Q3）。
 - 所有“建议实现值”中的尺寸、间距、动画数值。
+
+四项视觉原型（状态色 / Editorial / Image Treatment / FilmFrame）与截图已准备好，见 [visual-specs/README.md](./visual-specs/README.md)，等待人工确认后才冻结。
 
 ## 7. 文档约定
 

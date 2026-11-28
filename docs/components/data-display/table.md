@@ -77,7 +77,7 @@ export interface TableProps<Row>
 - 排序：点击可排序表头发出 `onSortChange`；方向循环由调用方决定（建议 asc → desc → null）。组件只渲染 `aria-sort`，不改变数据顺序。
 - 选择：
   - `multiple`：表头全选 Checkbox（支持 indeterminate），行 Checkbox；`selectedKeys` 受控 / `defaultSelectedKeys` 非受控。
-  - `single`：行 Radio（内部 RadioGroup），无表头全选。
+  - `single`：行 RadioGroupItem（内部 RadioGroup），无表头全选。
   - `getRowDisabled` 为真的行不可选。
   - `getRowLabel` 提供每行可访问名称；缺失时退回 `String(rowKey)` 并开发警告。
 - 加载：保留表头与已有数据，显示轻量覆盖 + Spinner；`aria-busy`；不改变布局高度。
@@ -158,7 +158,7 @@ export interface TableProps<Row>
 
 ## 11. 依赖与实现注意
 
-- 依赖 Checkbox、RadioGroup/Radio、Spinner；不依赖 Empty/Pagination。
+- 依赖 Checkbox、RadioGroup/RadioGroupItem、Spinner；不依赖 Empty/Pagination。
 - 泛型 Table 的 `forwardRef` 需使用带泛型签名的组件接口并在内部断言；公共类型不得出现 `any`。
 - 列宽使用 `<col>` 或单元格样式；sticky 表头需要正确 background 与层级。
 - 移动端不自动改变表格结构；横向滚动或调用方换用 List。

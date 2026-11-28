@@ -61,7 +61,7 @@ export interface StepsProps extends Omit<HTMLAttributes<HTMLOListElement>, 'onCh
 - 默认：`index < current` → complete；`index === current` → active；`index > current` → pending。
 - `item.status` 显式提供时覆盖派生值；`current` 索引项可被覆盖为 error（表示当前步失败）。
 - `current` 超出范围：视觉钳制到最近合法索引并警告；不自动回调。
-- 完成步骤显示 check/编号；当前步骤高亮；错误步骤使用 danger（Token 缺口）。
+- 完成步骤显示 check/编号；当前步骤高亮；错误步骤使用 `--au-color-status-danger-*`（色值待确认）。`status` 是结构状态，不改成 `tone` 的唯一轴（Q18）。
 - 步骤状态变化不自动播报；需要时由调用方在内容区提供 live 文本。
 
 ## 5. 事件与状态

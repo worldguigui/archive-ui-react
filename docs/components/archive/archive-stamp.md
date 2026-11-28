@@ -8,7 +8,7 @@
 
 **使用场景**：ArchiveCard/ArchivePanel 的角标、档案封面状态、审批结果、封存标记。
 **不适用**：通用标签（用 Tag）；错误提示（用 Alert）；可点击操作（用 Button）；纯装饰纹样（属于装饰资产，不是组件）。
-**区别**：ArchiveStamp 有状态语义与印章视觉；Tag 是通用标签；ArchiveLabel 是编号标签。
+**区别**：ArchiveStamp 有状态语义与印章视觉；Tag 是通用/分类标签（档案编号用 `Tag variant="archive"`）。
 
 ## 2. 边界
 
@@ -24,7 +24,7 @@
 | --- | --- | --- | --- |
 | `label` | `ReactNode` | **必填** | 印章状态文本 |
 | `date` | `ReactNode` | — | 可选日期行 |
-| `tone` | `'neutral' \| 'accent' \| 'gold' \| 'danger'` | `'accent'` | 印泥颜色语义；danger 缺 Token |
+| `tone` | `'neutral' \| 'accent' \| 'gold' \| 'danger'` | `'accent'` | 印泥颜色语义；danger 使用 status Token（色值待确认） |
 | `variant` | `'ring' \| 'block'` | `'ring'` | 圆形印章/方形戳记 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 直径/字号 |
 | `rotate` | `number` | `0` | 小角度旋转，建议 -8..8；超出钳制 |
@@ -53,7 +53,7 @@ export interface ArchiveStampProps extends HTMLAttributes<HTMLSpanElement> {
 
 ## 5. 视觉
 
-- 印章使用 accent（锈橙印泥）或 gold；danger 需要状态 Token。
+- 印章使用 accent（锈橙印泥）或 gold；danger 使用 `--au-color-status-danger-*`。
 - `ring`：圆/椭圆印章轮廓，可用内部 SVG mask 或边框；`block`：方形戳记边框。
 - 文字使用 label 字距/大写风格；日期使用 numeric 小字。
 - 不继承面板材质纹理；印章是 L4 构成，不叠加纸纹。
@@ -101,5 +101,5 @@ export interface ArchiveStampProps extends HTMLAttributes<HTMLSpanElement> {
 
 - 无组件依赖；可使用内部印章/边框资产与 mask 着色。
 - 不占用材质伪元素槽；印章自身是装饰 DOM，不继承面板纹理。
-- danger 状态 Token 未建立前，不得用 accent 冒充“作废/拒绝”并标记完成。
+- danger 状态色值未批准前，不得用 accent 冒充“作废/拒绝”并标记完成。
 - 不做旋转动画；未来 ritual interaction 不应改变本组件静态语义。

@@ -80,7 +80,8 @@ Panel 是 M3 的正式候选，但当前 `src/components/Panel/Panel.tsx` 是验
 
 - Image 提供基础图片语义、比例、填充、加载与错误回退；`treatment` 是**预设**（如 archival / film），不暴露滤镜参数。
 - ArchiveCover 在 Image 之上增加档案封面结构（标题、副标题、印章、说明、遮罩渐变），默认使用档案处理。
-- ImageLayer、FilmFrame、PaperSheet 建议内部化，不作为公开组件；它们的视觉能力通过 Image / ArchiveCover / Panel 的预设暴露。详见 `archive-system.md`。
+- ImageLayer、PaperSheet 已内部化；FilmFrame 公开候选。ImageLayer/PaperSheet 的视觉能力通过 Image / ArchiveCover / Panel 的预设暴露；FilmFrame 具备独立画框布局，视觉原型见 [visual-specs/film-frame.md](../visual-specs/film-frame.md)。
+- Image Treatment 原型见 [visual-specs/image-treatment.md](../visual-specs/image-treatment.md)；Archival 与 Film 不得实现为同一套降饱和滤镜。
 - 图片必须有 `alt`；纯装饰图片使用 `alt=""` 并确保不是唯一信息载体。
 - 图片懒加载使用原生 `loading`；不实现 IntersectionObserver 自研逻辑。
 
@@ -121,8 +122,9 @@ Panel 是 M3 的正式候选，但当前 `src/components/Panel/Panel.tsx` 是验
 - Empty / Statistic：不产生无意义 landmark；标题层级由调用方决定。
 - Image：`alt` 必填；caption 使用 `<figcaption>`。
 
-## 12. Token 缺口
+## 12. Token 状态
 
-- 状态色（success/warning/danger/info）缺失，影响 Timeline、Statistic、Table 选择与 Empty 错误态。
-- 表格密度、行高、sticky 阴影、图片处理预设尚无 Token；实施前需视觉校准。
+- 状态色（success/warning/danger/info）方向已确认，规范见 `tokens.md`；具体色值待视觉确认，影响 Timeline、Statistic、Table 选择与 Empty 错误态。
+- disabled/focus/z-index/motion Token 已确认命名与用途，尚未写入 CSS。
+- 表格密度、行高、sticky 阴影、图片处理预设仍需视觉校准。
 - 图片处理（archival / film）涉及滤镜与叠加，必须遵守“滤镜进资产、不进运行时”的渲染原则；若无法用 CSS/资产实现，需另立资产决策。

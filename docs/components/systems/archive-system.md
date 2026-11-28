@@ -1,6 +1,6 @@
 # Archive 特色组件专项设计
 
-> 状态：草案，含**组件范围调整建议**，需维护者确认。
+> 状态：草案，已按 Q8/Q9/Q10 修订；FilmFrame 视觉仍待确认。
 > 目标：让档案特色组件具备独立语义与信息结构，而不是给通用组件加一层装饰。
 
 ## 1. 判断标准
@@ -12,21 +12,21 @@
 3. 无法用现有公开组件 + className 合理表达。
 4. 公开后不会与通用组件形成两套竞争 API。
 
-按此标准，本阶段建议：
+按此标准，Q8/Q9/Q10 的决策结果：
 
-| 组件 | 建议 | 状态 |
+| 组件 | 决策 | 状态 |
 | --- | --- | --- |
-| ArchiveCard | 保留公开 | 待审核 |
-| ArchivePanel | 保留公开 | 待审核 |
-| ArchiveHeader | 保留公开 | 待审核 |
-| ArchiveMetadata | 保留公开，作为 Descriptions 的档案预设 | 待确认 |
-| ArchiveStamp | 保留公开 | 待审核 |
-| ArchiveLabel | **建议并入 Tag** | 待确认 |
-| ArchiveCover | 保留公开 | 待审核 |
-| ArchiveIndex | 保留公开 | 待审核 |
-| ImageLayer | **建议内部化** | 待确认 |
-| FilmFrame | **建议内部化** | 待确认 |
-| PaperSheet | **建议内部化** | 待确认 |
+| ArchiveCard | 保留公开 | 已确认 |
+| ArchivePanel | 保留公开 | 已确认 |
+| ArchiveHeader | 保留公开 | 已确认 |
+| ArchiveMetadata | 保留独立公开；内部可复用 Descriptions | 已确认（Q10） |
+| ArchiveStamp | 保留公开 | 已确认 |
+| ArchiveLabel | 并入 `Tag variant="archive"` | 已确认（Q8） |
+| ArchiveCover | 保留公开 | 已确认 |
+| ArchiveIndex | 保留公开 | 已确认 |
+| ImageLayer | 内部实现，不公开 | 已确认（Q9） |
+| FilmFrame | 公开候选；视觉形态待确认 | Q9 部分确认 |
+| PaperSheet | 内部实现，不公开 | 已确认（Q9） |
 
 ## 2. 组件边界
 
@@ -53,16 +53,16 @@
 
 - Descriptions：通用标签-值对，语义 `<dl>`。
 - ArchiveMetadata：档案字段的固定视觉与命名（编号使用 numeric 字体、字段用 hairline 分隔、可带档案分类标记）。
-- 建议保留独立公开名称与数据契约，但内部作为 Descriptions 预设实现，避免复制两套布局。
-- 若维护者认为差异不足，可合并为 `Descriptions variant="archive"`；本阶段不擅自合并。
+- Q10 已确认保留独立公开名称与数据契约；内部可复用 Descriptions 布局，但必须有档案字段语义，不能只是颜色差异。
+- 不再讨论合并为 `Descriptions variant="archive"`；除非后续出现明确的 API 冗余证据。
 
-### 2.5 ArchiveLabel vs Tag
+### 2.5 ArchiveLabel vs Tag（Q8 已确认）
 
-- Tag：通用标签/分类，可移除，有 tone 与 variant。
-- ArchiveLabel：档案分类/索书号/编号标签，通常不可交互，强调等宽编号。
-- 二者差异主要是视觉预设与语义名称，交互模型几乎相同。建议并为一个：
-  - `Tag variant="archive"` + `monospace` 预设，或在 Tag 中增加 `code` / `index` 内容语义。
-  - 若保留 ArchiveLabel，则它必须**不可移除、不可点击**，且只用于档案编号/分类，避免与 Tag 竞争。
+- Tag：通用标签/分类，有 tone 与 variant，可移除。
+- ArchiveLabel 不再公开：其能力并入 `Tag variant="archive"`。
+- 档案编号使用 Tag children 中的 numeric 文本；不保留 `code` 独立 prop。
+- 档案编号建议不提供 `onRemove`，保持不可交互。
+- 状态语义（已归档/作废/机密）使用 ArchiveStamp 或 Badge，不用 Tag。
 
 ### 2.6 ArchiveCover vs Image / ArchiveCard
 
@@ -78,11 +78,12 @@
 - ArchiveIndex：编目索引，带编号、层级、引导线、页码/位置；语义是可定位的目录，不是数据表格。
 - ArchiveIndex 不允许可编辑或排序；它是静态索引。交互仅限链接跳转。
 
-### 2.8 ImageLayer / FilmFrame / PaperSheet
+### 2.8 ImageLayer / FilmFrame / PaperSheet（Q9）
 
-- ImageLayer：图片 + 暗角/颗粒/色调的叠加层。该能力应由 `Image treatment` 与 `ArchiveCover treatment` 预设承载，不需要公开组件。
-- FilmFrame：胶片齿孔/画框的 L4 构成资产。应由 `ArchiveCover frame="film"` 或 `Image frame="film"` 预设承载，不公开通用 Frame 组件。
-- PaperSheet：paper 材质 + 撕边/压痕的表面能力。应由 Panel/Card 的 paper 材质与未来装饰预设承载。
+- ImageLayer：图片处理叠加层；**内部实现**。对外由 `Image/ArchiveCover treatment` 承载。
+- PaperSheet：paper 材质/撕边表面；**内部实现**。对外由 `Panel/Card material="paper"` + 未来 decoration 承载。
+- FilmFrame：胶片齿孔画框，具备独立布局与 children 承载能力；Q9 定为**公开候选**，视觉原型见 [visual-specs/film-frame.md](../visual-specs/film-frame.md)，最终形态待确认。ArchiveCover 的 `frame="film"` 可复用其实现。
+- 三者都不应成为“材质系统展示组件”；只有 FilmFrame 因布局契约保留候选。
 - 三者若保留为公开组件，会迫使调用方理解内部图层与材质槽，违背“基础使用保持简单”的边界。
 
 ## 3. 公共数据模型
@@ -146,7 +147,7 @@ interface ArchiveIndexEntry {
 - `archiveNo` 使用字符串而不是 number，保留前导零、连字符与字母。
 - `ArchiveIndex` 不作为 ArchivePanel 的专用 prop；需要目录时由调用方放入 children/footer，避免组件假设固定侧栏布局。
 - 日期展示为 ReactNode；组件不解析、不格式化日期，避免时区问题。
-- 分类使用 ReactNode 或建议并入 Tag；V1 草案允许 ReactNode，避免新增枚举。
+- 分类使用 ReactNode；档案编号用 `Tag variant="archive"`，不使用已合并的 ArchiveLabel。
 
 ## 5. 无障碍
 
@@ -169,19 +170,28 @@ interface ArchiveIndexEntry {
 
 ## 7. 依赖建议
 
-- ArchiveCard → Card、ArchiveMetadata、ArchiveCover（可选）、Tag（分类预设，可选）。
+- ArchiveCard → Card、ArchiveMetadata、ArchiveCover（可选）、Tag（分类，`variant="archive"`）。
 - ArchivePanel → Panel、ArchiveHeader。
-- ArchiveCover → Image。
-- ArchiveMetadata → Descriptions（建议实现复用）。
+- ArchiveCover → Image、FilmFrame（`frame="film"` 时）。
+- ArchiveMetadata → Descriptions（内部实现复用）；公共 API 独立。
 - ArchiveIndex、ArchiveStamp、ArchiveHeader 尽量无组件依赖，只依赖 Token 与内部图标。
+- ImageLayer、PaperSheet 为内部能力，不进入公开依赖图。
 - 禁止 Archive 被通用层依赖；禁止 ArchiveCard 反向依赖 ArchivePanel。
 
-## 8. 待确认
+## 8. 已确认与待确认
 
-1. ArchiveLabel 是否并入 Tag。
-2. ImageLayer / FilmFrame / PaperSheet 是否内部化，以及对外预设名称（`treatment` / `frame`）。
-3. ArchiveMetadata 是否保留独立组件，或改为 `Descriptions variant="archive"`。
-4. ArchiveCard 是否需要内置链接/选中行为（当前建议不内置）。
-5. 印章的状态枚举（当前建议 label + tone，不绑定业务枚举）。
-6. 档案编号、分类、日期的展示格式是否由组件约定，还是完全交给调用方。
-7. danger 状态色 Token 何时补齐（印章“作废/拒绝”需要）。
+已确认：
+
+1. ArchiveLabel 并入 `Tag variant="archive"`（Q8）。
+2. ImageLayer、PaperSheet 内部化；FilmFrame 公开候选（Q9）。
+3. ArchiveMetadata 保留独立公开（Q10）。
+4. ArchiveCard 不内置链接/选中行为（本阶段建议保持不变）。
+5. 印章使用 `label + tone`，不绑定业务枚举。
+
+仍待确认：
+
+1. FilmFrame 的最终视觉形态与是否正式公开。
+2. 状态色（尤其 danger）的具体取值（`tokens.md`）。
+3. Tag `archive` variant 的最终视觉。
+4. 档案编号/分类/日期的展示格式是否由组件约定。
+5. ArchiveCard 的点击/选中是否需要后续增强。

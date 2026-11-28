@@ -1,7 +1,7 @@
 # ArchiveMetadata
 
-> 状态：草案（阶段一）· 需人工审核。M4 档案特色组件。
-> **建议**：保留公开组件与档案语义，但内部作为 Descriptions 的预设实现（待确认）。若维护者认为差异不足，可降级为 `Descriptions variant="archive"`。
+> 状态：草案（阶段一）· Q10 已确认：保留独立公开语义组件。
+> M4 档案特色组件。内部可复用 Descriptions 布局，但 API 与档案语义独立。
 
 ## 1. 职责
 
@@ -9,7 +9,7 @@
 
 **使用场景**：ArchiveCard/ArchivePanel 的元数据区、档案详情、移交记录。
 **不适用**：通用键值对（用 Descriptions）；表格数据（用 Table）；长正文（用 Typography）。
-**区别**：ArchiveMetadata 是 Descriptions 的档案视觉预设，语义仍是 `<dl>`。
+**区别**：ArchiveMetadata 是独立公开的档案字段组件，内部可复用 Descriptions 布局；语义仍是 `<dl>`，不是“只有颜色不同的 Descriptions”（Q10）。
 
 ## 2. 边界
 
@@ -114,7 +114,7 @@ export interface ArchiveMetadataProps extends Omit<HTMLAttributes<HTMLDListEleme
 
 ## 11. 依赖与实现注意
 
-- 建议依赖 Descriptions 实现，但保持独立导出与数据契约；若直接复用，禁止两套 DOM 结构。
+- 可依赖 Descriptions 实现，但保持独立导出、独立数据契约与档案语义；复用实现时必须只有一套 DOM 结构。
 - 不依赖 ArchiveCard/ArchivePanel（避免反向依赖）。
 - 不硬编码字段名；不内置 schema。
 - 不把 ArchiveMetadata 做成表单；它是只读展示。

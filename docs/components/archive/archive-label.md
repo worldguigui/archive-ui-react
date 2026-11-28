@@ -1,90 +1,29 @@
-# ArchiveLabel
+# ArchiveLabel（已合并，不再公开）
 
-> 状态：**待确认**（阶段一）。M4 档案特色组件。
-> **建议：并入 Tag**。当前文档保留其“若保留”接口草案，供审核对照。
+> 状态：**已按 Q8 决策并入 `Tag`，不再作为独立公开组件。**
+> 本文件仅保留决策记录，不进入公开导出；在清单中只作为“不公开条目”出现。
 
-## 1. 建议
+## 决策
 
-ArchiveLabel 与 Tag 的职责高度重叠：两者都是短文本分类标记，差异主要是“档案编号/分类”的视觉预设（等宽、细线、不可移除）。独立公开会形成两套竞争 API。
+- ArchiveLabel 只是 Tag 的档案视觉预设，没有独立的数据结构、布局或交互职责。
+- 能力并入 `Tag`：
+  - `variant="archive"`：档案分类/编号的低装饰、细线视觉。
+  - 编号文本通过 children 提供；使用 numeric 字体时由调用方包裹文本或使用样式。
+  - 不保留 `code` 独立 prop；避免为一个变体增加专用字段。
+- 不再导出 `ArchiveLabel` / `ArchiveLabelProps`；不留兼容别名。
 
-建议二选一：
-
-| 方案 | 内容 | 影响 |
-| --- | --- | --- |
-| A（推荐） | 移除独立组件，Tag 增加 `variant="archive"` 或 `monospace` 预设 | 减少一个公开组件；Tag API 增一个视觉值 |
-| B | 保留 ArchiveLabel，但严格限定为非交互、不可移除、仅档案编号/分类 | 多一个组件，需明确与 Tag 的边界 |
-
-本文件按方案 B 给出草案；若确认方案 A，应删除正式组件并同步 Tag 文档。
-
-## 2. 职责（若保留）
-
-档案分类/编号标签：等宽编号、hairline 边框、低装饰，不提供移除或点击。它解决的是“档案编号需要与普通分类标签区分”的问题。
-
-**使用场景**：档案编号、索书号、分类号、密级标记（非交互）。
-**不适用**：可移除标签（用 Tag）；状态印章（用 ArchiveStamp）；通用分类（用 Tag）。
-**区别**：ArchiveLabel 不可交互；Tag 可带移除按钮。
-
-## 3. Props（若保留）
-
-| 属性 | 类型 | 默认 | 说明 |
-| --- | --- | --- | --- |
-| `children` | `ReactNode` | **必填** | 标签文本 |
-| `code` | `string` | — | 可选编号前缀/代码，numeric 字体 |
-| `tone` | `AccentTone` | `'neutral'` | 颜色语义 |
-| `size` | `'sm' \| 'md'` | `'md'` | 尺寸 |
+## 使用方式
 
 ```tsx
-import type { HTMLAttributes, ReactNode } from 'react';
-import type { AccentTone } from '../api-conventions';
-
-export interface ArchiveLabelProps extends HTMLAttributes<HTMLSpanElement> {
-  children: ReactNode;
-  code?: string;
-  tone?: AccentTone;
-  size?: 'sm' | 'md';
-}
+<Tag variant="archive">AR-1972-031</Tag>
+<Tag variant="archive" tone="gold">特藏</Tag>
 ```
 
-## 4. 事件与状态
+- 档案编号建议不带 `onRemove`，保持不可交互。
+- 状态（已归档/作废/机密）不使用 Tag，使用 `ArchiveStamp` 或 `Badge`。
 
-无事件、无交互状态。不可移除、不可点击、不可聚焦。
+## 相关文档
 
-## 5. 视觉
-
-- 根 `<span>`；hairline 边框或仅下划线；`code` 使用 numeric 字体并与文本分列。
-- tone 使用 accent/gold；不使用状态色。
-- 不使用纸张纹理；标签本身是构成元素。
-- 不可移除，因此没有关闭按钮/命中区。
-
-## 6. 组合与扩展
-
-- 放在 ArchiveCard/ArchivePanel 的 classification 槽。
-- 需要移除时改用 Tag。
-- 需要状态语义时用 ArchiveStamp，不用 ArchiveLabel。
-
-## 7. 无障碍
-
-- 纯文本内容；无额外 ARIA。
-- 不可聚焦；不要添加 tabIndex。
-- `code` 与 children 的阅读顺序需自然；不要只靠等宽字体区分含义。
-- 颜色不是唯一信息；文本必须完整。
-
-## 8. 示例（若保留）
-
-```tsx
-<ArchiveLabel code="AR">1972-031</ArchiveLabel>
-<ArchiveLabel tone="gold">特藏</ArchiveLabel>
-```
-
-## 9. 边界情况
-
-- 空 children：渲染空标签；开发环境警告。
-- 超长文本：换行或由调用方截断；不撑破卡片。
-- code 与 children 同时为空：无内容；警告。
-- 在表单/可交互容器中：仍不可聚焦；不要把标签塞进按钮内造成语义混乱。
-
-## 10. 依赖与实现注意
-
-- 若采用方案 A：Tag 增加 `variant="archive"`，本文件删除，不保留兼容别名。
-- 若采用方案 B：不得再给 ArchiveLabel 增加 `onRemove`/`onClick`；否则违背边界。
-- 不建议把 ArchiveLabel 作为 Tag 的内部实现细节公开导出两次。
+- [Tag](../general/tag.md)
+- [ArchiveStamp](./archive-stamp.md)
+- [决策 Q1–Q18](../decisions-q1-q18.md)

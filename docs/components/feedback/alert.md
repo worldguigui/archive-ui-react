@@ -22,7 +22,7 @@
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `tone` | `FeedbackTone` | `'neutral'` | 语义色；status 色缺 Token |
+| `tone` | `FeedbackTone` | `'neutral'` | 语义色；status 色使用 `tokens.md` Token（色值待确认） |
 | `title` | `ReactNode` | — | 标题/摘要 |
 | `children` | `ReactNode` | — | 说明内容 |
 | `icon` | `ReactNode` | — | 前置图标；装饰性 |
@@ -60,9 +60,10 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
 ## 5. 视觉
 
 - 表面 plain 等级 0–1，hairline 边框，左侧 tone 标记/图标；不使用强纹理。
+- 状态色原型见 [status-colors.md](../visual-specs/status-colors.md) 与 [截图](../assets/visual/status-colors.png)；候选值待批准。
 - 标题使用 UI 字体加粗；正文 editorial/UI 按内容密度；操作区右对齐或底部。
 - 关闭按钮为 IconButton ghost；不与操作按钮挤在一起。
-- 成功/警告/危险/信息需要状态 Token；当前只有 accent/gold 可用。
+- 成功/警告/危险/信息使用 `--au-color-status-*`；具体色值待视觉确认。
 - 不使用彩色渐变背景；颜色只作辅助，文字必须说明状态。
 
 ## 6. 组合与扩展
@@ -110,5 +111,5 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
 
 - 依赖 IconButton（关闭）与内部图标；不依赖 Toast/Dialog。
 - 图标与 tone 的映射由组件内置，但可被 `icon` 覆盖。
-- 状态色 Token 缺口：success/warning/danger/info 在补齐前不得用场景色硬编码。
+- 状态色值未批准前，success/warning/danger/info 不得用场景色硬编码，也不得发布最终视觉。
 - 不把 Alert 做成“可关闭且自动消失”；那是 Toast。

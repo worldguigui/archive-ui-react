@@ -127,7 +127,7 @@ export interface PopoverProps {
 
 ## 10. 依赖与实现注意
 
-- 依赖 OverlayPortal、OverlayPositioner、DismissableLayer、FocusScope（modal）、Presence。
+- 依赖 `@floating-ui/react` 定位 + OverlayPortal、DismissableLayer、FocusScope（modal）、Presence。
 - 与 Tooltip 共享定位，不共享语义；不要用一个 `mode` prop 合并两者。
 - 不暴露 zIndex / 定位计算 / 箭头尺寸。
 - 若引入 Floating UI，本组件优先使用其定位与 dismiss，不改变公共 API。

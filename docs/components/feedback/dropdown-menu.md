@@ -116,7 +116,7 @@ export interface DropdownMenuProps {
 
 - 菜单表面 plain、hairline 边框、`--au-shadow-deep`；最小宽度建议 180px，最大高度 320px 滚动。
 - 菜单项单行，图标前置、快捷键后置；文字使用 UI 字体。
-- 选中/复选使用勾选标记；危险项使用 danger 色（Token 缺口）。
+- 选中/复选使用勾选标记；危险项使用 `--au-color-status-danger-*`（色值待确认）。
 - 分隔符使用结构线；分组标签使用 caption + 字距，不可点击。
 - 高亮项使用背景 + 边框/文字变化，不能只靠颜色。
 - 不使用 paper/film 纹理。
@@ -174,4 +174,4 @@ export interface DropdownMenuProps {
 - 依赖 OverlayPortal、Positioner、DismissableLayer、RovingFocus、Typeahead、Icons。
 - 与 ContextMenu、Menu 共享菜单条目类型与键盘核心；不共享触发器语义。
 - 子菜单 V1 不做；如果未来加入，需要递归层级与独立焦点模型，不能直接塞进当前 DOM。
-- 不硬编码颜色；danger/warning 依赖状态 Token。
+- 不硬编码颜色；danger/warning 使用 status Token（色值待确认）。

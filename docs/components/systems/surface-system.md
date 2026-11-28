@@ -53,16 +53,17 @@ interface SurfaceScaleProps {
 1. `title` 是 ReactNode，必须 `Omit` 原生 `title`。
 2. 标题渲染为标题元素，`headingLevel` 默认 3，可调；不能永远硬编码 `<h3>`。
 3. `as` 允许 `section / article / div / aside`；默认 `section`。
-4. `header` 插槽可替代 `title` 区域；`footer` 仍是独立区域；`subtitle` 是头部辅助文本。
+4. `header` 插槽可替代 `title` 区域；`footer` 仍是独立区域；`subtitle` 是头部辅助文本；`eyebrow`/`meta` 仅用于 editorial 的栏目/元信息。
 5. `padding` 控制内容区留白（`none / sm / md / lg`），不引入 `size` 与 `padding` 两套重叠 API。
 6. `bordered`、`elevation` 是视觉开关；默认 hairline 边框 + soft 阴影。
 7. `corners` 是装饰 API 立项前的临时开关；未来由 `decoration` 预设替代，必须标注过渡状态。
-8. `interactive` 控制是否启用 hover 边框提亮与暖光；默认 `false`。当前验证组件无条件 hover，属于待修正点。
-9. `textureIntensity` / `lightingIntensity` 仅在表面组件启用。
+8. `interactive` 控制是否启用 hover 边框提亮与暖光；默认 `false`（Q5 已确认）。普通 Panel 不得有 hover 发光。
+9. `textureIntensity` / `lightingIntensity` 仅在表面组件启用（Q14 已确认）。
+10. `variant` 使用 `default / editorial`（Q4）；不保留 `tier`。editorial 原型见 [visual-specs/panel-editorial.md](../visual-specs/panel-editorial.md)，最终视觉待确认。
 
-### 4.1 `tier` 冲突（必须确认）
+### 4.1 `tier` 决策（已确认）
 
-`docs/rendering-system.md` §六声称 `tier` 已实现，并在 §一使用 `<Panel material="paper" tier="editorial" />`，但 `src/components/Panel/Panel.tsx` 没有 `tier` prop，也没有对应样式。本阶段**不把 `tier` 纳入正式 API**，并登记为文档与代码冲突。是否引入 `tier`（如 compact / editorial / display）需要单独决策；在确认前，不以 `padding` 冒充 `tier`。
+`docs/rendering-system.md` §六曾声称 `tier` 已实现，并在 §一使用 `<Panel material="paper" tier="editorial" />`，但代码中不存在。Q4 已确认删除 `tier`，改用 `variant="default | editorial"`；不再讨论 `tier`。`editorial` 的字号、留白、头部线条等仍有审美待确认，不能用 `padding` 单独冒充。
 
 ### 4.2 Panel 与 Card
 
@@ -102,11 +103,19 @@ Card 不得暴露 Panel 的全部 props；二者共享表面样式，不共享�
 - 纹理与光影层 `pointer-events: none`；内容层级高于槽位。
 - 嵌套表面（Card in Panel、ArchiveCard in ArchivePanel）不得重复叠加高强度纹理；内层默认降为 plain 或由视觉规范明确。
 
-## 8. 待确认
+## 8. 已确认与待确认
 
-1. `tier` 是否引入。
-2. Panel 是否保留无条件 hover，还是改为 `interactive` 默认关闭。
-3. `corners` 的正式去留与 `decoration` API 时间表。
-4. `textureIntensity` / `lightingIntensity` 的公开范围（是否只在 Panel/Card/Archive 表面）。
-5. 嵌套表面的材质降级规则。
-6. 状态色和 disabled/focus Token 的补齐时间。
+已确认：
+
+1. 删除 `tier`，Panel 使用 `variant="default | editorial"`（Q4）。
+2. Panel 默认无 hover；`interactive` 默认 false（Q5）。
+3. `textureIntensity` / `lightingIntensity` 只在 Panel/Card/Archive 表面开放（Q14）。
+4. 状态色/disabled/focus Token 方向已确认，规范见 `tokens.md`；具体状态色值待确认。
+
+仍待确认：
+
+1. `editorial` variant 的具体视觉定义。
+2. `corners` 的正式去留与 `decoration` API 时间表。
+3. 嵌套表面的材质降级规则。
+4. 状态色的具体取值与对比度。
+5. FilmFrame 的视觉形态（公开候选）。

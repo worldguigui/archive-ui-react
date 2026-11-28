@@ -5,7 +5,8 @@
 ## 1. 分层
 
 ```text
-内部基础设施（不可公开导入）
+内部基础设施（不可公开导入；目标位置 src/foundations/interaction）
+  ├─ @floating-ui/react（定位；Q1）
   ├─ Portal / Positioner / DismissableLayer / FocusScope / LayerStack / Presence
   ├─ RovingFocus / Typeahead / Slot / Icons / 日期工具
   └─ useControllableState / useId / cn / ref 合并
@@ -17,7 +18,7 @@ Primitive（M1）
   └─ Button / IconButton / Spinner / Skeleton / Divider / Badge / Tag / Avatar
 
 Form（M2）
-  └─ Input / Textarea / Checkbox / Radio / RadioGroup / Switch / Select / NumberInput / Slider / DatePicker / FormField
+  └─ Input / Textarea / Checkbox / RadioGroup / RadioGroupItem / Switch / Select / NumberInput / Slider / DatePicker / FormField
 
 Composite（M3）
   ├─ 反馈与浮层：Dialog / AlertDialog / Popover / DropdownMenu / ContextMenu / Menu / Toast / Alert / Progress / Accordion
@@ -25,8 +26,8 @@ Composite（M3）
   └─ 数据展示：Panel / Card / List / Table / Timeline / Empty / Descriptions / Image / Statistic / Tree
 
 Archive（M4）
-  └─ ArchiveCard / ArchivePanel / ArchiveHeader / ArchiveMetadata / ArchiveStamp / ArchiveCover / ArchiveIndex
-     （ArchiveLabel / ImageLayer / FilmFrame / PaperSheet 待确认）
+  └─ ArchiveCard / ArchivePanel / ArchiveHeader / ArchiveMetadata / ArchiveStamp / ArchiveCover / ArchiveIndex / FilmFrame
+     （ArchiveLabel 已并入 Tag；ImageLayer/PaperSheet 内部化；FilmFrame 公开候选）
 ```
 
 规则：
@@ -36,7 +37,8 @@ Archive（M4）
 - Form 不依赖 Composite / Archive。
 - Composite 可依赖公开的 Primitive / Form；数据展示可依赖 Form（如 Table → Checkbox）。
 - Archive 可依赖前三层公开 API；禁止反向依赖。
-- 同层依赖必须单向：Panel 低于 Card；Radio 低于 RadioGroup；Dialog 内部低于 AlertDialog。
+- 同层依赖必须单向：Panel 低于 Card；RadioGroupItem 低于 RadioGroup；Dialog 内部低于 AlertDialog。
+- Q16 目标结构：`src/foundations/` 承载 Token/主题/图标/工具/内部交互；`src/components/` 只放公开组件。本阶段不移动文件。
 
 ## 2. 高层依赖图
 
@@ -72,12 +74,17 @@ graph TD
     Tooltip
   end
 
+  subgraph External[外部依赖]
+    FloatingUI["@floating-ui/react<br/>仅定位"]
+  end
+  Pos --> FloatingUI
+
   subgraph Forms[M2 Form]
     Input
     Textarea
     Checkbox
-    Radio
     RadioGroup
+    RadioGroupItem
     Switch
     Select
     NumberInput
@@ -131,7 +138,7 @@ graph TD
   DatePicker --> Pos
   DatePicker --> IconButton
   FormField --> Slot
-  RadioGroup --> Radio
+  RadioGroup --> RadioGroupItem
   Dialog --> Focus
   AlertDialog --> Dialog
   DropdownMenu --> Roving
@@ -176,8 +183,9 @@ graph LR
   Textarea
   Checkbox
   Switch
-  Radio
-  RadioGroup --> Radio
+  RadioGroup
+  RadioGroupItem
+  RadioGroup --> RadioGroupItem
   FormField --> SLOT
   NumberInput --> ICON
   Slider
@@ -190,7 +198,7 @@ graph LR
   DatePicker --> Button
 ```
 
-- Input / Textarea / Checkbox / Radio / Switch 不互相依赖。
+- Input / Textarea / Checkbox / RadioGroupItem / Switch 不互相依赖；RadioGroupItem 只依赖 RadioGroup 的 context。
 - FormField 不 import 任何表单控件；它通过 Slot 向子元素注入属性，避免 FormField ↔ Input 循环。
 - NumberInput 不依赖 Input 组件；可共享控件样式变量。
 - Select 不依赖 Popover/DropdownMenu；它有自己的 listbox 语义。
@@ -243,7 +251,7 @@ graph LR
   Accordion --> Roving
 ```
 
-`DropdownMenu` / `ContextMenu` / `Menu` 共享内部 `menu-core` 与 `MenuEntry` 类型；`MenuEntry` 应放在中立内部模块（如 `src/internal/menu/types.ts`）并由主入口导出类型，**不要让 Menu 从 DropdownMenu 目录导入运行时模块**，否则会形成组件间不必要的耦合。
+`DropdownMenu` / `ContextMenu` / `Menu` 共享内部 `menu-core` 与 `MenuEntry` 类型；`MenuEntry` 应放在中立内部模块（如 `src/foundations/interaction/menu/types.ts`）并由主入口导出类型，**不要让 Menu 从 DropdownMenu 目录导入运行时模块**，否则会形成组件间不必要的耦合。
 
 ### 3.3 M3 导航
 
@@ -290,13 +298,14 @@ graph LR
   ArchiveStamp --> Icons
   ArchiveCover --> Image
   ArchiveCover --> ImageLayer
-  ArchiveCover --> FilmFrame[FilmFrame 内部]
+  ArchiveCover --> FilmFrame[FilmFrame 公开候选]
   ArchiveIndex
-  ArchiveLabel -.-> Tag
-  PaperSheet -.-> Panel
 ```
 
-虚线表示“若保留独立组件”的建议关系；默认建议 ArchiveLabel 并入 Tag、ImageLayer/FilmFrame/PaperSheet 内部化。
+- `ImageLayer` 是 Image/ArchiveCover 的内部能力，不是公开节点。
+- `PaperSheet` 是 Surface/Panel 的内部能力，不是公开节点。
+- `ArchiveLabel` 已并入 `Tag variant="archive"`，不是公开节点。
+- `FilmFrame` 是公开候选；`ArchiveCover frame="film"` 复用其实现。
 
 ## 4. 依赖清单（非平凡部分）
 
@@ -306,7 +315,7 @@ graph LR
 | IconButton | Button（样式/行为）、Spinner | Tooltip（consumer 组合） | Popover、Dialog |
 | Tooltip | 内部 OverlayPortal/Positioner/Presence | — | Button、IconButton |
 | FormField | 内部 Slot、useId | — | 任何具体表单控件 |
-| RadioGroup | Radio（context） | — | Select、Checkbox |
+| RadioGroup | RadioGroupItem（context） | — | Select、Checkbox |
 | Select | 内部 Overlay/Typeahead/Icons | FormField | DropdownMenu、Menu |
 | DatePicker | 内部 Overlay/日期工具/Icons | Button/IconButton | Popover、Calendar 公开组件 |
 | Dialog | 内部 Portal/Focus/LayerStack、IconButton | Button（consumer footer） | AlertDialog（反向） |
@@ -325,15 +334,15 @@ graph LR
 | Steps | 内部 Icons | — | Progress、Timeline |
 | Panel | 内部 Surface 机制 | — | Card（反向） |
 | Card | Panel（表面/布局） | — | Archive 层 |
-| Table | Checkbox、RadioGroup/Radio、Spinner | Pagination（consumer 组合） | Pagination（内置）、Menu |
+| Table | Checkbox、RadioGroup/RadioGroupItem、Spinner | Pagination（consumer 组合） | Pagination（内置）、Menu |
 | Statistic | Skeleton | — | Progress |
 | Tree | 内部 Roving/Typeahead/Icons | ContextMenu（consumer 组合） | Menu（语义替代） |
 | ArchiveCard | Card、ArchiveMetadata | ArchiveCover/ArchiveStamp（ReactNode） | ArchivePanel |
 | ArchivePanel | Panel、ArchiveHeader | ArchiveIndex（children） | ArchiveCard |
 | ArchiveMetadata | Descriptions（建议实现复用） | — | ArchiveCard（反向） |
-| ArchiveCover | Image、内部 ImageLayer/FilmFrame | ArchiveStamp/Tag（ReactNode） | ArchiveCard（反向） |
-| ArchiveLabel（待确认） | Tag（若合并） | — | ArchiveStamp |
-| ImageLayer / FilmFrame / PaperSheet | 资产/内部 Surface | — | 任何组件（若内部化） |
+| ArchiveCover | Image、内部 ImageLayer、FilmFrame（frame="film"） | ArchiveStamp/Tag（ReactNode） | ArchiveCard（反向） |
+| FilmFrame | 内部齿孔/画框资产 | — | ArchiveCard（反向） |
+| ImageLayer / PaperSheet | 内部 Image/Surface 能力 | — | 任何公开组件依赖 |
 
 ## 5. 循环依赖检查
 
@@ -358,7 +367,7 @@ graph LR
 
 1. `useControllableState`：统一下列组件行为（Select、DatePicker、Tabs、Accordion、Dialog、DropdownMenu、Pagination、Tree 等）。
 2. `OverlayPortal` / `OverlayPositioner` / `DismissableLayer` / `FocusScope` / `LayerStack` / `Presence`。
-3. `RovingFocus` / `Typeahead`（Tabs、Menu、DropdownMenu、Tree、RadioGroup 可复用）。
+3. `RovingFocus` / `Typeahead`（Tabs、Menu、DropdownMenu、Tree、RadioGroup 可复用）；定位使用 `@floating-ui/react`（Q1）。
 4. 内部 Slot（FormField.Control）与 ref 合并。
 5. 内部 Icons（chevron、check、close、plus/minus、calendar、arrow、error）。
 6. 日期工具（`YYYY-MM-DD` 本地日历；闰年/周首日）。

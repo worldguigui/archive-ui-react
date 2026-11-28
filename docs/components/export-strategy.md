@@ -15,102 +15,67 @@
 - 所有组件使用具名导出，不使用 default export。
 - 所有公共类型从主入口导出；内部实现类型不导出。
 
-## 2. 建议的源码结构
+## 2. 目标源码结构（Q16 已确认）
 
 ```text
 src/
+├── foundations/
+│   ├── tokens/          # Primitive/Semantic CSS Token + TS 镜像
+│   ├── theme/           # data-theme 语义映射
+│   ├── icons/           # 内部图标（Q13）
+│   ├── utilities/       # cn、hooks、ref、date、slot
+│   └── interaction/     # overlay/focus/dismiss/layer/menu/roving/typeahead
 ├── components/
 │   ├── general/
 │   │   ├── Button/{Button.tsx, index.ts}
-│   │   ├── IconButton/...
-│   │   ├── Typography/...
-│   │   ├── Badge/...
-│   │   ├── Tag/...
-│   │   ├── Divider/...
-│   │   ├── Spinner/...
-│   │   ├── Skeleton/...
-│   │   ├── Avatar/...
-│   │   ├── Tooltip/...
+│   │   ├── IconButton/... Typography/... Badge/... Tag/...
+│   │   ├── Divider/... Spinner/... Skeleton/... Avatar/... Tooltip/...
 │   │   └── index.ts
 │   ├── form/
-│   │   ├── Input/...
-│   │   ├── Textarea/...
-│   │   ├── Checkbox/...
-│   │   ├── Radio/...
-│   │   ├── Switch/...
-│   │   ├── Select/...
-│   │   ├── NumberInput/...
-│   │   ├── Slider/...
-│   │   ├── DatePicker/...
-│   │   ├── FormField/...
+│   │   ├── Input/... Textarea/... Checkbox/...
+│   │   ├── RadioGroup/{RadioGroup.tsx, RadioGroupItem.tsx, index.ts}
+│   │   ├── Switch/... Select/... NumberInput/... Slider/...
+│   │   ├── DatePicker/... FormField/...
 │   │   └── index.ts
 │   ├── feedback/
-│   │   ├── Dialog/...
-│   │   ├── AlertDialog/...
-│   │   ├── Popover/...
-│   │   ├── DropdownMenu/...
-│   │   ├── ContextMenu/...
+│   │   ├── Dialog/... AlertDialog/... Popover/...
+│   │   ├── DropdownMenu/... ContextMenu/...
 │   │   ├── Toast/...          # ToastProvider + useToast + 内部展示项
-│   │   ├── Alert/...
-│   │   ├── Progress/...
-│   │   ├── Accordion/...
+│   │   ├── Alert/... Progress/... Accordion/...
 │   │   └── index.ts
 │   ├── navigation/
-│   │   ├── Tabs/...
-│   │   ├── Breadcrumb/...
-│   │   ├── Pagination/...
-│   │   ├── Menu/...
-│   │   ├── NavigationMenu/...
-│   │   ├── Steps/...
+│   │   ├── Tabs/... Breadcrumb/... Pagination/...
+│   │   ├── Menu/... NavigationMenu/... Steps/...
 │   │   └── index.ts
 │   ├── data-display/
-│   │   ├── Panel/...
-│   │   ├── Card/...
-│   │   ├── List/...
-│   │   ├── Table/...
-│   │   ├── Timeline/...
-│   │   ├── Empty/...
-│   │   ├── Descriptions/...
-│   │   ├── Image/...
-│   │   ├── Statistic/...
-│   │   ├── Tree/...
+│   │   ├── Panel/... Card/... List/... Table/...
+│   │   ├── Timeline/... Empty/... Descriptions/...
+│   │   ├── Image/... Statistic/... Tree/...
 │   │   └── index.ts
 │   └── archive/
-│       ├── ArchiveCard/...
-│       ├── ArchivePanel/...
-│       ├── ArchiveHeader/...
-│       ├── ArchiveMetadata/...
-│       ├── ArchiveStamp/...
-│       ├── ArchiveCover/...
-│       ├── ArchiveIndex/...
+│       ├── ArchiveCard/... ArchivePanel/... ArchiveHeader/...
+│       ├── ArchiveMetadata/... ArchiveStamp/... ArchiveCover/... ArchiveIndex/...
+│       ├── FilmFrame/...      # 公开候选，视觉待确认
 │       └── index.ts
-├── internal/
-│   ├── overlay/
-│   ├── menu/                  # MenuEntry 类型 + menu core
-│   ├── icons/
-│   ├── slot/
-│   ├── date/
-│   ├── surface/
-│   └── hooks/
 ├── styles/
-│   ├── components/
-│   │   ├── button.css
-│   │   ├── icon-button.css
-│   │   └── ...
-│   ├── tokens/ themes/ materials/
+│   ├── components/            # 扁平组件 CSS
+│   ├── base.css
+│   ├── materials/
 │   └── style.css
-├── tokens/
-├── utils/cn.ts
+├── assets/                    # 运行时美术资源
 └── index.ts
 ```
 
 说明：
 
-- `Panel` 从 `src/components/Panel/` 移到 `src/components/data-display/Panel/`；**公共导入路径不变**，但这是一次仓库结构变更，需确认。
-- 域 `index.ts` 是内部聚合，不是公共子路径；避免调用方依赖域路径。
-- `internal/` 不导出任何内容，不出现在 `package.json` 的 `exports` 中。
-- 样式文件保持现有的扁平 `styles/components/{component}.css`（不按域再分一层），减少对 `style.css` 的改动；组件数量增加不构成必须分组的理由。
-- 不新增路径别名；内部使用相对路径，避免扩展构建配置。
+- **Q16 已确认**按功能域组织；`foundations/` 承载 Token/主题/图标/工具/内部交互，`components/` 只放公开组件。
+- `Panel` 从 `src/components/Panel/` 移到 `src/components/data-display/Panel/`；公共导入路径不变。
+- `RadioGroup` 目录同时包含 `RadioGroup.tsx` 与 `RadioGroupItem.tsx`；不保留 `Radio/`。
+- `ArchiveLabel`、`ImageLayer`、`PaperSheet` 不进入公开组件目录；ImageLayer/PaperSheet 如需源码，放在 `foundations` 或对应组件的内部实现中。
+- `foundations/interaction` 不导出任何内容，不出现在 `package.json` 的 `exports` 中。
+- 样式文件保持扁平 `styles/components/{component}.css`，不按域再分一层。
+- 不新增路径别名；内部使用相对路径。
+- 本阶段不移动任何文件；迁移在 M1 开始前执行。
 
 ## 3. 导出层级
 
@@ -162,12 +127,12 @@ export * from './components/archive';
 | 组件 Props | `ButtonProps`、`DialogProps`、`TableProps<Row>` |
 | 公开联合类型 | `ButtonVariant`、`DialogSize`、`TabsProps` 的 `orientation` 等 |
 | 数据模型 | `SelectOption`、`MenuEntry`、`TableColumn<Row>`、`TableSort`、`TreeNode`、`BreadcrumbItem`、`StepItem`、`TimelineItem`、`DescriptionItem`、`ArchiveMetadataItem` |
-| Toast API | `ToastOptions`、`ToastProviderProps`、`ToastApi` |
+| Toast API | `ToastOptions`、`ToastShowOptions`、`ToastProviderProps`、`ToastApi` |
 | 共享基础类型 | `Size`、`SurfaceMaterial`、`AccentTone`、`FeedbackTone`、`Orientation`、`Align`、`Placement`、`HeadingLevel`、`SurfaceScaleProps`、`OverlayStateProps` |
 
 不导出：内部 context 类型、`Slot`、`MenuCore`、`OverlayPositioner`、测试辅助类型、任何 `Internal*` 命名类型。
 
-`MenuEntry` 必须由中立内部模块定义、从主入口导出，禁止调用方从 `components/feedback/DropdownMenu` 深层导入。
+`MenuEntry` 必须由中立内部模块（`src/foundations/interaction/menu/types.ts`）定义、从主入口导出，禁止调用方从 `components/feedback/DropdownMenu` 深层导入。
 
 ## 4. 子路径导入评估
 
@@ -199,28 +164,33 @@ export * from './components/archive';
 }
 ```
 
-- 新增组件目录后，Vite 仍从 `src/index.ts` 打包；类型声明通过 `tsc -p tsconfig.lib.json` 生成到 `dist/components/...`，由 `dist/index.d.ts` 引用。
+- 新增组件目录后，Vite 仍从 `src/index.ts` 打包；类型声明通过 `tsc -p tsconfig.lib.json` 生成到 `dist/components/...` 与 `dist/foundations/...`，由 `dist/index.d.ts` 引用。
 - 不新增 `exports` 子路径；否则必须同步构建与类型声明，本阶段不做。
-- 不把 `internal/` 编译成公共可导入路径；它会被 tsc 产出 `.d.ts`，但没有 exports 入口，调用方不应依赖。
+- 不把 `foundations/interaction` 或内部实现编译成公共可导入路径；它会被 tsc 产出 `.d.ts`，但没有 exports 入口，调用方不应依赖。
 
-## 6. 当前公共符号的处置建议
+## 6. 当前公共符号的处置（Q15/Q17 已确认）
 
-| 当前导出 | 建议 | 说明 |
+| 当前导出 | 决策 | 说明 |
 | --- | --- | --- |
-| `Panel` | 保留，正式 API 需审核 | 现有验证组件；M3 迁移 |
-| `PanelProps` / `PanelMaterial` | 保留并扩展 | `PanelMaterial` 建议与 `SurfaceMaterial` 统一/别名，需确认 |
-| `cn` | **建议移出公共 API** | 内部 class 工具，不应成为组件库契约；删除是破坏性变更，需确认 |
-| `primitives` / `semanticDark` / `semanticLight` | 暂保留 | 架构注明用于脚本/主题工具；若保留，文档必须标注“非组件 API” |
-| `typography` / `spacing` TS Token | 暂保留 | 同上；避免调用方直接用它们生成第二套样式 |
+| `Panel` | 保留并正式化 | 删除 `tier`；使用 `variant="default\|editorial"`；默认无 hover |
+| `PanelProps` / `PanelMaterial` | 保留 `PanelProps`；**删除 `PanelMaterial`** | 统一使用 `SurfaceMaterial`，不保留兼容别名（Q17） |
+| `cn` | **移出公共 API** | 内部 class 工具，不作为组件库契约（Q15） |
+| `primitives` / `ColorPrimitives` | **移出公共 API** | Primitive 色板是内部实现，不应成为公共主题 API |
+| `semanticDark` / `semanticLight` | 保留 | 语义色的只读镜像，供主题工具使用 |
+| `typography` / `spacing` TS Token | 保留 | 稳定、有工具价值；CSS Variables 仍是权威来源 |
 
-本阶段不修改 `src/index.ts`；以上为 M1 前的 API 清理建议。
+规则：
+
+- CSS Variables 是主题与视觉的权威来源；TS Token 是只读镜像，不用于组件样式。
+- 不为了让内部开发方便而扩大公共导出。
+- 本阶段不修改 `src/index.ts`；以上在 M1 前执行。
 
 ## 7. 使用与构建验证
 
 ```tsx
 import 'archive-ui-react/style.css';
-import { Button, Card, Input, Select } from 'archive-ui-react';
-import type { SelectOption, TableColumn } from 'archive-ui-react';
+import { Button, Card, Input, Select, RadioGroup, RadioGroupItem } from 'archive-ui-react';
+import type { SelectOption, TableColumn, MenuEntry } from 'archive-ui-react';
 ```
 
 - 类型导入与值导入分开；确保 `verbatimModuleSyntax`/`isolatedModules` 下可用（当前 tsconfig 未启用 `verbatimModuleSyntax`，但保持习惯）。
@@ -231,10 +201,16 @@ import type { SelectOption, TableColumn } from 'archive-ui-react';
   - 未使用组件可被 tree-shaking（检查产物）。
 - Playground 继续使用根导入路径，不引用内部路径。
 
-## 8. 待确认
+## 8. 已确认与待确认
 
-1. 是否接受按域分组目录（需移动 Panel）。
-2. 是否将 `cn` 移出公共 API。
-3. 是否继续导出 TS Token；若保留，文档如何标注。
-4. `PanelMaterial` 是保留旧名，还是统一为 `SurfaceMaterial`（需兼容策略）。
-5. 未来是否需要 CSS 拆分/子路径；本阶段明确不做。
+已确认：
+
+1. 按域分组目录 + `foundations/`（Q16）；迁移在 M1 前执行。
+2. `cn` 与 Primitive TS Token 移出公共 API（Q15）。
+3. 统一 `SurfaceMaterial`，删除 `PanelMaterial`（Q17）。
+4. 不新增子路径导出；首版全量 CSS。
+
+仍待确认：
+
+1. 未来是否需要 CSS 拆分/子路径（本阶段明确不做）。
+2. TS 语义 Token 的生成方式（手写镜像 vs 从 CSS 生成）——工程实现问题，M1 前决定。

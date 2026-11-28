@@ -1,7 +1,7 @@
 # Image
 
 > 状态：草案（阶段一）· 需人工审核。M3 数据展示。
-> 图片处理（archival / film）依赖未来资产与视觉实现；本文件先定义 API。
+> 图片处理（archival / film）已有视觉原型，见 [visual-specs/image-treatment.md](../visual-specs/image-treatment.md)；正式实现仍待确认。
 
 ## 1. 职责
 
@@ -72,7 +72,10 @@ export interface ImageProps
 
 - `ratio` 使用 CSS `aspect-ratio`；无 ratio 时保持固有尺寸。
 - `fit` 映射 object-fit；不通过背景图模拟。
-- `treatment="archival"`：建议暖色调、轻暗角、可读性遮罩；`film`：冷调、颗粒、镜头暗角。两者必须以资产/轻量叠加实现，具体参数待视觉立项；V1 可先不实现，但不得用不可控的运行时滤镜冒充。
+- `treatment="archival"`：轻微降饱和 + 略柔和对比 + 极轻颗粒 + 可选极轻纸张色调；**默认无暗角**；不做统一黄褐滤镜。
+- `treatment="film"`：保留摄影明暗关系 + 轻微色偏 + 细颗粒 + 轻微暗角 + 可选克制高光光晕；不做漏光/划痕/厚遮罩。
+- 两者成像逻辑不同，不可都实现为“降饱和 + 棕色调 + 噪点”。
+- 原型参数（候选）：Archival `saturate(.86) contrast(.95) brightness(1.02) sepia(.06)`，grain .07，无暗角；Film `saturate(1.02) contrast(1.08) brightness(.97)`，grain .16，轻暗角，轻冷暖分层。详见视觉规范。
 - 图片与文字叠加侧必须有遮罩渐变（`--au-color-overlay`），保证对比度。
 - `frame="hairline"` 使用 hairline 结构线；不使用金属厚边框。
 - 图注使用 caption/secondary，左对齐。
@@ -129,4 +132,6 @@ export interface ImageProps
 - 不依赖 ArchiveCover；内部可使用共享 ImageLayer 实现处理层（不公开）。
 - 不引入图片 CDN/懒加载库；使用原生能力。
 - 处理层不得阻挡 pointer events；不得造成布局位移。
+- 原型使用 CSS filter + 叠加层；正式实现需验证性能、SSR、打印与“滤镜进资产”的边界，不得把原型参数直接当成最终实现。
+- Image Treatment 与 FilmFrame/PaperSheet 独立：前者处理图片，后两者是外部画框/纸张表面。
 - 不硬编码遮罩色；使用语义 overlay/vignette 变量。

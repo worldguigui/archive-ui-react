@@ -25,7 +25,7 @@
 | `archiveNo` | `string` | **必填** | 档案编号，保留前导零/连字符 |
 | `title` | `ReactNode` | **必填** | 档案标题 |
 | `subtitle` | `ReactNode` | — | 副标题/系列名 |
-| `classification` | `ReactNode` | — | 分类/密级；通常为 Tag/ArchiveLabel |
+| `classification` | `ReactNode` | — | 分类/密级；通常为 `Tag`（档案编号用 `variant="archive"`） |
 | `date` | `ReactNode` | — | 日期展示；不解析 |
 | `summary` | `ReactNode` | — | 摘要 |
 | `metadata` | `ArchiveMetadataItem[]` | — | 结构化元数据，内部渲染 ArchiveMetadata |
@@ -78,14 +78,14 @@ export interface ArchiveCardProps extends Omit<HTMLAttributes<HTMLElement>, 'tit
 
 - 默认 paper 材质，强度等级 2；密集列表可降为 plain 避免噪声。
 - 结构：编号行（numeric） + 标题（display/title） + 分类/日期 meta + 摘要 + 元数据 + 印章/操作/页脚。
-- 编号使用 numeric 字体；标题使用 display/editorial；分类使用 Tag/ArchiveLabel；元数据使用 ArchiveMetadata。
+- 编号使用 numeric 字体；标题使用 display/editorial；分类使用 `Tag`（`variant="archive"`）；元数据使用 ArchiveMetadata。
 - 印章位置建议右上/右下，允许小角度旋转；同一列表不要每张都盖章。
 - 封面由 ArchiveCover 提供，比例由封面控制；卡片不裁剪任意媒体。
 - 选中态使用边框/编号标记 + 背景，不只靠颜色。
 
 ## 6. 组合与扩展
 
-- 封面：ArchiveCover 或 Image；印章：ArchiveStamp；分类：Tag/ArchiveLabel；元数据：结构化 `metadata` 或传入 ArchiveMetadata。
+- 封面：ArchiveCover 或 Image；印章：ArchiveStamp；分类：`Tag`（`variant="archive"`）；元数据：结构化 `metadata` 或传入 ArchiveMetadata。
 - 需要点击整卡：调用方用 `<a>` 包裹 ArchiveCard（避免内部再嵌套链接/按钮），或只让标题成为链接。组件不内置 `href`。
 - 需要“档案操作菜单”：actions 中放 DropdownMenu/IconButton。
 - 不把 ArchiveCard 用作通用 Card；需要完全自由布局时用 Card。

@@ -56,7 +56,7 @@ export interface TimelineProps extends Omit<HTMLAttributes<HTMLOListElement>, 'c
 - 状态：Default、Complete、Current、Error、Pending。
   - `current` 使用 gold/oxide 标记；
   - `complete` 可使用 check；
-  - `error` 使用 danger 色（Token 缺口）；
+  - `error` 使用 `--au-color-status-danger-*`（色值待确认）；
   - `pending` 降低对比度。
 - 状态不是交互，用户不能点击切换。
 - `dateTime` 存在且 `timestamp` 为文本时，用 `<time dateTime>` 包装。
@@ -115,5 +115,5 @@ export interface TimelineProps extends Omit<HTMLAttributes<HTMLOListElement>, 'c
 
 - 依赖内部图标（check/error）但不强制；无组件依赖。
 - 连接线用 CSS 伪元素或装饰 span；不得占用材质槽（Timeline 无材质）。
-- 不硬编码颜色；error/complete 色等待状态 Token。
+- 不硬编码颜色；error/complete 使用 status Token（色值待确认）。`status` 是结构状态，不改成 `tone` 的唯一轴（Q18）。
 - 不自动格式化时间；不引入日期库。

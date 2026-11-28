@@ -104,7 +104,7 @@ export interface SelectProps
 - 弹层使用 plain 轻表面、hairline 边框、`--au-shadow-deep`；最大高度约 320px，超出滚动。
 - 选中项使用勾选标记 + 文字/边框变化，不只靠底色；禁用项降低对比度。
 - 清空按钮为小尺寸图标按钮，出现在触发区域尾部；不覆盖文字。
-- 无效态使用 danger 色（Token 缺口）；焦点环与 Input 一致。
+- 无效态使用 `--au-color-status-danger-*`（色值待确认）；焦点环与 Input 一致。
 
 ## 7. 组合与扩展
 

@@ -71,7 +71,7 @@
 - 导航区属于中密度区域：允许 plain 材质与一级母题，装饰克制。
 - 激活项使用古金文字或锈橙标记 + 结构线位置变化；不能只靠颜色。
 - 分隔符与连接线使用结构线 Token；不要所有线同粗同色。
-- Steps 的编号使用 numeric 字体并等宽对齐；完成态可使用内部图标（check），当前态用 gold，错误态需 danger Token。
+- Steps 的编号使用 numeric 字体并等宽对齐；完成态可使用内部图标（check），当前态用 gold，错误态使用 `--au-color-status-danger-*`（色值待确认）。
 - Pagination 当前页用 `aria-current="page"` 与边框/底色双重表达。
 
 ## 7. 组件边界细化

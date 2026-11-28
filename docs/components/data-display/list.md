@@ -80,7 +80,7 @@ export interface ListProps extends Omit<HTMLAttributes<HTMLUListElement>, 'child
 ## 7. 组合与扩展
 
 - 前导头像用 Avatar；trailing 操作可用 IconButton/DropdownMenu，但交互元素不得嵌套在链接内。
-- 需要多选/单选时，调用方用 Checkbox/Radio 作为 leading，并自行管理状态；List 不提供 selection API。
+- 需要多选/单选时，调用方用 Checkbox/RadioGroupItem 作为 leading，并自行管理状态；List 不提供 selection API。
 - 空状态用 Empty 传入 `empty`，或在外层条件渲染。
 - 需要列对齐或排序时使用 Table。
 

@@ -60,6 +60,8 @@ Primitive（原始值）→ Semantic（用途映射）→ Component（组件引�
 
 TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景（Playground 主题编辑器、未来的主题工具）使用。
 
+> 组件 API 阶段一（2026-11-28）已确认新增状态色、disabled、focus、z-index 与 motion Token；命名、用途与待确认色值见 [docs/components/tokens.md](components/tokens.md)。这些 Token 尚未写入 `src/styles/`，不改变本规范已冻结的视觉基线。
+
 命名规范：CSS 变量统一 `--au-{类别}-{名称}`；class 统一 `au-` 前缀 BEM。
 
 ## 三、维度 01 · 色彩体系
@@ -109,6 +111,20 @@ TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景�
 | `--au-color-shadow` | `rgba(0,0,0,.45)` | `rgba(53,45,37,.2)` | 阴影基色 |
 
 **使用边界：** 强调色在同一视图中只允许一个视觉主角；正文区禁止使用强调色；背景三级纵深（canvas → surface → elevated）必须通过明度差表达层级，不靠边框堆叠。
+
+### 状态色（阶段一新增，待批准）
+
+| 语义 | 色彩方向 | 用途 |
+|---|---|---|
+| success | Moss | 成功、正常、完成 |
+| warning | Antique Gold | 警告、待处理 |
+| danger | Oxide | 错误、危险、失败 |
+| info | Fog Blue | 信息、说明 |
+
+- 只用于小面积图标、文字、边框与浅色背景；不默认大面积填充。
+- 明暗主题分别取值，不复用同一组色值。
+- 具体候选值、对比度与 Badge/Alert/Toast 截图见 [视觉规范](components/visual-specs/status-colors.md)。
+- 这些 Token 尚未写入 `src/styles/`，待视觉批准后落地；不改变本规范既有的品牌色板。
 
 **后续计划：** `rainy`（蓝灰琥珀）、`botanical`（苔绿）、`archival`（酒红古铜）场景主题，共享同一套语义名。
 
@@ -232,6 +248,8 @@ TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景�
 
 如果所有页面都像海报——漂亮但难用；都像后台——好用但没有表现力。
 
+Editorial Panel 的组件级排版原型（Default vs Editorial）见 [视觉规范](components/visual-specs/panel-editorial.md)；差异来自信息层级与留白，不来自角饰或阴影。
+
 ## 九、维度 07 · 疏密节奏（使用规范）
 
 - **高密度区**：信息、表格、列表 → 装饰几乎为零（材质等级 0–1），靠明暗与发丝线分区。
@@ -248,6 +266,8 @@ TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景�
 - 允许人物局部裁切、主体偏移——电影剧照式的不完整性比完整展示更有表现力；
 - 颗粒与色散强度对齐材质等级表；
 - 图片与文字叠加时，文字侧必须有遮罩渐变保证可读性（`--au-color-overlay`）。
+
+组件级 Image Treatment 原型（Archival / Film）见 [视觉规范](components/visual-specs/image-treatment.md)；尚未写入正式组件。Archival 默认无暗角，Film 可轻暗角/细颗粒，两者不得实现为同一套降低饱和度滤镜。
 
 ## 十一、维度 09 · 仪式性交互（Ritual Interaction）
 

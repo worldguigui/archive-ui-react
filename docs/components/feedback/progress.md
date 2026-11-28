@@ -106,4 +106,4 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
 - 无组件依赖；环形可用 CSS conic-gradient 或 SVG；不引入图表库。
 - 进度填充的宽度/弧长由计算所得，不暴露内部样式变量。
 - 动画使用 transform 而非布局属性，避免重排。
-- 不硬编码状态色；完成态如需 success 色，等待 Token。
+- 不硬编码状态色；完成态如需 success 色，使用 `--au-color-status-success-*`（色值待确认）。

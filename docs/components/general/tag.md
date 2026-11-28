@@ -6,7 +6,7 @@
 
 承载分类、状态或筛选条件的短标签；可选带移除按钮。它是内容标签，不是计数角标。
 
-**使用场景**：分类、关键词、筛选条件、档案分类（未来 archive variant）。
+**使用场景**：分类、关键词、筛选条件、档案分类/编号（`variant="archive"`）。
 **不适用**：未读计数（用 Badge）；可点击的导航（用链接/Button）；长段说明（用 Alert/Typography）。
 **区别**：Tag 可承载文本与移除行为；Badge 表达数量/圆点状态。
 
@@ -15,13 +15,14 @@
 - Tag 本身不是按钮；需要点击筛选时，调用方应使用 Button 或带 `onClick` 的专用筛选组件，而不是让 Tag 变成按钮。
 - 移除按钮是 Tag 内部唯一的交互元素；没有 `onRemove` 时不渲染移除按钮。
 - V1 不支持拖拽排序、内嵌表单控件、任意复杂子组件。
-- ArchiveLabel 建议并入 Tag 的 `variant="archive"`；该扩展待确认，当前不实现。
+- Q8 已确认：ArchiveLabel 并入 Tag 的 `variant="archive"`，不再独立公开组件。
+- Tag 的 `tone` 仍表示分类/强调，不是状态；状态请用 Badge/Alert/Toast/ArchiveStamp（Q18）。
 
 ## 3. Props
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `variant` | `'outline' \| 'solid' \| 'ghost'` | `'outline'` | 视觉强调 |
+| `variant` | `'outline' \| 'solid' \| 'ghost' \| 'archive'` | `'outline'` | 视觉强调；archive 为档案分类/编号预设 |
 | `tone` | `AccentTone` | `'neutral'` | 颜色语义 |
 | `size` | `'sm' \| 'md'` | `'md'` | 标签尺寸 |
 | `icon` | `ReactNode` | — | 前置图标，装饰性 |
@@ -35,7 +36,7 @@ import type { HTMLAttributes, MouseEvent, ReactNode } from 'react';
 import type { AccentTone } from '../api-conventions';
 
 export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
-  variant?: 'outline' | 'solid' | 'ghost';
+  variant?: 'outline' | 'solid' | 'ghost' | 'archive';
   tone?: AccentTone;
   size?: 'sm' | 'md';
   icon?: ReactNode;
@@ -56,7 +57,8 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
 ## 5. 视觉
 
 - `outline`：透明底 + hairline 边框；`solid`：表面色 + 文字；`ghost`：无边框，仅文字与图标。
-- 标签文本使用 UI 字体与 label 字距；档案分类如果需要等宽编号，等待 `archive` variant 结论。
+- 标签文本使用 UI 字体与 label 字距；`archive` variant 使用细线/低装饰与 numeric 编号的视觉方向，具体样式待视觉确认。
+- `archive` variant 不改变交互模型：仍是无 `onRemove` 时为纯展示；档案编号建议不带移除按钮。
 - 移除按钮为小尺寸图标按钮，命中区至少 24×24px；不得仅用 12px 图标响应点击。
 - 不使用渐变；强调通过边框/文字颜色，不通过大面积色块。
 
@@ -78,6 +80,8 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
 ```tsx
 <Tag tone="gold">机密</Tag>
 <Tag variant="solid" tone="accent">待归档</Tag>
+<Tag variant="archive">AR-1972-031</Tag>
+<Tag variant="archive" tone="gold">特藏</Tag>
 <Tag icon={<StarIcon aria-hidden />}>重点</Tag>
 <Tag onRemove={() => remove(id)}>可移除分类</Tag>
 <Tag onRemove={() => remove(id)} removeLabel="移除分类：雨夜">雨夜</Tag>
@@ -95,5 +99,5 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement> {
 
 - 依赖内部 close 图标；不依赖 IconButton（避免为一个小按钮引入完整按钮 API）。
 - Tag 根为 `<span>`；移除按钮是内部 `<button>`，不得嵌套交互元素。
-- `variant="archive"` 与 ArchiveLabel 的合并需确认后再加入联合类型；当前不预留无效值。
+- `variant="archive"` 已按 Q8 合并；不再保留 ArchiveLabel 的 `code` 独立 prop，编号使用 children 中的 numeric 文本。
 - 状态色 `danger` 不用于 Tag；Tag 的语义是分类，不是错误。

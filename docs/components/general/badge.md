@@ -25,7 +25,7 @@
 | `max` | `number` | `99` | 超过时显示 `{max}+` |
 | `showZero` | `boolean` | `false` | `count=0` 是否显示 |
 | `dot` | `boolean` | `false` | 圆点模式；与 count 互斥，dot 优先 |
-| `tone` | `FeedbackTone` | `'neutral'` | 视觉语义；status tone 待 Token |
+| `tone` | `FeedbackTone` | `'neutral'` | 视觉语义；status tone 使用 `tokens.md` 候选值，待视觉批准 |
 | `size` | `'sm' \| 'md'` | `'md'` | 标记尺寸；不与控件 Size 完全同义 |
 | `label` | `string` | — | 可访问描述；dot 模式必填，count 模式用于补充语义 |
 | `children` | `ReactNode` | — | 被标记的内容；提供时启用附着布局 |
@@ -54,7 +54,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 - count 模式：小尺寸数字，numeric 字体，确保对齐；超过 `max` 显示 `max+`。
 - dot 模式：小圆点，不使用数字；必须有 `label` 供屏幕阅读器理解。
-- tone 使用语义层；`success/warning/danger/info` 当前缺 Token，见 `api-conventions.md` §12.2。
+- tone 使用语义层；`success/warning/danger/info` 使用 `--au-color-status-*`（见 `tokens.md`）。
+- 状态色原型与 Badge/Alert/Toast 对比见 [status-colors.md](../visual-specs/status-colors.md) 与 [截图](../assets/visual/status-colors.png)；候选值待人工批准。
 - 附着布局：badge 绝对定位在内容右上角；不改变父内容布局尺寸。
 - 不使用发光动画；状态变化以即时切换为主。
 
@@ -97,4 +98,4 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 - 无组件依赖；可选用内部 VisuallyHidden 或 `aria-label`。
 - 附着模式需要 `position: relative` 包装，不能改变子元素的定位上下文假设。
 - 数字使用 numeric 字体并保持圆形/胶囊尺寸稳定；三位数以上需要自适应宽度。
-- 状态色 Token 未建立前，`success/warning/danger/info` 不得以场景 Primitive 硬编码。
+- 状态色 Token 值未批准前，`success/warning/danger/info` 不得以场景 Primitive 硬编码，也不得发布最终视觉。

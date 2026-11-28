@@ -22,7 +22,7 @@
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
 | `variant` | `'solid' \| 'outline' \| 'ghost' \| 'link'` | `'solid'` | 视觉强调层级 |
-| `tone` | `AccentTone \| 'danger'` | `'neutral'` | 颜色语义；`danger` 依赖缺失 Token |
+| `tone` | `AccentTone \| 'danger'` | `'neutral'` | 颜色语义；`danger` 使用 `tokens.md` 的 status Token（色值待确认） |
 | `size` | `Size` | `'md'` | 32 / 40 / 48 高 |
 | `disabled` | `boolean` | `false` | 原生 disabled |
 | `loading` | `boolean` | `false` | 进行中；阻止激活，保留焦点与 `aria-busy` |
@@ -65,7 +65,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 - `solid`：`bg-elevated` 底 + hairline 边框；hover 边框提亮至 metal 并叠加克制暖光。
 - `outline`：透明底 + 边框；`ghost`：无边框，hover 显示表面色；`link`：无背景，以下划线/字重表达。
-- tone 只改变文字、边框与焦点色，不使用大面积填充渐变；`danger` 需要状态 Token。
+- tone 只改变文字、边框与焦点色，不使用大面积填充渐变；`danger` 使用 `--au-color-status-danger-*`。
 - 字号使用 UI 字体；标签字距略增（label 角色），数字/编号用 numeric 由内容决定。
 - 尺寸为建议值：sm 32 / md 40 / lg 48；触屏场景通过外层内边距补足命中区。
 
@@ -106,4 +106,4 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 - 依赖 Spinner（loading）与内部 `cn`；不依赖 Tooltip / IconButton。
 - Spinner 必须 `aria-hidden` 或由 Button 统一声明 `aria-busy`，避免重复播报。
 - 不硬编码颜色；hover 光效使用 `--au-glow-gold`，禁止彩色渐变。
-- 视觉数值待 Playground 校准；`danger` tone 在 Token 补齐前不得实现为“看起来像错误”。
+- 视觉数值待 Playground 校准；`danger` tone 在状态色值批准前不得发布最终视觉，也不得用 accent 冒充。

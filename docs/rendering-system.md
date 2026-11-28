@@ -11,7 +11,7 @@ archive-ui-react 的目标不是一套 CSS 皮肤库，而是一套**具有完�
 
 1. **视觉风格由组件库统一定义，美术资源由项目维护者提供。** 所有美术资源由本项目设计、绘制或程序生成（含致敬性复用），随组件库一起维护与分发。
 2. **"自定义"指项目内部自制和替换美术资源**（对内的资产生产管线），不代表向组件调用者开放任意主题创作能力。调用方可使用的只有字符串预设与少量强度调整参数。
-3. **基础使用保持简单，高级渲染细节由组件内部管理。** 例如 `<Panel material="paper" tier="editorial" />` 一行即得完整视觉；卡片内部叠加了多少图层、用了什么技术，调用方无感。
+3. **基础使用保持简单，高级渲染细节由组件内部管理。** 例如 `<Panel material="paper" variant="editorial" />` 一行即得完整视觉；卡片内部叠加了多少图层、用了什么技术，调用方无感。
 
 ## 二、五层渲染模型
 
@@ -80,7 +80,7 @@ archive-ui-react 的目标不是一套 CSS 皮肤库，而是一套**具有完�
 
 ## 六、预设 API 与合成规则
 
-- **基础配置**：字符串预设 prop —— `material` / `lighting` / `decoration`（`tier` 已实现）。选择的是库内定义好的资产组合与档位。
+- **基础配置**：字符串预设 prop —— `material` / `lighting` / `decoration`，以及组件自身的 `variant`。`tier` 已废弃，Panel 的视觉差异改用 `variant`（Q4）。
 - **高级配置**：数值调整参数 —— `textureIntensity` / `lightingIntensity` 等，实现为语义响应系数（`--au-texture-scale` / `--au-lighting-scale`）的 prop 化映射，只调整已定义资源的表现强度，不允许任意传入自定义材质、光源、主题。
 - **合成优先级**：显式 prop 永远覆盖材质默认组合。
 - **interactionEffect（点击特效）**：独立效果资源类别（`src/assets/effects/`），API 设计待特效立项。

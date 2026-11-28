@@ -35,9 +35,10 @@
 
 ### 3.1 组件与文件
 
-- 组件名 PascalCase，一个组件一个目录：`src/components/{domain}/{Component}/`（目录域分组为建议，见 `export-strategy.md`）。
-- Props 接口：`{Component}Props`；子组件：`{Parent}{Part}Props`，例如 `TabsTriggerProps`。
-- 子组件使用**具名导出**，不使用 `Tabs.List` 形式的静态属性：`Tabs`、`TabsList`、`TabsTrigger`、`TabsContent`。
+- 组件名 PascalCase，一个组件一个目录：`src/components/{domain}/{Component}/`（域分组已确认，见 `export-strategy.md`）。
+- Props 接口：`{Component}Props`；子组件：`{Parent}{Part}Props`，例如 `TabsTriggerProps`、`RadioGroupItemProps`。
+- 子组件默认使用**具名导出**：`Tabs`、`TabsList`、`TabsTrigger`、`TabsContent`；`RadioGroup` + `RadioGroupItem`。
+- **FormField 例外**：按 Q11 决策使用点号复合形式 `FormField.Label` / `FormField.Control` / `FormField.Description` / `FormField.Error`；不另提供同义具名子组件，避免双入口。
 - 子组件的 CSS class 使用父组件的 BEM 元素：`TabsList` → `au-tabs__list`、`AccordionTrigger` → `au-accordion__trigger`；不要使用 `au-tabs-list` 这类并列命名。
 - 组件不使用 default export。
 - 文档文件名使用 kebab-case；源码目录沿用现有 PascalCase。
@@ -47,9 +48,10 @@
 | 概念 | 统一名称 | 说明 |
 | --- | --- | --- |
 | 尺寸 | `size` | 仅用于有物理尺寸等级的组件；取值 `'sm' \| 'md' \| 'lg'` |
-| 视觉强调/结构 | `variant` | 如 `solid/outline/ghost`、`line/enclosed`；不用于颜色语义 |
-| 颜色/语义 | `tone` | 如 `neutral/accent/gold`，状态组件扩展 feedback tone |
-| 材质 | `material` | 仅表面组件；`plain/paper/film` |
+| 视觉强调/结构 | `variant` | 如 `solid/outline/ghost`、`line/enclosed`、Panel `default/editorial`；不用于颜色语义 |
+| 颜色/语义 | `tone` | 如 `neutral/accent/gold`；状态组件扩展为 `FeedbackTone`，必须依赖已批准的语义 Token |
+| 材质 | `material` | 仅表面组件；类型统一为 `SurfaceMaterial` |
+| 图标/装饰槽 | `icon` / `startIcon` / `endIcon` / `prefix` / `suffix` | 具体按组件职责选择，不新增任意 render prop |
 | 方向 | `orientation` | `horizontal/vertical` |
 | 对齐 | `align` | `start/center/end` |
 | 浮层方位 | `placement` | 12 方位联合类型 |
@@ -96,10 +98,13 @@
 | `variant` | 有明确视觉分支的组件；无分支的组件不添加 |
 | `tone` / `FeedbackTone` | 有颜色语义的组件；纯结构组件不添加 |
 | `material` | 有表面材质的组件（Panel、Card、Archive 表面）；表单控件不加 |
-| `textureIntensity` / `lightingIntensity` | 仅材质表面组件（见 §9.4） |
-| `fullWidth` | 表单控件、Button、Card、Panel；不适用于 Badge、Divider |
+| `textureIntensity` / `lightingIntensity` | 仅材质表面组件（Panel、Card、Archive 表面）；Button/Input 等控件不提供 |
+| `fullWidth` | 表单控件、Button；不适用于 Badge、Divider |
 | `invalid` | 表单控件、Select、DatePicker、FormField |
 | `loading` | Button、IconButton、Table、AlertDialog、Statistic；语义各不相同，见各文档 |
+| `prefix` / `suffix` | Input、NumberInput 等输入类控件；用于图标/单位，不用于任意布局 |
+| `icon` | Tag、Alert 等有单一前置图标语义的组件 |
+| `startIcon` / `endIcon` | Button |
 
 ### 4.3 组件特有属性
 
@@ -123,7 +128,7 @@
 | Typography | `HTMLAttributes<HTMLElement>` | 无；`as` 决定实际标签 |
 | Input | `InputHTMLAttributes<HTMLInputElement>` | `size`（原生数值）、`prefix`（RDFa 字符串）、`type`（收窄为文本类） |
 | Textarea | `TextareaHTMLAttributes<HTMLTextAreaElement>` | 无 |
-| Checkbox / Radio / Switch | `InputHTMLAttributes<HTMLInputElement>` | `type`、`size`；根为 `<label>` 时 `className/style` 落到根 |
+| Checkbox / RadioGroupItem / Switch | `InputHTMLAttributes<HTMLInputElement>` | `type`、`size`；根为 `<label>` 时 `className/style` 落到根 |
 | Select | `HTMLAttributes<HTMLDivElement>` | `onChange`、`defaultValue`、`children` |
 | NumberInput | `InputHTMLAttributes<HTMLInputElement>` | `type`、`size`、`value`、`defaultValue`、`onChange`、`min`、`max`、`step` |
 | Slider | `HTMLAttributes<HTMLDivElement>` | `onChange`、`defaultValue` |
@@ -137,7 +142,7 @@
 | Tooltip / Popover / DropdownMenu / ContextMenu | 不继承 | 无单一根；触发元素自身的属性由调用方传入 |
 | ToastProvider | 不继承 | Provider 不是 DOM |
 
-> **例外说明**：Checkbox / Radio / Switch 的根是 `<label>`，`ref` 指向内部 `<input>`，其余原生属性透传给 `<input>`；`className` / `style` 作用于根 `<label>`。该映射必须在文档与测试中固定。
+> **例外说明**：Checkbox / RadioGroupItem / Switch 的根是 `<label>`，`ref` 指向内部 `<input>`，其余原生属性透传给 `<input>`；`className` / `style` 作用于根 `<label>`。该映射必须在文档与测试中固定。
 
 ### 5.3 冲突处理示例
 
@@ -155,24 +160,39 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 
 | 事件 | 签名 | 使用范围 |
 | --- | --- | --- |
-| 原生 `onChange` | React 原生 `ChangeEventHandler` | 直接包裹原生 `<input>` / `<textarea>` 的表单控件：Input、Textarea、Checkbox、Switch；Radio 的原生 change 由 RadioGroup 内部处理，不作为 Radio 的公开事件 |
+| 原生 `onChange` | React 原生 `ChangeEventHandler` | 直接包裹原生 `<input>` / `<textarea>` 的表单控件：Input、Textarea、Checkbox、Switch；RadioGroupItem 的原生 change 由 RadioGroup 内部处理，不作为 RadioGroupItem 的公开事件 |
 | `onValueChange` | `(next: T) => void` | 非原生或值语义与 DOM 不一致的受控组件：Select、NumberInput、Slider、DatePicker、Tabs、Accordion、RadioGroup |
 | `onOpenChange` | `(open: boolean) => void` | 所有可受控浮层 |
 | `onExpandedChange` | `(ids: string[]) => void` | Tree |
 | `onPageChange` | `(page: number) => void` | Pagination |
 | `onStepClick` | `(index: number) => void` | Steps（仅 `clickable`） |
+| `onCheckedChange` | `(checked: boolean) => void` | 仅 MenuEntry 的复选项；数据驱动菜单没有原生 input，故不使用原生 onChange |
 | `onSelect` | `(item: ...) => void` | 数据驱动菜单项、Tree、NavigationMenu |
 | `onRemove` / `onDismiss` | `(event?) => void` | Tag、Alert |
 | `onConfirm` / `onCancel` | 见 AlertDialog | 确认类对话框 |
 
-**硬性规则：**
+**硬性规则（Q12 已确认）：**
 
-- `onChange` 永远表示原生 change 事件；`onValueChange` 永远表示“值变了”，参数是新值。不得让 `onChange` 同时接受“值”和“事件”两种形态。
-- `onXChange` 回调只接收下一个状态，不接收 `details` 对象；需要区分交互阶段时使用独立回调（如 Slider 的 `onValueCommit`）。
-- 自定义状态回调不提供“阻止”语义；需要阻止默认行为时使用原生事件（`onClick`、`onKeyDown`）或由调用方不更新受控值。
-- 回调同步执行；组件不 `await` 用户回调，也不根据 Promise 自动切换 loading。异步流程由调用方通过 `loading` / `open` 等受控状态驱动。
-- 所有事件名使用 camelCase；回调类型显式声明，不使用 `Function`。
-- 事件不提供 `any` 参数；无法约束的用户数据以泛型或 `unknown` 表达。
+1. 普通 DOM 交互事件沿用 React 原生约定：`onClick`、`onFocus`、`onBlur`、`onKeyDown` 等，签名保持原生事件。
+2. 原生表单控件的 `onChange` 保留 React 原生事件参数；不得改成值回调。
+3. 自定义值型组件使用 `onValueChange(value)`，直接返回变化后的值，不伪造 DOM Event。
+4. 受控/非受控使用 §7 的状态矩阵；同类组件保持一致。
+5. 不得让 `onChange` 同时接受“值”和“事件”两种形态。
+6. `onXChange` 回调只接收下一个状态，不接收 `details` 对象；需要区分交互阶段时使用独立回调（如 Slider 的 `onValueCommit`）。
+7. 自定义状态回调不提供“阻止”语义；需要阻止默认行为时使用原生事件（`onClick`、`onKeyDown`）或由调用方不更新受控值。
+8. 回调同步执行；组件不 `await` 用户回调，也不根据 Promise 自动切换 loading。
+9. 事件不提供 `any` 参数；无法约束的用户数据以泛型或 `unknown` 表达。
+
+```tsx
+<Input value={name} onChange={(event) => setName(event.target.value)} />
+
+<Select value={language} onValueChange={setLanguage} options={options} />
+
+<RadioGroup value={level} onValueChange={setLevel}>
+  <RadioGroupItem value="public">公开</RadioGroupItem>
+  <RadioGroupItem value="secret">机密</RadioGroupItem>
+</RadioGroup>
+```
 
 ### 6.2 触发时机
 
@@ -210,7 +230,7 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 - 所有公开组件使用 `React.forwardRef`；React 18 不支持 ref-as-prop。
 - Ref 指向“调用方最可能需要操作的元素”：
   - 原生控件 → 原生元素（`HTMLInputElement` / `HTMLTextAreaElement`）。
-  - Checkbox / Radio / Switch → 内部 `<input>`，不是 `<label>`。
+  - Checkbox / RadioGroupItem / Switch → 内部 `<input>`，不是 `<label>`。
   - Select / DatePicker → 触发按钮（便于聚焦与测量）。
   - Dialog → 内容容器；Popover → 内容容器；Tooltip → 不提供 ref（无稳定公共 DOM）。
   - Table → `<table>`；FormField → 根容器；Compound 子组件各自 forwardRef。
@@ -223,10 +243,11 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
 ### 9.1 组合优先级
 
 1. **children / slots**：内容自由、结构由调用方决定。
-2. **Compound components**：需要共享上下文与键盘语义的结构（Tabs、Accordion、FormField）。
+2. **Compound components**：需要共享上下文与键盘语义的结构（Tabs、Accordion、RadioGroup、FormField）。
 3. **数据驱动 items / columns / nodes**：集合必须由组件统一管理键盘、选中与 ARIA（Select、Menu、Table、Tree、Breadcrumb、Steps、Timeline、Descriptions）。
-4. **函数属性**：仅用于渲染单元（Table `cell`、Statistic `formatter`、Select `getOptionLabel` 等），不是通用 render prop。
-5. **V1 不提供**：`asChild`、公开 Slot、通用 render prop、组件继承体系。FormField 内部可使用 cloneElement 注入关联属性，但不暴露 Slot。
+4. **函数属性**：仅用于渲染单元（Table `cell`、Statistic `formatter`、Slider `formatValue`、DatePicker `disabledDate`），不是通用 render prop。
+5. **V1 不提供**：`asChild`、公开 Slot、通用 render prop、组件继承体系。FormField 内部可使用 Slot 注入关联属性，但不暴露 Slot。
+6. **FormField 使用点号复合**：`FormField.Label` / `FormField.Control` / `FormField.Description` / `FormField.Error`（Q11）；其他 Compound 默认具名导出（如 `TabsTrigger`、`RadioGroupItem`）。
 
 ### 9.2 组合边界
 
@@ -267,12 +288,25 @@ export interface SurfaceScaleProps {
 }
 ```
 
-映射到根节点的 `--au-texture-scale` / `--au-lighting-scale`，不修改全局 `:root`。不暴露图源、混合模式、暗角形状或装饰资产选择。
+映射到根节点的 `--au-texture-scale` / `--au-lighting-scale`，不修改全局 `:root`。不暴露图源、混合模式、暗角形状或装饰资产选择。Q14 确认：Button、Input 等基础控件不提供材质强度；只有 Panel、Card、Archive 表面可以有限开放。
+
+### 10.4 图标
+
+- 图标资源由内部统一维护（Q13）；不公开 Icon 组件，也不要求调用方使用特定图标库。
+- 内部图标统一使用 24×24 viewBox、一致的描边宽度/线帽/对齐基准（具体笔触在图标集建立时视觉校准），不混用多种图标风格。
+- 图标默认 `1em` 尺寸、`currentColor` 颜色、`aria-hidden="true"`；不得通过图标自带颜色破坏主题。
+- 插槽约定：
+  - Button：`startIcon` / `endIcon`。
+  - IconButton：children。
+  - Input / NumberInput：`prefix` / `suffix`。
+  - Tag / Alert：`icon`。
+- 图标与文本的间距由组件控制，不使用空格字符；图标不得改变控件高度。
+- 外部传入的图标应遵循同一尺寸/颜色约定；组件不猜测 SVG 内部结构。
 
 ## 11. 无障碍基线
 
 - 优先使用原生语义元素；只有无法用原生表达时才使用 ARIA。
-- 所有交互元素可用键盘操作，焦点可见；焦点样式使用 `--au-color-border-lit` + `--au-glow-gold`，不删除 outline 而不提供替代。
+- 所有交互元素可用键盘操作，焦点可见；焦点样式使用 `--au-color-focus-ring`（默认映射到既有 `--au-color-border-lit`）+ `--au-focus-ring-width/offset`，可按组件叠加 glow。不得删除 outline 而不提供替代。
 - 图标按钮必须有可访问名称；装饰元素必须 `aria-hidden="true"`。
 - 组件不自动注入可见标签；表单控件必须由 FormField、外部 `<label>` 或 `aria-label` 提供名称。
 - `disabled` 使用原生 `disabled` 语义；仅在需要保持可聚焦时使用 `aria-disabled`（如 Button/IconButton 的 loading 态、菜单禁用项）。其余场景不得用 `aria-disabled` 替代原生 disabled。
@@ -304,9 +338,11 @@ Dialog 最大宽度：`sm` 400 / `md` 560 / `lg` 720。
 | `neutral` | `--au-color-text-primary` / `--au-color-border-subtle` / `--au-color-bg-surface` | 可实施 |
 | `accent` | `--au-color-accent-primary`（oxide） | 可实施 |
 | `gold` | `--au-color-accent-gold` | 可实施 |
-| `success` / `warning` / `danger` / `info` | **无对应 Semantic Token** | **阻塞，需先补 Token** |
+| `success` / `warning` / `danger` / `info` | `--au-color-status-*-{text|bg|border}`（待批准，见 `tokens.md`） | **方向已确认；具体色值待视觉确认，未批准前不得发布视觉** |
 
-状态色不得直接用 `--au-moss` / `--au-fog-blue` / `--au-wine` 等场景 Primitive 绕过语义层。`danger` 与 `accent` 当前都映射到 oxide 会导致语义混淆，因此状态组件在 Token 补齐前不得标记为可实施。
+状态色不得直接用 `--au-moss` / `--au-fog-blue` / `--au-wine` 等场景 Primitive 绕过语义层；`tokens.md` 的方案 A 只是在语义层内部以这些 Primitive 为源，不代表组件可以直接引用。`danger` 与 `accent` 同源 oxide，需靠上下文与文案区分；这是一项待确认的视觉问题。
+
+Q18 规则：`tone` 是状态颜色轴；组件只声明自身职责需要的 tone。Tag 的 tone 仍用于分类，状态使用 Badge/Alert/Toast/ArchiveStamp；Timeline/Steps 的 `status` 是结构状态，不改成 `tone` 的唯一轴。
 
 ### 12.3 状态视觉基线
 
@@ -314,10 +350,10 @@ Dialog 最大宽度：`sm` 400 / `md` 560 / `lg` 720。
 | --- | --- |
 | Default | 底色 + hairline 边框；不使用彩色渐变 |
 | Hover | 边框提亮至 metal / lit；局部暖光克制使用 |
-| Focus-visible | 边框 lit + 外发光；必须与 hover 可区分 |
+| Focus-visible | `--au-color-focus-ring` + 宽度/偏移 Token；可叠加 glow；必须与 hover 可区分 |
 | Active | 底色加深一档，装饰线显现 |
 | Selected | 锈橙标记、古金文字或编号，不只靠背景色 |
-| Disabled | 降低对比度、去除辉光、光标 `not-allowed`；不允许仅靠 opacity 导致不可读 |
+| Disabled | 使用 `--au-color-*-disabled` Token、去除辉光、光标 `not-allowed`；不允许仅靠 opacity 导致不可读 |
 | Loading | Spinner / 细线进度 + `aria-busy`；阻止重复提交 |
 | Invalid | danger 边框 + 文本说明 + `aria-invalid`；颜色不是唯一提示 |
 
@@ -335,7 +371,7 @@ export type SurfaceMaterial = 'plain' | 'paper' | 'film';
 /** 当前 Token 可支持的强调色。 */
 export type AccentTone = 'neutral' | 'accent' | 'gold';
 
-/** 反馈语义色；依赖尚未建立的 Semantic Token。 */
+/** 反馈语义色；Token 方向已确认（tokens.md），具体色值待视觉批准。 */
 export type FeedbackTone = AccentTone | 'success' | 'warning' | 'danger' | 'info';
 
 export type Orientation = 'horizontal' | 'vertical';
@@ -349,6 +385,7 @@ export type Placement =
 
 export type HeadingLevel = 2 | 3 | 4 | 5 | 6;
 
+/** 仅 Panel / Card / Archive 等表面组件使用；基础控件不暴露。 */
 export interface SurfaceScaleProps {
   textureIntensity?: number;
   lightingIntensity?: number;

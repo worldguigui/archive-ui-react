@@ -19,6 +19,7 @@ Playground 是组件库的开发预览应用（独立 Vite 应用，`pnpm dev` �
 | Materials | 校准台 | 材质/光影参数校准：滑杆只写两个语义响应系数（`--au-texture-scale` / `--au-lighting-scale`），不覆盖材质专属配置 |
 | Theme Editor | 校准台 | 主题变量验证：直接编辑语义层 CSS Variables + 明暗切换 |
 | Render Lab | 实验区 | 美术资源研发与渲染验证（允许写入口变量与内联图层） |
+| Visual Spec | 评审区 | 阶段一视觉决策原型：状态色、Editorial Panel、Image Treatment、FilmFrame；仅用于人工评审，不进入正式组件 |
 
 ## Render Lab 八区
 

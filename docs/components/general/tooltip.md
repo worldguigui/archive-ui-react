@@ -116,7 +116,7 @@ export interface TooltipProps {
 
 ## 10. 依赖与实现注意
 
-- 依赖内部 OverlayPositioner / Portal / Presence；不依赖 Popover 组件。
+- 依赖 `@floating-ui/react` 定位 + 内部 Portal / DismissableLayer / Presence；不依赖 Popover 组件。
 - 使用 `useId` 生成 tooltip id；SSR 阶段 id 稳定。
 - 定位失败时退化为 `top`，不得渲染到视口外。
 - 状态变化不改变触发元素布局；Tooltip 必须在 Portal 中。

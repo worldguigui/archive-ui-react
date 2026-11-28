@@ -1,7 +1,7 @@
 # ArchiveCover
 
 > 状态：草案（阶段一）· 需人工审核。M4 档案特色组件。
-> `treatment` / `frame="film"` 的视觉实现依赖未来资产；API 先定义，未实现前不得宣称已完成视觉效果。
+> `treatment` / `frame="film"` 已有视觉原型，见 [Image Treatment](../visual-specs/image-treatment.md) 与 [FilmFrame](../visual-specs/film-frame.md)；正式实现仍待确认。
 
 ## 1. 职责
 
@@ -17,7 +17,7 @@
 - 不解析/格式化标题与说明；全部 ReactNode。
 - 不提供任意 overlay children；只支持 title/subtitle/caption/label/stamp 槽。
 - 不暴露滤镜参数；treatment/frame 是预设。
-- `frame="film"` 是 FilmFrame 内部能力的公开预设；不单独公开 FilmFrame 组件。
+- `frame="film"` 复用 FilmFrame 的公开/候选实现；FilmFrame 自身也作为公开候选存在（Q9，视觉待确认），两者视觉规则必须一致。
 
 ## 3. Props
 
@@ -30,7 +30,7 @@
 | `caption` | `ReactNode` | — | 图注（图片下方） |
 | `label` | `ReactNode` | — | 分类/编号标签槽 |
 | `stamp` | `ReactNode` | — | 印章槽 |
-| `treatment` | `'none' \| 'archival' \| 'film'` | `'archival'` | 图片处理预设 |
+| `treatment` | `'none' \| 'archival' \| 'film'` | `'none'` | 图片处理预设；不强制所有封面处理 |
 | `overlay` | `'none' \| 'gradient' \| 'solid'` | `'gradient'` | 文字可读性遮罩 |
 | `frame` | `'none' \| 'film'` | `'none'` | 胶片画框预设 |
 | `ratio` | `number \| string` | `'4/3'` | 宽高比 |
@@ -69,6 +69,7 @@ export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 
 - 根 `<figure class="au-archive-cover">`。
 - 媒体层：Image（内部）+ treatment 叠加；`frame="film"` 增加齿孔画框（装饰 span）。
+- treatment 默认 `none`；`archival` / `film` 由调用方显式选择，避免角色立绘/插画被强制处理。
 - 遮罩层：`overlay` 控制文字可读性；`gradient` 使用语义 overlay 渐变，`solid` 使用半透明色块。
 - 文字层：label/subtitle/title 在下方或左下方；stamp 在右上/右下。
 - `caption` 渲染 `<figcaption>`，在图片外；与 overlay title 不重复。
@@ -84,18 +85,19 @@ export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 
 ## 6. 视觉
 
-- 默认 archival：暖调、轻暗角、文字侧渐变遮罩；film：冷调、颗粒、镜头暗角。
+- archival：保留原图色彩、略柔和、极轻颗粒、默认无暗角；film：轻微色偏、细颗粒、轻暗角；两者都必须为可选，不强制所有封面处理。
 - 文字必须与遮罩配合保证对比度；亮图/暗图都要验证。
-- 标题使用 display 字体，副标题 caption，label 可放 Tag/ArchiveLabel。
+- 标题使用 display 字体，副标题 caption，label 可放 `Tag`（编号用 `variant="archive"`）。
 - 印章允许小角度旋转；不要遮住标题。
-- `frame="film"` 的齿孔条是 L4 构成资产，不继承图片纹理/材质；不占用伪元素。
+- `frame="film"` 的齿孔条是 L4 构成资产，不继承图片纹理/材质；不占用伪元素。原型参数见 [FilmFrame 视觉规范](../visual-specs/film-frame.md)。
+- Archival/Film 成像参数见 [Image Treatment 视觉规范](../visual-specs/image-treatment.md)；不得把 FilmFrame 暗角与 treatment 暗角叠加成双重暗角。
 - 不使用运行时大滤镜；处理层尽量资产化/CSS 叠加。
 - 图注使用 caption/secondary，与封面保持间距。
 
 ## 7. 组合与扩展
 
 - 作为 ArchiveCard 的 `cover`；也可独立用于展览位。
-- 印章：ArchiveStamp；标签：Tag/ArchiveLabel。
+- 印章：ArchiveStamp；标签：`Tag`。
 - 需要多图轮播/预览时另立组件，不向 ArchiveCover 添加状态。
 - 需要不同画框时通过 `frame` 预设扩展，不开放任意装饰插槽。
 
@@ -150,7 +152,7 @@ export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 
 ## 11. 依赖与实现注意
 
-- 依赖 Image（底层）、内部 ImageLayer/FilmFrame（不公开）。
+- 依赖 Image（底层）、内部 ImageLayer；`frame="film"` 时复用 FilmFrame（公开候选）。
 - 不依赖 ArchiveCard；ArchiveCard 通过 ReactNode 注入封面。
 - 不硬编码遮罩色；使用 `--au-color-overlay` / 光影 Token。
 - 齿孔/画框为 L4 构成资产；不得烘焙进图片纹理，也不得占用材质伪元素。

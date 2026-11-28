@@ -4,23 +4,29 @@
 
 ## 目录与文件
 
+目标结构（M1 前迁移；当前源码尚未移动）：
+
 ```text
-src/components/{Component}/
+src/components/{domain}/{Component}/
 ├── {Component}.tsx    # 组件实现
+├── 其他内部文件        # 仅在确有复杂度时拆分
 └── index.ts           # 导出组件与 Props 类型
 ```
 
+- 功能域：`general / form / feedback / navigation / data-display / archive`；Panel 属于 `data-display`。
+- 公共技术能力（Token、主题、图标、工具、内部浮层/菜单核心）放在 `src/foundations/`；不得从组件目录反向依赖域外私有实现。
 - 不在组件目录内放组件 CSS；组件样式统一放在 `src/styles/components/{component}.css`，并在 `src/styles/style.css` 中 `@import`。
 - 组件入口必须在 `src/index.ts` 中导出（组件本身 + Props 类型）。
+- 事件、图标插槽、受控模式等统一遵循 `docs/components/api-conventions.md`；原生表单控件保留原生 `onChange`，值型组件使用 `onValueChange(value)`。
 
 ## Props 设计
 
 - Props 接口命名为 `{Component}Props`，从组件文件导出。
 - 继承原生元素属性时使用 `HTMLAttributes<HTMLElement>`，并 `Omit` 掉需要覆盖为 ReactNode 的属性（如 Panel 对 `title` 的处理：原生 title 是 string，Panel 的 title 是 ReactNode）。
-- 用明确的 prop 类型而不是 string 字面量散落：变体用联合类型（如 `PanelMaterial = 'plain' | 'paper' | 'film'`）。
+- 用明确的 prop 类型而不是 string 字面量散落：变体用联合类型（如 `SurfaceMaterial = 'plain' | 'paper' | 'film'`）。
 - 布尔开关用名词（如 `corners`），变体用名词值（如 `material="paper"`）。
 - 强度类参数（如 `textureIntensity` / `lightingIntensity`）是语义响应系数的 prop 化映射（写入 `--au-texture-scale` / `--au-lighting-scale`），只调整既有资源的强度，不引入自定义材质/光源/主题能力。
-- 支持 `className` 合并（通过 `utils/cn.ts`）与属性透传（展开 rest props），保证使用方可以附加行为与样式。
+- 支持 `className` 合并（通过 `foundations/utilities/cn`）与属性透传（展开 rest props），保证使用方可以附加行为与样式。
 
 ## 样式规则
 

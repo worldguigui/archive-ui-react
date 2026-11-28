@@ -33,19 +33,20 @@
 | `stepper` | `boolean` | `true` | 是否显示加减按钮 |
 | `incrementLabel` | `string` | `'增加'` | 加按钮名称 |
 | `decrementLabel` | `string` | `'减少'` | 减按钮名称 |
+| `prefix` / `suffix` | `ReactNode` | — | 前缀/单位；图标遵循 Q13 |
 | `size` | `Size` | `'md'` | 控件高度 |
 | `invalid` | `boolean` | `false` | 错误状态 |
 | `fullWidth` | `boolean` | `false` | 占满容器 |
 | `disabled` / `required` / `name` | 原生 | — | 表单属性 |
 
 ```tsx
-import type { InputHTMLAttributes } from 'react';
+import type { InputHTMLAttributes, ReactNode } from 'react';
 import type { Size } from '../api-conventions';
 
 export interface NumberInputProps
   extends Omit<
     InputHTMLAttributes<HTMLInputElement>,
-    'type' | 'size' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'
+    'type' | 'size' | 'prefix' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max' | 'step'
   > {
   value?: number | null;
   defaultValue?: number | null;
@@ -59,6 +60,8 @@ export interface NumberInputProps
   stepper?: boolean;
   incrementLabel?: string;
   decrementLabel?: string;
+  prefix?: ReactNode;
+  suffix?: ReactNode;
   size?: Size;
   invalid?: boolean;
   fullWidth?: boolean;
@@ -93,7 +96,7 @@ export interface NumberInputProps
 ## 7. 组合与扩展
 
 - 与 FormField 组合获得标签/描述/错误。
-- 单位使用 `endAdornment`？NumberInput 没有 adornment 槽；V1 通过外部布局或 `suffix`（未提供）。若需要单位，建议在 FormField 描述中说明，或等待统一 adornment API。
+- 单位使用 `suffix`（如 `suffix="kg"` 或图标）；前缀使用 `prefix`。两者遵循 Input 的同一套图标/文本规则（Q13）。
 - 不需要步进时设 `stepper={false}`；不要用 Input type=number 替代。
 - 金额格式化由调用方在外部显示；组件值保持 number。
 

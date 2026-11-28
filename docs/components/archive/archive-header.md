@@ -69,7 +69,7 @@ export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 't
 
 ## 6. 视觉
 
-- 编号使用 numeric 字体，字距略增；分类使用 Tag/ArchiveLabel；日期使用 numeric。
+- 编号使用 numeric 字体，字距略增；分类使用 `Tag`（档案编号用 `variant="archive"`）；日期使用 numeric。
 - 标题使用 display/heading；副标题使用 caption/secondary。
 - 顶部元信息与标题之间用留白或细线分隔；不要过度装饰。
 - 印章位于右上/右下，允许小角度旋转；不要与 actions 重叠。
