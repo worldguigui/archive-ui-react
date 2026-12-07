@@ -173,7 +173,6 @@ graph LR
   end
 
   Spinner
-  Button --> Spinner
   IconButton --> Button
   IconButton --> Spinner
   Tooltip --> OVL
@@ -311,7 +310,7 @@ graph LR
 
 | 组件 | 必须依赖 | 可选依赖 | 禁止依赖 |
 | --- | --- | --- | --- |
-| Button | Spinner、内部 cn | Icon（consumer） | Tooltip、IconButton、Popover |
+| Button | 内部 loading 指示器、内部 cn；Spinner 公开后替换 | Icon（consumer） | Tooltip、IconButton、Popover |
 | IconButton | Button（样式/行为）、Spinner | Tooltip（consumer 组合） | Popover、Dialog |
 | Tooltip | 内部 OverlayPortal/Positioner/Presence | — | Button、IconButton |
 | FormField | 内部 Slot、useId | — | 任何具体表单控件 |

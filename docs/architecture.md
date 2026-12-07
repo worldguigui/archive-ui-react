@@ -102,7 +102,7 @@ archive-ui-react/
 
 ## 当前未实现（计划中）
 
-- 完整组件集：当前仅有 Panel（工程验证组件），组件 API 已有规范约束但会持续演进。
+- 完整组件集：当前有 Panel（工程验证组件）与 Button（M1 首个正式组件）；其余组件 API 已设计、尚未实现。
 - 视觉图层系统：油墨 / 金属 / 木质 / 烟熏玻璃材质仅定义了 Token，样式未实现（设计规范见 docs/design-system.md 维度 02；plain / paper / film 已实现，参数见 docs/materials/）。
 - 装饰预设 API（`decoration` prop）：装饰词汇已冻结，API 待组件集开发时立项。
 - 仪式性交互系统（点击特效）：设计定义完成（维度 09），`src/interaction-effects/` 模块为计划任务。

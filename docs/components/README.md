@@ -38,7 +38,7 @@
 
 ### M1 · 基础组件 `general/`
 
-[Button](./general/button.md) ·
+[Button](./general/button.md)（已实现 M1） ·
 [IconButton](./general/icon-button.md) ·
 [Typography](./general/typography.md) ·
 [Badge](./general/badge.md) ·

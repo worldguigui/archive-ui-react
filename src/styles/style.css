@@ -13,4 +13,5 @@
 @import './materials/plain.css';
 @import './materials/paper.css';
 @import './materials/film.css';
+@import './components/button.css';
 @import './components/panel.css';

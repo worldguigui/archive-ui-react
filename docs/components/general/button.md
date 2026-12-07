@@ -1,6 +1,7 @@
 # Button
 
-> 状态：草案（阶段一）· 需人工审核。M1 基础组件。
+> 状态：**已实现（M1）· 待代码与视觉评审**。M1 基础组件。
+> 实现：`src/components/general/Button/`；样式：`src/styles/components/button.css`；示例：Playground Components。
 
 ## 1. 职责
 
@@ -103,7 +104,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 ## 10. 依赖与实现注意
 
-- 依赖 Spinner（loading）与内部 `cn`；不依赖 Tooltip / IconButton。
+- 当前 loading 指示器由 Button 内部 CSS 实现（等价 Spinner 视觉，暂不公开 Spinner 组件）；Spinner 公开组件落地后应替换为复用，Button API 不变。
+- 依赖内部 `cn`；不依赖 Tooltip / IconButton。
+- `danger` tone 优先读取 `--au-color-status-danger-*`，Token 未落地时以 accent-primary 与 text-primary 的主题感知派生值回退；不新增硬编码 hex。
 - Spinner 必须 `aria-hidden` 或由 Button 统一声明 `aria-busy`，避免重复播报。
 - 不硬编码颜色；hover 光效使用 `--au-glow-gold`，禁止彩色渐变。
-- 视觉数值待 Playground 校准；`danger` tone 在状态色值批准前不得发布最终视觉，也不得用 accent 冒充。
+- 视觉数值已进入 Playground；`danger` 的最终状态色仍需按 `tokens.md` 批准值替换回退。

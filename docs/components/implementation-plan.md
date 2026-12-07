@@ -45,7 +45,7 @@
 | --- | --- | --- |
 | 1 | Typography | 排版基线 |
 | 2 | Divider、Spinner、Skeleton | 无状态/展示 |
-| 3 | Button、IconButton | 控件基线；loading 依赖 Spinner |
+| 3 | Button、IconButton | Button 已实现；loading 暂用内部指示器，Spinner 公开后替换 |
 | 4 | Badge、Tag、Avatar | Tag 含 archive variant；Badge 状态 tone 待 A1 |
 | 5 | Tooltip | 依赖 Floating UI 定位 |
 

@@ -1,0 +1,245 @@
+/*
+ * Button —— 档案编辑语气的操作按钮。
+ * 不使用彩色渐变；强调依靠文字、边框与克制的辉光。
+ * 状态色/禁用/焦点优先使用 Semantic Token，未落地时使用主题内派生回退。
+ */
+.au-button {
+  --au-button-height: 40px;
+  --au-button-padding-x: var(--au-space-md);
+  --au-button-font-size: var(--au-font-size-body);
+  --au-button-bg: var(--au-color-bg-elevated);
+  --au-button-fg: var(--au-color-text-primary);
+  --au-button-border: var(--au-color-border-subtle);
+  --au-button-hover-bg: var(--au-color-bg-surface);
+  --au-button-hover-border: var(--au-color-border-metal);
+  --au-button-hover-glow: var(--au-glow-gold);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--au-space-xs);
+  height: var(--au-button-height);
+  min-width: 0;
+  padding: 0 var(--au-button-padding-x);
+  border: var(--au-border-width-hairline) solid var(--au-button-border);
+  border-radius: var(--au-radius-small);
+  background-color: var(--au-button-bg);
+  color: var(--au-button-fg);
+  font-family: var(--au-font-family-ui);
+  font-size: var(--au-button-font-size);
+  font-weight: var(--au-font-weight-bold);
+  line-height: 1;
+  letter-spacing: var(--au-letter-spacing-label);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--au-transition-base),
+    border-color var(--au-transition-base),
+    color var(--au-transition-base),
+    box-shadow var(--au-transition-base);
+}
+
+.au-button__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.au-button__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+}
+
+.au-button__icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- sizes ---------- */
+
+.au-button--sm {
+  --au-button-height: 32px;
+  --au-button-padding-x: var(--au-space-sm);
+  --au-button-font-size: var(--au-font-size-caption);
+}
+
+.au-button--md {
+  --au-button-height: 40px;
+  --au-button-padding-x: var(--au-space-md);
+  --au-button-font-size: var(--au-font-size-body);
+}
+
+.au-button--lg {
+  --au-button-height: 48px;
+  --au-button-padding-x: var(--au-space-lg);
+  --au-button-font-size: var(--au-font-size-body);
+}
+
+/* ---------- variants ---------- */
+
+.au-button--solid {
+  background-color: var(--au-button-bg);
+  border-color: var(--au-button-border);
+  color: var(--au-button-fg);
+}
+
+.au-button--outline {
+  background-color: transparent;
+  border-color: var(--au-button-border);
+  color: var(--au-button-fg);
+}
+
+.au-button--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--au-button-fg);
+}
+
+.au-button--link {
+  height: auto;
+  min-height: 0;
+  padding: 2px 0;
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--au-button-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- tones ---------- */
+
+.au-button--accent {
+  --au-button-fg: color-mix(in srgb, var(--au-color-accent-primary) 65%, var(--au-color-text-primary));
+  --au-button-border: color-mix(
+    in srgb,
+    var(--au-color-accent-primary) 55%,
+    var(--au-color-border-subtle)
+  );
+  --au-button-hover-border: var(--au-color-accent-primary);
+  --au-button-hover-glow: var(--au-glow-oxide);
+}
+
+.au-button--gold {
+  --au-button-fg: color-mix(in srgb, var(--au-color-accent-gold) 70%, var(--au-color-text-primary));
+  --au-button-border: color-mix(
+    in srgb,
+    var(--au-color-accent-gold) 55%,
+    var(--au-color-border-subtle)
+  );
+  --au-button-hover-border: var(--au-color-accent-gold);
+  --au-button-hover-glow: var(--au-glow-gold);
+}
+
+.au-button--danger {
+  --au-button-fg: var(
+    --au-color-status-danger-text,
+    color-mix(in srgb, var(--au-color-accent-primary) 60%, var(--au-color-text-primary))
+  );
+  --au-button-border: var(
+    --au-color-status-danger-border,
+    color-mix(in srgb, var(--au-color-accent-primary) 55%, var(--au-color-border-subtle))
+  );
+  --au-button-hover-border: var(--au-color-status-danger-border, var(--au-color-accent-primary));
+  --au-button-hover-glow: var(--au-glow-oxide);
+}
+
+/* ---------- interaction states ---------- */
+
+.au-button:not(:disabled):not(.au-button--loading):hover {
+  border-color: var(--au-button-hover-border);
+  background-color: var(--au-button-hover-bg);
+  box-shadow: var(--au-button-hover-glow);
+}
+
+.au-button--ghost:not(:disabled):not(.au-button--loading):hover,
+.au-button--outline:not(:disabled):not(.au-button--loading):hover {
+  background-color: color-mix(in srgb, var(--au-color-bg-surface) 78%, transparent);
+}
+
+.au-button--link:not(:disabled):not(.au-button--loading):hover {
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--au-color-accent-gold);
+}
+
+.au-button:not(:disabled):not(.au-button--loading):active {
+  background-color: var(--au-color-bg-surface);
+  border-color: var(--au-color-border-lit);
+  box-shadow: none;
+}
+
+.au-button--link:not(:disabled):not(.au-button--loading):active {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.au-button:focus-visible {
+  outline: var(--au-focus-ring-width, 2px) solid
+    var(--au-color-focus-ring, var(--au-color-border-lit));
+  outline-offset: var(--au-focus-ring-offset, 2px);
+  box-shadow: var(--au-glow-gold);
+}
+
+.au-button--link:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ---------- disabled / loading ---------- */
+
+.au-button:disabled,
+.au-button[aria-disabled='true']:not(.au-button--loading) {
+  color: var(--au-color-text-disabled, var(--au-color-text-secondary));
+  background-color: var(--au-color-bg-disabled, var(--au-color-bg-surface));
+  border-color: var(--au-color-border-disabled, var(--au-color-border-subtle));
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.au-button--ghost:disabled,
+.au-button--link:disabled {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.au-button--loading {
+  cursor: progress;
+}
+
+.au-button__spinner {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: au-button-spin 720ms linear infinite;
+}
+
+.au-button--full-width {
+  width: 100%;
+}
+
+@keyframes au-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-button__spinner {
+    animation: none;
+  }
+}

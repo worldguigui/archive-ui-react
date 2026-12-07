@@ -129,7 +129,7 @@
 
 - 定位：`@floating-ui/react`；其余浮层能力内部封装（Q1）。
 - 关键单向关系：
-  - IconButton → Button → Spinner；
+  - IconButton → Button；Button 当前使用内部 loading 指示器，Spinner 公开后替换；
   - RadioGroup → RadioGroupItem；
   - FormField → Slot，不 import 具体控件；
   - AlertDialog → Dialog 内部；Card → Panel；Table → Checkbox/RadioGroup；
@@ -181,7 +181,7 @@
 
 ### M1（10）
 
-Button、IconButton、Typography、Badge、Tag、Divider、Spinner、Skeleton、Avatar、Tooltip：全部草案。
+Button：已实现（M1）。IconButton、Typography、Badge、Tag、Divider、Spinner、Skeleton、Avatar、Tooltip：草案。
 
 ### M2（11）
 

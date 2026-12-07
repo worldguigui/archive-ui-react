@@ -9,7 +9,7 @@
 
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
-| Button | Primitive | 公开草案 | 有可见文本的操作/提交按钮 | [button.md](./general/button.md) |
+| Button | Primitive | **已实现（M1）** | 有可见文本的操作/提交按钮 | [button.md](./general/button.md) |
 | IconButton | Primitive | 公开草案 | 纯图标操作，必须有可访问名称 | [icon-button.md](./general/icon-button.md) |
 | Typography | Foundation | 公开草案 | 四角色字体与有限排版变体 | [typography.md](./general/typography.md) |
 | Badge | Primitive | 公开草案 | 计数/圆点状态标记 | [badge.md](./general/badge.md) |

@@ -1,5 +1,13 @@
 export { Panel, type PanelProps, type PanelMaterial } from './components/Panel';
 
+export {
+  Button,
+  type ButtonProps,
+  type ButtonVariant,
+  type ButtonTone,
+  type ButtonSize,
+} from './components/general';
+
 export { cn } from './utils/cn';
 
 export {
