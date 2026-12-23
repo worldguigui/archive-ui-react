@@ -1,5 +1,7 @@
 # 公共 API 设计原则
 
+[组件手册](README.md) · [当前实现](inventory.md) · [待确认项](open-questions.md)
+
 > 状态：草案（阶段一）。本文件是全部组件文档的上位约定；若组件文档与本文件冲突，以本文件为审查依据，并登记到 `consistency-review.md`。
 
 ## 1. 设计基线
@@ -13,7 +15,7 @@
 - 组件不得直接引用 Primitive Token；样式只引用 Semantic Token。
 - 公共 class 只使用 `au-` 前缀 BEM。
 
-本阶段不修改 Token、材质、构建与现有代码。所发现的工程冲突见 `consistency-review.md`。
+设计阶段未修改 Token、材质、构建与现有代码。当时的工程冲突见 `consistency-review.md`。
 
 ## 2. 分层与职责
 
@@ -338,7 +340,7 @@ Dialog 最大宽度：`sm` 400 / `md` 560 / `lg` 720。
 | `neutral` | `--au-color-text-primary` / `--au-color-border-subtle` / `--au-color-bg-surface` | 可实施 |
 | `accent` | `--au-color-accent-primary`（oxide） | 可实施 |
 | `gold` | `--au-color-accent-gold` | 可实施 |
-| `success` / `warning` / `danger` / `info` | `--au-color-status-*-{text|bg|border}`（待批准，见 `tokens.md`） | **方向已确认；具体色值待视觉确认，未批准前不得发布视觉** |
+| `success` / `warning` / `danger` / `info` | `--au-color-status-*-{text|bg|border}`（见 `tokens.md`） | **M1 明暗取值已确认** |
 
 状态色不得直接用 `--au-moss` / `--au-fog-blue` / `--au-wine` 等场景 Primitive 绕过语义层；`tokens.md` 的方案 A 只是在语义层内部以这些 Primitive 为源，不代表组件可以直接引用。`danger` 与 `accent` 同源 oxide，需靠上下文与文案区分；这是一项待确认的视觉问题。
 
@@ -371,7 +373,7 @@ export type SurfaceMaterial = 'plain' | 'paper' | 'film';
 /** 当前 Token 可支持的强调色。 */
 export type AccentTone = 'neutral' | 'accent' | 'gold';
 
-/** 反馈语义色；Token 方向已确认（tokens.md），具体色值待视觉批准。 */
+/** 反馈语义色；Token 方向已确认（tokens.md），明暗主题取值已确认。 */
 export type FeedbackTone = AccentTone | 'success' | 'warning' | 'danger' | 'info';
 
 export type Orientation = 'horizontal' | 'vertical';

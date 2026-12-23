@@ -1,5 +1,7 @@
 # FilmFrame
 
+[组件手册](../README.md) / [完整清单](../inventory.md)
+
 > 状态：**Q9 已确认：公开候选组件；视觉原型已完成，最终形态待确认。**
 > 原型见 [visual-specs/film-frame.md](../visual-specs/film-frame.md) 与 [截图](../assets/visual/film-frame.png)。
 > 若视觉评审认为只是 CSS 装饰，可回退为 `ArchiveCover frame="film"` 内部预设。

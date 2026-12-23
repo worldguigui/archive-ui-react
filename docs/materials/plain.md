@@ -1,5 +1,7 @@
 # plain 材质规范
 
+[文档导航](../README.md)
+
 > 哑光底材 · 强度等级 0–1 · 功能面板、密集信息区用。
 > 类定义：`src/styles/materials/plain.css`
 

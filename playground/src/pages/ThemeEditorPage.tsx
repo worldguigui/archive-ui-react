@@ -55,8 +55,10 @@ function defaultsFor(mode: ThemeMode): Record<string, string> {
  * 不引入 React Theme Context，与组件库首版主题策略一致。
  */
 export function ThemeEditorPage() {
-  const [mode, setMode] = useState<ThemeMode>('dark');
-  const [vars, setVars] = useState<Record<string, string>>(() => defaultsFor('dark'));
+  const [mode, setMode] = useState<ThemeMode>(() =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+  );
+  const [vars, setVars] = useState<Record<string, string>>(() => defaultsFor(mode));
 
   // 切换明暗模式：重置内联变量并切换 data-theme 属性。
   useEffect(() => {
@@ -110,8 +112,8 @@ export function ThemeEditorPage() {
           <Panel title="实时预览" material="paper" corners footer="ARCHIVE / 001 · LIVE PREVIEW">
             <p>当前主题模式：{mode === 'dark' ? '暗色档案（默认）' : '亮色羊皮纸'}</p>
             <p>
-              组件颜色全部来自语义层 CSS Variables，编辑左侧变量即可实时预览；
-              语义层的修改不会影响 Primitive 层的原始色板。
+              组件颜色全部来自语义层 CSS Variables，编辑左侧变量即可实时预览； 语义层的修改不会影响
+              Primitive 层的原始色板。
             </p>
           </Panel>
           <Panel title="衬线与标注混排" corners>

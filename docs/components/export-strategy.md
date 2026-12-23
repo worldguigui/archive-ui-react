@@ -1,6 +1,8 @@
 # 组件导出与包结构设计
 
-> 状态：草案。本文件只提结构建议，不修改现有构建配置或源码。
+[组件手册](README.md) · [当前实现](inventory.md) · [待确认项](open-questions.md)
+
+> 状态：草案。下文记录目标结构。M1 的目录与导出已落地，后续域按里程碑建设。实际结构见[架构](../architecture.md)。
 
 ## 1. 结论
 
@@ -183,7 +185,7 @@ export * from './components/archive';
 
 - CSS Variables 是主题与视觉的权威来源；TS Token 是只读镜像，不用于组件样式。
 - 不为了让内部开发方便而扩大公共导出。
-- 本阶段不修改 `src/index.ts`；以上在 M1 前执行。
+- M1 已调整根入口和材质类型。Panel 正式化仍按 M3 排期。
 
 ## 7. 使用与构建验证
 
@@ -205,7 +207,7 @@ import type { SelectOption, TableColumn, MenuEntry } from 'archive-ui-react';
 
 已确认：
 
-1. 按域分组目录 + `foundations/`（Q16）；迁移在 M1 前执行。
+1. 按域分组目录 + `foundations/`（Q16）；M1 目录已迁移。
 2. `cn` 与 Primitive TS Token 移出公共 API（Q15）。
 3. 统一 `SurfaceMaterial`，删除 `PanelMaterial`（Q17）。
 4. 不新增子路径导出；首版全量 CSS。
@@ -213,4 +215,4 @@ import type { SelectOption, TableColumn, MenuEntry } from 'archive-ui-react';
 仍待确认：
 
 1. 未来是否需要 CSS 拆分/子路径（本阶段明确不做）。
-2. TS 语义 Token 的生成方式（手写镜像 vs 从 CSS 生成）——工程实现问题，M1 前决定。
+2. TS 语义 Token 的生成方式（手写镜像 vs 从 CSS 生成）。M1 使用手写镜像，是否自动生成留待后续评估。

@@ -1,5 +1,7 @@
 # film 材质规范
 
+[文档导航](../README.md)
+
 > 底片（真实乳剂质感）· 强度等级 3 · 展示型卡片、图片场景用。
 > 类定义：`src/styles/materials/film.css`；来源决策见 decisions/003。
 

@@ -1,7 +1,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { cn } from '../../utils/cn';
+import { cn } from '../../../foundations/utilities/cn';
 
-export type PanelMaterial = 'plain' | 'paper' | 'film';
+import type { SurfaceMaterial } from '../../../foundations/types';
 
 export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   /** 面板标题，显示在头部区域。 */
@@ -13,7 +13,7 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
    * paper 叠加纸张纹理（纤维/颗粒/斑驳）与轻暗角；
    * film 叠加胶片颗粒簇与镜头暗角（展示型卡片用）。
    */
-  material?: PanelMaterial;
+  material?: SurfaceMaterial;
   /** 是否显示四角装饰。 */
   corners?: boolean;
 }

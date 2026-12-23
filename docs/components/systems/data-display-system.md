@@ -1,5 +1,7 @@
 # 数据展示系统专项设计
 
+[文档导航](../../README.md)
+
 > 状态：草案。覆盖 Card、Panel、List、Table、Timeline、Empty、Descriptions、Image、Statistic、Tree，以及它们在 Archive 层的边界。
 
 ## 1. 组件选择指南
@@ -35,7 +37,7 @@
 - **ArchiveCard**：在 Card 之上固定档案字段（档案编号、分类、日期、印章、元数据、索引），默认 paper 材质。它不是“Card + 装饰”，而是有领域信息结构的组件。
 - 不能用 Card 替代 Panel 做页面布局；也不能用 Panel 假装 Card 的媒体卡片。
 
-Panel 是 M3 的正式候选，但当前 `src/components/Panel/Panel.tsx` 是验证组件；本阶段给出正式草案，需确认破坏性变更（见 `consistency-review.md`）。
+Panel 是 M3 的正式候选，但当前 `src/components/data-display/Panel/Panel.tsx` 是验证组件；本阶段给出正式草案，需确认破坏性变更（见 `consistency-review.md`）。
 
 ## 4. 列表、表格与描述列表
 
@@ -124,7 +126,7 @@ Panel 是 M3 的正式候选，但当前 `src/components/Panel/Panel.tsx` 是验
 
 ## 12. Token 状态
 
-- 状态色（success/warning/danger/info）方向已确认，规范见 `tokens.md`；具体色值待视觉确认，影响 Timeline、Statistic、Table 选择与 Empty 错误态。
+- 状态色（success/warning/danger/info）方向已确认，规范见 `tokens.md`；具体色值已确认，影响 Timeline、Statistic、Table 选择与 Empty 错误态。
 - disabled/focus/z-index/motion Token 已确认命名与用途，尚未写入 CSS。
 - 表格密度、行高、sticky 阴影、图片处理预设仍需视觉校准。
 - 图片处理（archival / film）涉及滤镜与叠加，必须遵守“滤镜进资产、不进运行时”的渲染原则；若无法用 CSS/资产实现，需另立资产决策。

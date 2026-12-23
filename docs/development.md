@@ -1,5 +1,7 @@
 # 开发指南
 
+[文档导航](README.md)
+
 ## 环境要求
 
 - Node.js >= 20（当前开发环境为 v22.22.2）
@@ -20,6 +22,8 @@ pnpm install
 # 启动 Playground（http://localhost:5173）
 pnpm dev
 ```
+
+打开 [Components](http://localhost:5173/#components) 查看全部基础组件。端口以终端 Local 为准，[页面与键盘操作](playground.md) 有详细说明。
 
 Playground 直接引用组件库源码（通过 alias 映射 `archive-ui-react` 与 `archive-ui-react/style.css` 导入路径），修改源码后浏览器热更新。
 

@@ -1,16 +1,34 @@
 # DropdownMenu
 
-> 状态：草案（阶段一）· 需人工审核。M3 反馈与浮层。
+[组件手册](../README.md) / [完整清单](../inventory.md)
 
-## 1. 职责
+> 状态：接口草案，待评审。M3 反馈与浮层。
 
 由触发元素打开的浮层命令菜单，提供菜单项、分隔符、分组标签、复选项与单选项。它解决的是“在一组动作中快速选择”的问题。
 
-**使用场景**：行操作菜单、更多操作、筛选/排序、上下文动作。
-**不适用**：站点导航（用 NavigationMenu）；常驻命令列表（用 Menu）；选择表单值（用 Select）；纯说明（用 Tooltip/Popover）。
-**区别**：DropdownMenu 是 role=menu 的浮层；Select 是表单 listbox；Popover 没有菜单语义。
+- **使用场景**：行操作菜单、更多操作、筛选/排序、上下文动作。
+- **不适用**：站点导航（用 NavigationMenu）；常驻命令列表（用 Menu）；选择表单值（用 Select）；纯说明（用 Tooltip/Popover）。
+- **区别**：DropdownMenu 是 role=menu 的浮层；Select 是表单 listbox；Popover 没有菜单语义。
 
-## 2. 边界
+## 预期用法
+
+```tsx
+<DropdownMenu
+  trigger={<IconButton aria-label="档案操作"><MoreIcon /></IconButton>}
+  aria-label="档案操作"
+  entries={[
+    { id: 'open', label: '打开', onSelect: open },
+    { id: 'duplicate', label: '复制编号', shortcut: '⌘D', onSelect: duplicate },
+    { type: 'separator' },
+    { type: 'checkbox', id: 'pinned', label: '置顶', checked: pinned, onCheckedChange: setPinned },
+    { type: 'separator' },
+    { id: 'delete', label: '删除', tone: 'danger', onSelect: remove },
+  ]}
+/>
+```
+
+<details>
+<summary>适用边界</summary>
 
 - 数据驱动 `entries`，不提供 children 菜单项；需要完全自定义浮层时用 Popover。
 - V1 不支持子菜单、虚拟滚动、异步加载；子菜单另立项。
@@ -18,7 +36,9 @@
 - 不负责路由；菜单项只发 `onSelect`，由调用方导航。
 - 不使用 `onChange`；复选/单选使用 `onCheckedChange` / `onValueChange`。
 
-## 3. 共享菜单数据模型
+</details>
+
+## 共享菜单数据模型
 
 ```ts
 import type { ReactNode } from 'react';
@@ -60,7 +80,7 @@ export type MenuEntry =
 - 分隔符无交互；标签项不参与键盘导航。
 - 没有 `submenu`：V1 明确不做；嵌套浮层的能力留给 Popover/Dialog。
 
-## 4. Props
+## Props
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
@@ -102,7 +122,7 @@ export interface DropdownMenuProps {
 }
 ```
 
-## 5. 事件与状态
+## 事件与状态
 
 - 触发：点击、Enter、Space、↓/↑ 打开；打开后聚焦第一项或选中项。
 - `onSelect`：普通 item 激活时触发；随后按 `closeOnSelect` 请求关闭。
@@ -112,23 +132,23 @@ export interface DropdownMenuProps {
 - 受控模式不自行关闭。
 - 异步 `onSelect`：菜单会按 `closeOnSelect` 立即关闭；需要等待时设 `closeOnSelect={false}` 并自行控制。
 
-## 6. 视觉
+## 视觉
 
 - 菜单表面 plain、hairline 边框、`--au-shadow-deep`；最小宽度建议 180px，最大高度 320px 滚动。
 - 菜单项单行，图标前置、快捷键后置；文字使用 UI 字体。
-- 选中/复选使用勾选标记；危险项使用 `--au-color-status-danger-*`（色值待确认）。
+- 选中/复选使用勾选标记；危险项使用 `--au-color-status-danger-*`（取值已确认）。
 - 分隔符使用结构线；分组标签使用 caption + 字距，不可点击。
 - 高亮项使用背景 + 边框/文字变化，不能只靠颜色。
 - 不使用 paper/film 纹理。
 
-## 7. 组合与扩展
+## 组合与扩展
 
 - 行操作：表格行尾 IconButton 作为 trigger，entries 提供操作。
 - 触发器的可访问名称由自身提供；菜单名称用 `aria-label`。
 - 与 Dialog 嵌套时，Escape 只关闭最顶层；菜单关闭后焦点回到 trigger。
 - 需要子菜单/搜索/虚拟滚动时另立组件，不向 MenuEntry 添加模糊的 `children`。
 
-## 8. 无障碍
+## 无障碍
 
 - 菜单容器 `role="menu"`，`aria-label` 建议必填；菜单项 `role="menuitem"`。
 - 复选项 `role="menuitemcheckbox"` + `aria-checked`；单选项 `role="menuitemradio"` + `aria-checked`，外部分组 `role="group"` + 标签。
@@ -139,24 +159,8 @@ export interface DropdownMenuProps {
 - typeahead 使用 `textValue` 或字符串 label；label 非文本时必须提供 textValue。
 - 菜单项的操作文本必须描述结果，不使用“更多”。
 
-## 9. 示例
-
-```tsx
-<DropdownMenu
-  trigger={<IconButton aria-label="档案操作"><MoreIcon /></IconButton>}
-  aria-label="档案操作"
-  entries={[
-    { id: 'open', label: '打开', onSelect: open },
-    { id: 'duplicate', label: '复制编号', shortcut: '⌘D', onSelect: duplicate },
-    { type: 'separator' },
-    { type: 'checkbox', id: 'pinned', label: '置顶', checked: pinned, onCheckedChange: setPinned },
-    { type: 'separator' },
-    { id: 'delete', label: '删除', tone: 'danger', onSelect: remove },
-  ]}
-/>
-```
-
-## 10. 边界情况
+<details>
+<summary>边界情况</summary>
 
 - 空 entries：打开后显示空菜单；建议不渲染 trigger 或显示禁用，开发环境警告。
 - 全部禁用：仍可打开，焦点停在容器；Escape 可关闭。
@@ -169,9 +173,14 @@ export interface DropdownMenuProps {
 - 快速重复打开：以最后一次状态为准。
 - 危险项不自动二次确认；需要确认时在 onSelect 中打开 AlertDialog。
 
-## 11. 依赖与实现注意
+</details>
+
+<details>
+<summary>依赖与实现注意</summary>
 
 - 依赖 OverlayPortal、Positioner、DismissableLayer、RovingFocus、Typeahead、Icons。
 - 与 ContextMenu、Menu 共享菜单条目类型与键盘核心；不共享触发器语义。
 - 子菜单 V1 不做；如果未来加入，需要递归层级与独立焦点模型，不能直接塞进当前 DOM。
 - 不硬编码颜色；danger/warning 使用 status Token（色值待确认）。
+
+</details>

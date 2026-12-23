@@ -1,0 +1,36 @@
+.au-skeleton--text {
+  display: grid;
+  gap: calc((var(--au-line-height-editorial) - 1) * 1em);
+}
+.au-skeleton__line,
+.au-skeleton--rect,
+.au-skeleton--circle {
+  background-color: var(--au-color-placeholder);
+}
+.au-skeleton__line {
+  height: 1em;
+  border-radius: var(--au-radius-small);
+}
+.au-skeleton__line:last-child:not(:only-child) {
+  width: 70%;
+}
+.au-skeleton--rect {
+  height: var(--au-control-height-md);
+  border-radius: var(--au-radius-medium);
+}
+.au-skeleton--circle {
+  flex: none;
+  width: var(--au-control-height-md);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+@keyframes au-pulse {
+  50% {
+    opacity: 0.58;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .au-skeleton--pulse {
+    animation: au-pulse var(--au-duration-pulse) ease-in-out infinite;
+  }
+}

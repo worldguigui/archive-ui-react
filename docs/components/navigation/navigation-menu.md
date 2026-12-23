@@ -1,16 +1,39 @@
 # NavigationMenu
 
-> 状态：草案（阶段一）· 需人工审核。M3 导航组件。
+[组件手册](../README.md) / [完整清单](../inventory.md)
 
-## 1. 职责
+> 状态：接口草案，待评审。M3 导航组件。
 
 站点级横向导航，支持顶层入口与悬停/聚焦打开的浮层面板。它解决的是“主导航需要分层入口，但不想把二级内容常驻页面”的问题。
 
-**使用场景**：站点顶栏、档案分区入口、产品模块导航。
-**不适用**：命令操作（用 Menu/DropdownMenu）；表单选择（用 Select）；页面内视图切换（用 Tabs）；Breadcrumb（层级路径）。
-**区别**：NavigationMenu 是 `<nav>` 地标，非 role=menu；Menu 是常驻命令列表；DropdownMenu 是浮层命令菜单。
+- **使用场景**：站点顶栏、档案分区入口、产品模块导航。
+- **不适用**：命令操作（用 Menu/DropdownMenu）；表单选择（用 Select）；页面内视图切换（用 Tabs）；Breadcrumb（层级路径）。
+- **区别**：NavigationMenu 是 `<nav>` 地标，非 role=menu；Menu 是常驻命令列表；DropdownMenu 是浮层命令菜单。
 
-## 2. 边界
+## 预期用法
+
+```tsx
+<NavigationMenu
+  aria-label="档案馆导航"
+  items={[
+    { id: 'home', label: '首页', href: '/' },
+    {
+      id: 'collections',
+      label: '馆藏',
+      content: (
+        <ul>
+          <li><a href="/collections/manuscripts">手稿</a></li>
+          <li><a href="/collections/photographs">影像</a></li>
+        </ul>
+      ),
+    },
+    { id: 'about', label: '关于', href: '/about' },
+  ]}
+/>
+```
+
+<details>
+<summary>适用边界</summary>
 
 - 数据驱动 `items`；浮层内容通过 `content` 提供。
 - 不处理路由；链接使用原生 `<a>`，调用方可用 `onClick` 接管 SPA 路由。
@@ -19,7 +42,9 @@
 - 浮层默认渲染在导航项附近的本地定位容器，不使用 Portal，以保持 Tab 顺序；如页面 `overflow` 裁切，需调用方调整容器结构。
 - 不把顶层项做成 role=menu；这是导航，不是命令菜单。
 
-## 3. 数据模型与 Props
+</details>
+
+## 数据模型与 Props
 
 ```ts
 import type { HTMLAttributes, MouseEvent, ReactNode } from 'react';
@@ -62,7 +87,7 @@ export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, '
 | `closeOnOutsideClick` | `true` | 外部点击关闭 |
 | `onSelect` | — | 无 content 且无 href 的项被激活 |
 
-## 4. 行为
+## 行为
 
 - 渲染规则：
   - 有 `content`：顶层渲染按钮触发器（`aria-expanded` / `aria-controls`），不直接导航；`href` 放在浮层内容中。
@@ -75,7 +100,7 @@ export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, '
 - 键盘：←/→ 顶层移动；Home/End；Enter/Space/↓ 打开并聚焦浮层第一个可聚焦项；↑/↓ 在浮层内移动（由内容自行处理或提供统一焦点管理）；Escape 关闭并回到顶层触发器；Tab 按 DOM 顺序离开。
 - 浮层内容非模态；不锁滚动、不陷阱焦点。
 
-## 5. 状态与视觉
+## 状态与视觉
 
 - 状态：Default、Hover、Focus-visible、Active（当前页面）、Open、Disabled。
 - 顶层导航为 UI 字体、字距略增；当前项使用古金文字 + 结构线/编号，不只靠颜色。
@@ -84,7 +109,7 @@ export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, '
 - 不将整站做成常驻多列 mega menu；保持克制。
 - 浮层进入/退出淡入，尊重 reduced motion。
 
-## 6. 组合与扩展
+## 组合与扩展
 
 - 浮层内可放 NavigationMenu 子链接列表、ArchiveCard、Button；内容自由。
 - 需要命令操作时用 DropdownMenu，不在导航浮层里混入 role=menu。
@@ -92,7 +117,7 @@ export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, '
 - 移动端不自动切换；调用方使用独立抽屉或 Select。
 - 不提供 `asChild`/renderLink；路由接入通过 `href` + `onClick`。
 
-## 7. 无障碍
+## 无障碍
 
 - 根 `<nav aria-label>`；必须有名称。
 - 顶层列表使用 `<ul>/<li>`；链接用 `<a>`，按钮用 `<button>`。
@@ -103,29 +128,8 @@ export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, '
 - 不把顶层项声明为 `role="menuitem"`；这不是 menu。
 - 浮层不抢焦点除非用户通过 Enter/↓/点击主动进入。
 
-## 8. 示例
-
-```tsx
-<NavigationMenu
-  aria-label="档案馆导航"
-  items={[
-    { id: 'home', label: '首页', href: '/' },
-    {
-      id: 'collections',
-      label: '馆藏',
-      content: (
-        <ul>
-          <li><a href="/collections/manuscripts">手稿</a></li>
-          <li><a href="/collections/photographs">影像</a></li>
-        </ul>
-      ),
-    },
-    { id: 'about', label: '关于', href: '/about' },
-  ]}
-/>
-```
-
-## 9. 边界情况
+<details>
+<summary>边界情况</summary>
 
 - 所有项都有 content：没有可导航链接；允许，但需确保浮层内提供链接。
 - `content` 与 `href` 同时存在：顶层不导航，href 需移入 content；开发环境提示。
@@ -137,9 +141,14 @@ export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, '
 - 快速悬停切换：延时防抖，避免闪烁；受控状态以最后一次为准。
 - 路由变化：组件不监听；调用方更新 active 或关闭浮层。
 
-## 10. 依赖与实现注意
+</details>
+
+<details>
+<summary>依赖与实现注意</summary>
 
 - 依赖内部 Positioner、DismissableLayer、RovingFocus（顶层）、Icons；V1 不用 Portal。
 - 浮层与 Popover 共享定位计算，但语义和键盘模型独立。
 - 不硬编码导航宽度/断点；溢出由调用方处理。
 - `delayDuration` 在测试中应可设为 0。
+
+</details>

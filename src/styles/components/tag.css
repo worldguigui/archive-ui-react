@@ -1,0 +1,87 @@
+.au-tag {
+  --au-tag-border: var(--au-color-rule);
+  --au-tag-padding: var(--au-space-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--au-space-xs);
+  max-width: 100%;
+  min-width: 0;
+  min-height: var(--au-control-height-sm);
+  padding-inline: var(--au-tag-padding);
+  vertical-align: middle;
+  border: var(--au-border-width-hairline) solid var(--au-tag-border);
+  border-radius: var(--au-radius-small);
+  font: var(--au-font-size-caption)/var(--au-line-height-normal) var(--au-font-family-ui);
+  letter-spacing: var(--au-letter-spacing-label);
+}
+.au-tag--sm {
+  min-height: var(--au-space-lg);
+  --au-tag-padding: var(--au-space-xs);
+}
+.au-tag--accent {
+  --au-tag-border: var(--au-color-accent-primary);
+  color: var(--au-color-text-accent);
+}
+.au-tag--gold {
+  --au-tag-border: var(--au-color-accent-gold);
+  color: var(--au-color-text-gold);
+}
+.au-tag--solid {
+  background: color-mix(in srgb, var(--au-tag-border) 14%, var(--au-color-bg-elevated));
+}
+.au-tag--ghost {
+  border-color: transparent;
+}
+.au-tag--archive {
+  border-radius: 0;
+  background-color: var(--au-color-bg-surface);
+  border-inline-start-width: var(--au-border-width-emphasis);
+  font-family: var(--au-font-family-numeric);
+  letter-spacing: var(--au-letter-spacing-label);
+  box-shadow:
+    inset var(--au-space-xs) 0 var(--au-color-bg-surface),
+    inset calc(var(--au-space-xs) + var(--au-border-width-hairline)) 0 var(--au-tag-border);
+  padding-inline-start: calc(var(--au-tag-padding) + var(--au-space-xs));
+}
+.au-tag__label,
+.au-tag__icon,
+.au-tag__remove {
+  font: inherit;
+  color: inherit;
+}
+.au-tag__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.au-tag__icon,
+.au-tag__remove {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+.au-tag__icon > svg {
+  height: 1em;
+  width: 1em;
+}
+.au-tag__remove {
+  width: var(--au-space-lg);
+  height: var(--au-space-lg);
+  margin-inline-end: calc(-1 * var(--au-tag-padding));
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.au-tag__remove:enabled:hover {
+  color: var(--au-color-border-lit);
+  background: var(--au-color-bg-surface);
+}
+.au-tag__remove:focus-visible {
+  outline: var(--au-focus-ring-width) solid var(--au-color-focus-ring);
+  outline-offset: var(--au-focus-ring-offset);
+}
+.au-tag__remove:disabled {
+  color: var(--au-color-text-disabled);
+  cursor: not-allowed;
+}

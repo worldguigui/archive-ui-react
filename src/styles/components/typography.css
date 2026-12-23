@@ -1,0 +1,81 @@
+.au-typography {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: var(--au-font-weight-regular);
+}
+.au-typography--display,
+.au-typography--heading,
+.au-typography--title {
+  font-family: var(--au-font-family-display);
+  font-weight: var(--au-font-weight-bold);
+  line-height: var(--au-line-height-tight);
+  letter-spacing: var(--au-letter-spacing-heading);
+}
+.au-typography--display {
+  font-weight: var(--au-font-weight-regular);
+  font-size: var(--au-font-size-display);
+  letter-spacing: var(--au-letter-spacing-display);
+}
+.au-typography--heading {
+  font-size: var(--au-font-size-heading);
+}
+.au-typography--title {
+  font-size: var(--au-font-size-title);
+}
+.au-typography--body {
+  line-height: var(--au-line-height-editorial);
+}
+.au-typography--caption,
+.au-typography--label {
+  font-size: var(--au-font-size-caption);
+}
+.au-typography--label {
+  font-family: var(--au-font-family-ui);
+  letter-spacing: var(--au-letter-spacing-label);
+}
+.au-typography--numeric {
+  font-family: var(--au-font-family-numeric);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--au-letter-spacing-heading);
+}
+.au-typography--secondary {
+  color: var(--au-color-text-secondary);
+}
+.au-typography--accent {
+  color: var(--au-color-text-accent);
+}
+.au-typography--gold {
+  color: var(--au-color-text-gold);
+}
+.au-typography--regular {
+  font-weight: var(--au-font-weight-regular);
+}
+.au-typography--bold {
+  font-weight: var(--au-font-weight-bold);
+}
+.au-typography--italic {
+  font-style: italic;
+}
+.au-typography--start {
+  text-align: start;
+}
+.au-typography--end {
+  text-align: end;
+}
+.au-typography--center {
+  text-align: center;
+}
+.au-typography--justify {
+  text-align: justify;
+}
+.au-typography--truncate {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.au-typography--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

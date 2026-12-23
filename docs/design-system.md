@@ -1,4 +1,4 @@
-# ARCHIVE UI 设计语言 · V0.1
+# ARCHIVE UI 设计语言
 
 > A World of Vintage Mystery
 >
@@ -6,17 +6,24 @@
 
 ## 一、定位与视觉基因
 
-archive-ui-react 的设计语言不是"黑金配色皮肤"，而是一套完整的视觉艺术指导，工作定义为：
-
 **Retro-Futurist Editorial · 复古未来主义编辑设计**
 
-将 20 世纪复古印刷品、欧洲古典编辑设计、装饰艺术（Art Deco）、电影摄影与现代数字交互融合的视觉语言。关键词：复古、戏剧性、神秘、档案感、电影感、装饰艺术。
+将 20 世纪印刷品、欧洲古典出版物、Art Deco 几何、电影摄影与现代交互放在同一版面中。以档案卡的层次组织信息，保留戏剧性、神秘感和时代错位感。
 
-三条核心判断：
+1. **先读标题，再读编号。** 维多利亚式细节、早期印刷品与现代电影海报可以共存。衬线标题与等宽编号分开排，正文按杂志文章留白。
+2. **让媒介可辨。** 纸纤维、印刷颗粒、油墨浓淡、轻微褪色与暗角传递旧书、展览手册和历史文献的质地。正文区域保持清晰。
+3. **装饰服从阅读。** 图片负责叙事，刻度和细线负责定位。大块留白与局部细节形成对照，强调色只指向主要操作。
 
-1. **不是单一历史时期的怀旧，而是时代错位感。** 维多利亚装饰、20 世纪早期印刷品、Art Deco 几何、现代电影海报叙事共存，经过艺术加工而非历史复原。
-2. **不是平整干净的数字界面，而是有物理媒介暗示的表面。** 纸张纤维、印刷颗粒、油墨浓淡、轻微褪色、暗角——界面应像来自实体档案、旧书、展览手册或历史文献。
-3. **大量留白，但不追求极简。** 内容按编辑设计（Editorial Design）组织：大标题是视觉锚点，图片是叙事主体，正文像杂志文章，装饰符号承担导航与索引。
+### 组件中的应用
+
+| 场景 | 规则 | 预览 |
+| --- | --- | --- |
+| 章节与内文 | 大标题用常规字重，章节题名保留强调。题签缩小并拉开字距，数字等宽 | [Typography](components/general/typography.md) |
+| 表面与分隔 | 用短竖线、细横线标出章节起点。静态面板不显示悬停辉光 | [Panel](components/data-display/panel.md) · [Divider](components/general/divider.md) |
+| 操作与状态 | 主操作用纸墨反差，锈红用于强调。轮廓和文字按钮保持透明。状态色保留独立映射 | [Button](components/general/button.md) · [Badge](components/general/badge.md) |
+| 人物与编号 | 人像用细框，档案编号用双线与等宽数字。装饰不遮挡文字和焦点 | [Avatar](components/general/avatar.md) · [Tag](components/general/tag.md) |
+
+[本次调整依据](decisions/006-排版与操作层次.md) · [对照组件图录](http://localhost:5173/#components) · [文档导航](README.md)
 
 ### 九个设计维度总览
 
@@ -54,13 +61,13 @@ archive-ui-react 的设计语言不是"黑金配色皮肤"，而是一套完整�
 Primitive（原始值）→ Semantic（用途映射）→ Component（组件引用语义层）
 ```
 
-- **Primitive**：`src/styles/tokens/primitives.css` 等 Token 文件。只表达"有哪些值"，组件**禁止直接引用**。
-- **Semantic**：`src/styles/themes/default.css`。按用途命名（`--au-color-bg-canvas` 等），暗色档案为默认主题，`[data-theme='light']` 提供亮色羊皮纸变体。
+- **Primitive**：`src/foundations/tokens/primitives.css` 等 Token 文件。只表达"有哪些值"，组件**禁止直接引用**。
+- **Semantic**：`src/foundations/theme/default.css`。按用途命名（`--au-color-bg-canvas` 等），暗色档案为默认主题，`[data-theme='light']` 提供亮色羊皮纸变体。
 - **Component**：组件样式只引用 Semantic 层变量，不硬编码视觉数值。
 
-TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景（Playground 主题编辑器、未来的主题工具）使用。
+TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供脚本场景（Playground 主题编辑器、未来的主题工具）使用。
 
-> 组件 API 阶段一（2026-11-28）已确认新增状态色、disabled、focus、z-index 与 motion Token；命名、用途与待确认色值见 [docs/components/tokens.md](components/tokens.md)。这些 Token 尚未写入 `src/styles/`，不改变本规范已冻结的视觉基线。
+> M1 已采用明暗主题状态色、禁用态、焦点环、浮层层级和动效 Token，详见 [Token 规范](components/tokens.md)。
 
 命名规范：CSS 变量统一 `--au-{类别}-{名称}`；class 统一 `au-` 前缀 BEM。
 
@@ -112,7 +119,7 @@ TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景�
 
 **使用边界：** 强调色在同一视图中只允许一个视觉主角；正文区禁止使用强调色；背景三级纵深（canvas → surface → elevated）必须通过明度差表达层级，不靠边框堆叠。
 
-### 状态色（阶段一新增，待批准）
+### 状态色（M1）
 
 | 语义 | 色彩方向 | 用途 |
 |---|---|---|
@@ -123,8 +130,8 @@ TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景�
 
 - 只用于小面积图标、文字、边框与浅色背景；不默认大面积填充。
 - 明暗主题分别取值，不复用同一组色值。
-- 具体候选值、对比度与 Badge/Alert/Toast 截图见 [视觉规范](components/visual-specs/status-colors.md)。
-- 这些 Token 尚未写入 `src/styles/`，待视觉批准后落地；不改变本规范既有的品牌色板。
+- 具体取值、对比度与 Badge/Alert/Toast 截图见 [视觉规范](components/visual-specs/status-colors.md)。
+- 颜色映射见 `src/foundations/theme/default.css`，状态组件按语义引用。
 
 **后续计划：** `rainy`（蓝灰琥珀）、`botanical`（苔绿）、`archival`（酒红古铜）场景主题，共享同一套语义名。
 
@@ -151,7 +158,7 @@ TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景�
 | 2 | 纸张/印刷纹理 | 档案、展示卡片（当前 `paper` 材质所处等级） |
 | 3 | 明显磨损、暗角、胶片效果 | 海报、沉浸式场景 |
 
-**禁止整页覆盖强噪点**——那会沦为廉价的做旧主题。纹理应在暗部可感知、在正文与交互区域克制。强度全部由 Token 控制：入口 `--au-texture-grain-opacity` / `--au-texture-dust-opacity`，各材质档位见 `src/styles/tokens/materials.css`。
+**禁止整页覆盖强噪点**——那会沦为廉价的做旧主题。纹理应在暗部可感知、在正文与交互区域克制。强度全部由 Token 控制：入口 `--au-texture-grain-opacity` / `--au-texture-dust-opacity`，各材质档位见 `src/foundations/tokens/materials.css`。
 
 ### 纹理叠加方式（硬性规范）
 
@@ -229,7 +236,7 @@ TS 侧 Token（`src/tokens/`）与 CSS 数值一一对应，仅供脚本场景�
 | UI | `--au-font-family-ui` | 现代无衬线 | 表单、按钮、操作、密集数据 |
 | Numeric | `--au-font-family-numeric` | 等宽/窄体 | 编号、时间、统计 |
 
-字号：display 3rem / heading 1.75rem / title 1.25rem / body 0.9375rem / caption 0.75rem。字距：display 0.12em / heading 0.08em / label 0.16em。行高：editorial 1.85 / normal 1.6 / tight 1.35。
+字号：display 3rem / heading 1.75rem / title 1.25rem / body 0.9375rem / caption 0.75rem。字距：display 0.035em / heading 0.055em / label 0.12em。行高：editorial 1.85 / normal 1.6 / tight 1.35。
 
 **两条硬性边界：**
 
@@ -330,8 +337,8 @@ Editorial Panel 的组件级排版原型（Default vs Editorial）见 [视觉规
 
 | 状态 | 反馈 |
 |---|---|
-| Default | 暗色底、细边框 |
-| Hover | 边框提亮（金属色）、局部暖光（`--au-glow-gold`） |
+| Default | 主操作使用纸墨反差，次操作用细边框 |
+| Hover | 交互控件边框提亮（金属色）、局部暖光（`--au-glow-gold`） |
 | Active | 背景加深、装饰线显现 |
 | Selected | 锈橙标记、编号或徽章 |
 | Disabled | 降低对比度、去除辉光 |

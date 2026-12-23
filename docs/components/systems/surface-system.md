@@ -1,5 +1,7 @@
 # 表面、材质与 Panel/Card 边界
 
+[文档导航](../../README.md)
+
 > 状态：草案。适用于 Panel、Card、ArchivePanel、ArchiveCard、ArchiveCover、Dialog（未来）等带表面的组件。
 
 ## 1. 既有事实
@@ -110,12 +112,11 @@ Card 不得暴露 Panel 的全部 props；二者共享表面样式，不共享�
 1. 删除 `tier`，Panel 使用 `variant="default | editorial"`（Q4）。
 2. Panel 默认无 hover；`interactive` 默认 false（Q5）。
 3. `textureIntensity` / `lightingIntensity` 只在 Panel/Card/Archive 表面开放（Q14）。
-4. 状态色/disabled/focus Token 方向已确认，规范见 `tokens.md`；具体状态色值待确认。
+4. 状态色/disabled/focus Token 方向已确认，规范见 `tokens.md`；具体状态色值与对比度见[明暗主题映射](../visual-specs/status-colors.md)。
 
 仍待确认：
 
 1. `editorial` variant 的具体视觉定义。
 2. `corners` 的正式去留与 `decoration` API 时间表。
 3. 嵌套表面的材质降级规则。
-4. 状态色的具体取值与对比度。
-5. FilmFrame 的视觉形态（公开候选）。
+4. FilmFrame 的视觉形态（公开候选）。

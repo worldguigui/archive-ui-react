@@ -1,14 +1,21 @@
-import { forwardRef, type ButtonHTMLAttributes, type MouseEventHandler, type ReactNode } from 'react';
-import { cn } from '../../../utils/cn';
+import {
+  forwardRef,
+  type ButtonHTMLAttributes,
+  type MouseEventHandler,
+  type ReactNode,
+} from 'react';
+import { cn } from '../../../foundations/utilities/cn';
+import type { AccentTone, Size } from '../../../foundations/types';
+import { Spinner } from '../Spinner';
 
 export type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'link';
-export type ButtonTone = 'neutral' | 'accent' | 'gold' | 'danger';
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonTone = AccentTone | 'danger';
+export type ButtonSize = Size;
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** 视觉强调层级。 */
   variant?: ButtonVariant;
-  /** 颜色语义；danger 依赖状态 Token，未落地时以 accent 派生值回退。 */
+  /** 颜色语义；danger 依赖状态 Token。 */
   tone?: ButtonTone;
   /** 控件高度。 */
   size?: ButtonSize;
@@ -28,7 +35,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  * Button：档案编辑语气的操作按钮。
  * 不负责异步请求；loading 只表达状态并阻止重复激活。
  */
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+export const Button = /* @__PURE__ */ forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = 'solid',
     tone = 'neutral',
@@ -64,6 +71,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       ref={ref}
       type={type}
       disabled={disabled}
+      data-disabled={disabled || undefined}
       aria-busy={busy || undefined}
       aria-disabled={busy || undefined}
       className={cn(
@@ -77,15 +85,17 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       )}
       onClick={handleClick}
     >
-      {busy && <span className="au-button__spinner" aria-hidden="true" />}
+      {busy && <Spinner size="sm" className="au-button__spinner" aria-hidden="true" />}
       {!busy && startIcon && (
         <span className="au-button__icon" aria-hidden="true">
           {startIcon}
         </span>
       )}
-      <span className="au-button__label">
-        {busy && loadingText !== undefined ? loadingText : children}
-      </span>
+      {(children != null || (busy && loadingText !== undefined)) && (
+        <span className="au-button__label">
+          {busy && loadingText !== undefined ? loadingText : children}
+        </span>
+      )}
       {!busy && endIcon && (
         <span className="au-button__icon" aria-hidden="true">
           {endIcon}
@@ -94,5 +104,3 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     </button>
   );
 });
-
-Button.displayName = 'Button';

@@ -1,5 +1,7 @@
 # Panel Editorial 视觉规范（原型候选）
 
+[文档导航](../../README.md)
+
 > 状态：**候选方案，待人工确认**。原型参数未写入正式组件。
 > 截图：[panel-editorial.png](../assets/visual/panel-editorial.png)
 

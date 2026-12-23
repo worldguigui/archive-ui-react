@@ -1,0 +1,71 @@
+.au-divider {
+  --au-rule: var(--au-color-border-subtle);
+  --au-stroke: var(--au-border-width-hairline);
+  --au-line-style: solid;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--au-space-sm);
+}
+.au-divider--horizontal {
+  width: 100%;
+}
+.au-divider--vertical {
+  display: inline-flex;
+  vertical-align: middle;
+  align-self: stretch;
+  height: 100%;
+  width: var(--au-stroke);
+}
+.au-divider--normal {
+  --au-stroke: var(--au-border-width-normal);
+}
+.au-divider--emphasis {
+  --au-stroke: var(--au-border-width-emphasis);
+}
+.au-divider--metal {
+  --au-rule: var(--au-color-border-metal);
+}
+.au-divider--accent {
+  --au-rule: var(--au-color-accent-primary);
+}
+.au-divider--dashed {
+  --au-line-style: dashed;
+}
+.au-divider--dotted {
+  --au-line-style: dotted;
+}
+.au-divider__line {
+  flex: 1;
+  border-top: var(--au-stroke) var(--au-line-style) var(--au-rule);
+}
+.au-divider--hairline .au-divider__line {
+  opacity: 0.78;
+}
+.au-divider--vertical .au-divider__line {
+  border: 0;
+  border-inline-start: var(--au-stroke) var(--au-line-style) var(--au-rule);
+  height: 100%;
+}
+.au-divider--etch .au-divider__line {
+  border: 0;
+  height: var(--au-stroke);
+  background-image: var(--au-gradient-etch-line);
+}
+.au-divider--vertical.au-divider--etch .au-divider__line {
+  height: 100%;
+  background-image: var(--au-gradient-etch-line-vertical);
+}
+.au-divider--start .au-divider__line:first-child,
+.au-divider--end .au-divider__line:last-child {
+  flex: 0.1;
+}
+.au-divider__label {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 85%;
+  font: var(--au-font-size-caption)/var(--au-line-height-normal) var(--au-font-family-editorial);
+  letter-spacing: var(--au-letter-spacing-label);
+  color: var(--au-color-text-secondary);
+  font-style: italic;
+}

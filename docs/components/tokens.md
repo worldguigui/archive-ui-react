@@ -1,7 +1,8 @@
 # 阶段一 Token 增补规范
 
-> 状态：**规范草案，未写入 `src/styles`**。Q2/Q3 已确认需要这些 Token；其中状态色的具体取值仍待视觉确认（见 §4）。
-> 本文件只定义名称、分层、用途和建议取值，不改动现有 Token 数值、材质或主题。
+[组件手册](README.md) · [当前实现](inventory.md) · [待确认项](open-questions.md)
+
+> Q2、Q3 已落地。明暗主题取值见 `src/foundations/theme/default.css`，语义颜色镜像见 `src/foundations/tokens/colors.ts`。
 
 ## 1. 分层与命名
 
@@ -35,6 +36,12 @@
 - 每个 Token 必须有明暗主题两套映射。
 - 不新增任意状态色 prop；组件只消费固定 tone。
 
+### 排版与控件
+
+- [文字角色](../../src/foundations/tokens/typography.css) 决定标题、标签的字距和行高。
+- [主题](../../src/foundations/theme/default.css) 通过 `--au-color-action-bg` 与 `--au-color-action-text` 反转纸墨明度，通过 `--au-color-action-accent`、`--au-color-action-on-accent` 和 `--au-color-action-gold` 定义强调按钮。
+- `--au-color-rule` 表示结构线，`--au-color-keyline` 表示次级细线，`--au-color-selected` 表示选中底色，`--au-control-inset` 定义印刷内框距离。混色由 CSS 依据主题变量计算。
+
 ## 2. 状态色（Q2）
 
 ### 2.1 结构
@@ -63,18 +70,18 @@
 }
 ```
 
-### 2.2 原型方案：既有色板派生（已截图，待批准）
+### 2.2 原型方案：既有色板派生（M1 已确认）
 
 不新增原始色相，以现有 Primitive 为源，做明暗主题下的文本提亮/压深与低饱和表面。视觉截图为 [status-colors.png](./assets/visual/status-colors.png)，完整对比见 [status-colors.md](./visual-specs/status-colors.md)。
 
 | 状态 | 源色 | 语义依据 | 风险 |
 | --- | --- | --- | --- |
-| success | `--au-moss` #58604B | 现有唯一的绿色；用于“完成/通过” | 设计规范将 moss 定位为场景色；需确认小面积状态使用 |
+| success | `--au-moss` #58604B | 现有唯一的绿色；用于“完成/通过” | 设计规范将 moss 定位为场景色；仅用于小面积状态标记 |
 | warning | `--au-antique-gold` #B18A55 | 古金=警示/待处理 | 与 accent gold 可能混淆 |
 | danger | `--au-oxide` #A65332 | 设计规范中 error/锈红 | 与 accent primary 同源，需靠上下文区分 |
 | info | `--au-fog-blue` #667B89 | 现有唯一的冷色信息色 | 设计规范将 fog-blue 定位为场景色 |
 
-#### 暗色主题候选值
+#### 暗色主题取值
 
 | 状态 | text | bg | border |
 | --- | --- | --- | --- |
@@ -83,7 +90,7 @@
 | danger | `#E09A7C` | `#3B2621` | `#B25C3E` |
 | info | `#AFC2CC` | `#28323A` | `#6F8797` |
 
-#### 亮色主题候选值
+#### 亮色主题取值
 
 | 状态 | text | bg | border |
 | --- | --- | --- | --- |
@@ -92,7 +99,7 @@
 | danger | `#8C3E26` | `#F4E4DC` | `#B25C3E` |
 | info | `#3F5563` | `#E6EDF0` | `#6F8797` |
 
-以上值为**候选**，在源色基础上针对 4.5:1 文本对比度做了微调；对比度数据见视觉规范。实现时仍使用语义变量，不直接写这些 hex。
+以上值已确认，在源色基础上针对 4.5:1 文本对比度做了微调；对比度数据见视觉规范。实现时仍使用语义变量，不直接写这些 hex。
 
 ### 2.3 备选：新增状态色相
 
@@ -109,7 +116,7 @@
 
 ### 3.1 Disabled
 
-原型候选值（截图见 `visual-specs/status-colors.md`）：
+禁用态取值（截图见 `visual-specs/status-colors.md`）：
 
 | 主题 | `--au-color-text-disabled` | `--au-color-bg-disabled` | `--au-color-border-disabled` | text/bg |
 | --- | --- | --- | --- | --- |
@@ -164,25 +171,11 @@
 }
 ```
 
-- `--au-transition-base: 180ms ease` 保留，后续可改为引用 duration/ease Token；本阶段不修改。
+- `--au-transition-base: 180ms ease` 使用 `var(--au-duration-base) ease`。
 - 交互反馈使用 fast；浮层/展开使用 base；大幅过渡使用 slow。
 - `prefers-reduced-motion` 时禁止位移/缩放/旋转，保留即时状态变化；不得把加载动画完全移除导致无反馈。
 - 不使用弹跳/过冲缓动；保持克制。
 
-## 4. 仍待确认的视觉取值
+## 4. 验收
 
-1. 是否批准 §2.2 的暗/亮候选值（文字对比度已满足 ≥4.5；border/panel ≥3）。
-2. 是否允许把场景色（moss/fog-blue）用于小面积状态语义。
-3. success 与 warning 的色相区分是否足够（green vs gold）。
-4. 暗色 danger border 对比度 3.35 是否偏弱；亮色 warning border 4.46 是否足够明显。
-5. disabled 候选值（暗 4.47 / 亮 4.25）的可读性与禁用感。
-6. Panel `editorial` 的视觉定义（不属于 Token，但影响面板层级）。
-7. FilmFrame 的最终视觉形态。
-
-## 5. 落地顺序（后续实现阶段）
-
-1. 确认 §4 的视觉取值。
-2. 在 `foundations/tokens` 与 `foundations/theme` 添加 CSS 变量与明暗映射。
-3. 在 TS Token 镜像中只添加公开的语义/排版/间距；不公开 Primitive。
-4. 组件只引用 Semantic Token；完成亮/暗主题对比度检查。
-5. 本阶段不执行以上步骤。
+明暗两套状态色均采用[视觉规范](visual-specs/status-colors.md)中的取值。使用 Playground Components 检查实际的 Badge、Button 与 IconButton。

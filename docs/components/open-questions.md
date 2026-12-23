@@ -1,15 +1,18 @@
-# 待确认问题清单（Q1–Q18 修订后）
+# 待确认项
 
-> 状态：阶段一交付物。Q1–Q18 已确认，详见 `decisions-q1-q18.md`。
-> 本文件只保留**仍需维护者确认的视觉/产品问题**，以及由工程侧自行解决的技术问题。
-> 未经审核与视觉项确认，不进入 M1 实现。
+[组件手册](README.md) · [工程决策](decisions-q1-q18.md) · [评审原型](visual-specs/README.md)
+
+M1 已实现，状态色 A1 已确认并写入明暗主题。当前可看 Tag 的档案变体和禁用态。Panel 的 editorial、FilmFrame、图片处理与 ArchiveCard 的交互留待各自里程碑评审。
+
+<details>
+<summary>已确认的 Q1–Q18 与 A1 状态色评审依据</summary>
 
 ## 1. 已确认，不再询问
 
 以下问题已关闭：
 
 - Q1 浮层定位：`@floating-ui/react`。
-- Q2 状态色 Token：方向确认；具体色值见 §2 A1。
+- Q2 状态色 Token：明暗取值均已确认，见 A1。
 - Q3 disabled/focus/z-index/motion Token：命名与用途确认。
 - Q4 Panel `tier`：删除，改用 `variant`；视觉见 §2 A2。
 - Q5 Panel 默认无 hover；`interactive` 显式开启。
@@ -27,18 +30,22 @@
 - Q17 统一 `SurfaceMaterial`。
 - Q18 统一 `tone`；状态必须依赖已批准 Token。
 
-## 2. 仍需维护者确认的视觉/产品问题
+## 已关闭的视觉问题
 
-### A1 状态色的具体取值（最高优先级）
+### A1 状态色的具体取值（已批准）
 
 - 现状：已完成原型与截图；候选值见 [status-colors.md](./visual-specs/status-colors.md)，截图为 [status-colors.png](./assets/visual/status-colors.png)。
-- 需要确认：
+- 原评审项：
   1. 是否批准暗/亮两套候选值（文字对比度 ≥4.5；border/panel ≥3）。
   2. 是否允许场景色（moss / fog-blue）用于小面积状态语义？
   3. success 与 warning 的色相区分是否足够（green vs gold）？
   4. 暗色 danger border（3.35）与亮色 warning border（4.46）是否足够明显。
 - 影响：Badge、Alert、Toast、Button danger、ArchiveStamp、所有 invalid 态、Timeline/Steps 状态。
-- 未确认前：可以验证中性结构与交互，但不得发布状态色视觉。
+- 原限制：可以验证中性结构与交互，但不得发布状态色视觉。
+
+</details>
+
+## 视觉与产品
 
 ### A2 Panel `editorial` variant 的视觉
 
@@ -56,14 +63,14 @@
 
 ### A4 Tag `archive` variant 的视觉
 
-- 现状：Q8 已并入 Tag，但未定义最终视觉。
+- 现状：已在 Tag 中提供细双线与等宽编号，可在 [组件图录](http://localhost:5173/#components/tag) 查看。
 - 需要确认：细线/下划线、背景、等宽编号、与普通 outline 的区分度；是否需要单独的“编号”排版。
 - 影响：Tag、ArchiveCard/Header/Cover 的编号与分类。
 - 未确认前：不得让 archive variant 只是换一个颜色。
 
 ### A5 Disabled 的对比度
 
-- 现状：状态色原型底部已加入禁用按钮/字段；暗 `#8B8377` / `#211D1A`（4.47），亮 `#766A59` / `#EDE6D7`（4.25）。
+- 现状：主题已应用原型的禁用态映射，原型底部可对照按钮与字段；暗 `#8B8377` / `#211D1A`（4.47），亮 `#766A59` / `#EDE6D7`（4.25）。
 - 需要确认：该可读性是否足够；是否接受禁用态仍保持接近 4.5 的文本对比度。
 - 影响：全部控件与菜单禁用项。
 - 未确认前：可用该组值做结构验证，但不能作为最终视觉验收。
@@ -83,20 +90,23 @@
 - 影响：ArchiveCard、列表网格、无障碍。
 - 未确认前：保持纯展示 + 调用方包裹。
 
-## 3. 工程侧自行解决的技术问题
+## 工程事项
 
 以下不需要视觉确认，由实现时按成熟实践处理，并记录依据：
 
-1. `@floating-ui/react` 的版本、license、React 18 兼容性、tree-shaking。
+1. 已验证 `@floating-ui/react` 0.27.20（MIT）的 React 18 兼容性与按需移除。
 2. FormField 的“非空 Error 直接子元素推断 invalid”在 SSR/条件渲染下的实现与测试。
 3. Toast 队列的暂停/恢复、同 id 更新、Provider 卸载清理。
 4. 泛型 Table 的 `forwardRef` 类型实现。
 5. 语义 Token 的 TS 镜像生成方式（手写 vs 脚本生成）；CSS Variables 仍是权威来源。
-6. `foundations/` 目录迁移与 `Panel` 移动的提交顺序。
+6. `foundations/` 与 `Panel` 已按域迁移，提交顺序由维护者管理。
 7. RadioGroup 的隐藏 input、name、表单提交与 ref 行为。
 8. NavigationMenu 本地定位在 `overflow` 容器中的裁切风险；是否需要未来 Portal 作为 opt-in。
 9. 表单库集成（react-hook-form Controller / 原生表单 reset）的实际验证。
 10. 测试工具（`@testing-library/user-event`）与截图回归的引入。
+
+<details>
+<summary>设计阶段记录 · 当时的前置门槛、审核顺序与停止点</summary>
 
 ## 4. 进入 M1 的门槛
 
@@ -121,8 +131,10 @@ M1 的 Typography / Divider / Spinner / Skeleton / Button / IconButton / Avatar 
 8. M1 组件文档
 9. `implementation-plan.md`
 
-## 6. 当前状态
+## 6. 设计阶段结束时的状态
 
 - 仍处于接口设计阶段。
 - 不实现组件、不修改 `src/`、不安装依赖、不修改 Token 数值。
 - 等待维护者审核与视觉项确认。
+
+</details>

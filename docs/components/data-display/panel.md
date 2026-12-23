@@ -1,17 +1,48 @@
 # Panel
 
-> 状态：草案（阶段一）· 需人工审核。M3 数据展示 / 表面容器。
-> **现状**：`src/components/Panel/Panel.tsx` 是工程验证组件；本文件是正式 API 草案。与现状的差异需确认（见 `consistency-review.md`）。
+[组件手册](../README.md) / [完整清单](../inventory.md) / [本地预览](http://localhost:5173/#components/panel)
 
-## 1. 职责
+> 状态：接口草案，待评审。M3 数据展示 / 表面容器。
+> [现有验证组件](../../../src/components/data-display/Panel/Panel.tsx) 支持 title、footer、material、corners、children 和原生 section 属性。下方为 M3 正式版草案，差异见[一致性审查](../consistency-review.md)。
+
+```tsx
+<Panel title="卷宗" material="paper" corners footer="档案编号 001">内容区域</Panel>
+```
 
 通用表面容器：提供材质、标题栏、内容区与页脚，承担页面分区与档案表面视觉。它解决的是“内容需要一个有边界、有材质、有层级标题的容器”的问题。
 
-**使用场景**：页面分区、侧栏、档案内容块、带标题的列表容器。
-**不适用**：带媒体/操作的内容卡片（用 Card）；档案记录（用 ArchivePanel/ArchiveCard）；浮层（用 Dialog/Popover）；纯布局网格（用普通 div）。
-**区别**：Panel 是区域容器；Card 是内容卡片；ArchivePanel 是档案卷宗容器。
+- **使用场景**：页面分区、侧栏、档案内容块、带标题的列表容器。
+- **不适用**：带媒体/操作的内容卡片（用 Card）；档案记录（用 ArchivePanel/ArchiveCard）；浮层（用 Dialog/Popover）；纯布局网格（用普通 div）。
+- **区别**：Panel 是区域容器；Card 是内容卡片；ArchivePanel 是档案卷宗容器。
 
-## 2. 边界
+## 预期用法
+
+```tsx
+<Panel title="馆藏摘要" footer="AR-1972-031">
+  <Typography variant="body">...</Typography>
+</Panel>
+
+<Panel
+  variant="editorial"
+  eyebrow={<>ARCHIVE / 1972<span>VOL. 03</span></>}
+  title="雨夜来信"
+  meta="AR-1972-031 · 1972.11.03 · PRIVATE CORRESPONDENCE"
+  footer={<>最后复核 1984.06.17<span>ARCHIVE DEPT.</span></>}
+>
+  ...
+</Panel>
+
+<Panel title="来源说明" material="paper" corners padding="lg" headingLevel={2}>
+  ...
+</Panel>
+
+<Panel header={<CustomHeader />} bordered={false} elevation="none">
+  ...
+</Panel>
+```
+
+<details>
+<summary>适用边界</summary>
 
 - 不提供媒体槽、操作区、可点击行为；这些属于 Card。
 - 不自动设置标题层级语义以外的布局；不负责页面网格。
@@ -19,7 +50,9 @@
 - Q4 已确认：删除含义模糊的 `tier`；视觉差异使用 `variant`。V1 只保留 `default` / `editorial` 两个变体，editorial 的具体视觉待确认。
 - `corners` 是装饰 API 前的过渡开关，不是完整装饰系统。
 
-## 3. Props
+</details>
+
+## Props
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
@@ -41,6 +74,9 @@
 | `headingLevel` | `HeadingLevel` | `3` | 标题标签级别 |
 | `textureIntensity` | `number` | `1` | 0–2 纹理强度 |
 | `lightingIntensity` | `number` | `1` | 0–2 光影强度 |
+
+<details>
+<summary>展开 TypeScript 定义</summary>
 
 ```tsx
 import type { HTMLAttributes, ReactNode } from 'react';
@@ -67,14 +103,16 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 }
 ```
 
-## 4. 事件与状态
+</details>
+
+## 事件与状态
 
 - 无自定义事件；原生事件透传到根。
 - 状态：Default、Hover（仅 `interactive`）、Focus-within（仅 `interactive`）、Selected（无内置；由调用方样式）。
 - 不提供 disabled/loading；内容加载用 Skeleton/Spinner。
 - Q5 已确认：普通 Panel 默认无 hover；`interactive` 默认 `false`。只有 Panel 明确承担交互职责时才开启，且仍不添加 role/tabIndex/键盘行为；可点击内容应使用 Card + 链接/按钮或自行提供语义。
 
-## 5. 视觉
+## 视觉
 
 - 三材质与强度规则见 `surface-system.md`；默认 plain。
 - `paper` 适合档案内容、信件；`film` 只用于展示型表面，长正文禁用。
@@ -88,14 +126,14 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 - 嵌套 Panel 不得重复高强度材质；内层应降为 plain 或由视觉规范决定。
 - 正式 API 默认无 hover 发光；`interactive` 才启用，Q5 已确认。
 
-## 6. 组合与扩展
+## 组合与扩展
 
 - 与 FormField、Table、List、Empty 自由组合；不内置内容布局。
 - 需要媒体/操作/链接卡片时改用 Card；需要档案编号/分类/印章时改用 ArchivePanel。
 - 不提供 `headerActions`；用 `header` 自定义或在内容中组合。
 - 不提供任意装饰 props；等待 decoration API。
 
-## 7. 无障碍
+## 无障碍
 
 - 根默认 `<section>`；可作为 landmark，但必须有可访问名称（标题或 aria-label）。
 - 标题渲染为 `h{headingLevel}`，不得跳级；调用方负责页面大纲。
@@ -104,33 +142,8 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 - 装饰角饰 `aria-hidden`。
 - `interactive` 不改变语义；不要让用户误以为可点击。
 
-## 8. 示例
-
-```tsx
-<Panel title="馆藏摘要" footer="AR-1972-031">
-  <Typography variant="body">...</Typography>
-</Panel>
-
-<Panel
-  variant="editorial"
-  eyebrow={<>ARCHIVE / 1972<span>VOL. 03</span></>}
-  title="雨夜来信"
-  meta="AR-1972-031 · 1972.11.03 · PRIVATE CORRESPONDENCE"
-  footer={<>最后复核 1984.06.17<span>ARCHIVE DEPT.</span></>}
->
-  ...
-</Panel>
-
-<Panel title="来源说明" material="paper" corners padding="lg" headingLevel={2}>
-  ...
-</Panel>
-
-<Panel header={<CustomHeader />} bordered={false} elevation="none">
-  ...
-</Panel>
-```
-
-## 9. 边界情况
+<details>
+<summary>边界情况</summary>
 
 - `header` 与 `title`/`eyebrow`/`meta` 同时提供：header 优先，开发环境警告。
 - `eyebrow`/`meta` 在 default variant 下不渲染，开发环境提示；不要让 default 变成半个 editorial。
@@ -142,10 +155,15 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
 - 嵌套 Panel：内层材质默认降级由调用方负责；组件不自动改 material。
 - 无边框 + corners：角饰仍可显示，但可能悬空；需视觉确认。
 
-## 10. 依赖与实现注意
+</details>
+
+<details>
+<summary>依赖与实现注意</summary>
 
 - 无组件依赖；共享内部 Surface 绘制机制（建议）。
 - 必须复用现有槽位结构（Base/Texture/Lighting），不得为 Panel 重写一套材质。
 - `title` 已 Omit 原生属性；不要同时暴露原生 title tooltip。
 - `tier` 已删除（Q4）；不要恢复该名称。`variant="editorial"` 已有原型，最终视觉仍待人工确认。
 - `corners` 未来迁移到 decoration API，需保留兼容策略。
+
+</details>

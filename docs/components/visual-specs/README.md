@@ -1,7 +1,7 @@
 # 阶段一视觉决策原型
 
 > 日期：2026-11-29
-> 状态：**视觉原型，待人工审核**。未写入正式 Token，未实现正式组件。
+> 状态：状态色已进入正式主题。其余三项均为评审原型。[返回组件手册](../README.md)
 
 ## 1. 原型入口
 
@@ -16,7 +16,7 @@
 
 | 文档 | 内容 | 截图 |
 | --- | --- | --- |
-| [status-colors.md](./status-colors.md) | 状态色候选值、明暗主题、对比度、Badge/Alert/Toast | [status-colors.png](../assets/visual/status-colors.png) |
+| [status-colors.md](./status-colors.md) | 状态色取值、明暗主题、对比度、Badge/Alert/Toast | [status-colors.png](../assets/visual/status-colors.png) |
 | [panel-editorial.md](./panel-editorial.md) | Default vs Editorial 信息结构、排版参数 | [panel-editorial.png](../assets/visual/panel-editorial.png) |
 | [image-treatment.md](./image-treatment.md) | Original / Archival / Film 成像差异 | [image-treatment.png](../assets/visual/image-treatment.png) · [detail](../assets/visual/image-treatment-detail.png) |
 | [film-frame.md](./film-frame.md) | 齿孔、内缩、帧号与小尺寸降级 | [film-frame.png](../assets/visual/film-frame.png) |
@@ -32,4 +32,4 @@
 
 - 截图使用 Chromium、1440px 视口、1x/2x 两种比例；实际显示受系统字体与缩放影响。
 - 原型中的 CSS filter 只用于视觉评审；正式实现需评估性能与资产化方案。
-- 状态色值、Editorial 视觉、Image Treatment 强度、FilmFrame 形态均需人工确认后才能冻结。
+- Editorial 视觉、Image Treatment 强度、FilmFrame 形态均需人工确认后才能冻结。

@@ -46,15 +46,7 @@
 
   /* 金属蚀刻线：胡桃木→余烬→胡桃木，两端淡出，
      用于面板头部分隔线等"被光照亮的刻痕" */
-  --au-gradient-etch-line: linear-gradient(
-    90deg,
-    transparent,
-    var(--au-metal-lo) 12%,
-    var(--au-ember) 50%,
-    var(--au-metal-lo) 88%,
-    transparent
-  );
-
-  /* 动效：缓慢、克制、有仪式感，但反馈及时 */
-  --au-transition-base: 180ms ease;
+  --au-etch-stops:
+    transparent, var(--au-metal-lo) 12%, var(--au-ember) 50%, var(--au-metal-lo) 88%, transparent;
+  --au-gradient-etch-line: linear-gradient(90deg, var(--au-etch-stops));
 }

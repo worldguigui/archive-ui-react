@@ -1,15 +1,14 @@
 /*
  * Button —— 档案编辑语气的操作按钮。
  * 不使用彩色渐变；强调依靠文字、边框与克制的辉光。
- * 状态色/禁用/焦点优先使用 Semantic Token，未落地时使用主题内派生回退。
  */
 .au-button {
-  --au-button-height: 40px;
+  --au-button-height: var(--au-control-height-md);
   --au-button-padding-x: var(--au-space-md);
   --au-button-font-size: var(--au-font-size-body);
   --au-button-bg: var(--au-color-bg-elevated);
   --au-button-fg: var(--au-color-text-primary);
-  --au-button-border: var(--au-color-border-subtle);
+  --au-button-border: var(--au-color-rule);
   --au-button-hover-bg: var(--au-color-bg-surface);
   --au-button-hover-border: var(--au-color-border-metal);
   --au-button-hover-glow: var(--au-glow-gold);
@@ -22,7 +21,7 @@
   min-width: 0;
   padding: 0 var(--au-button-padding-x);
   border: var(--au-border-width-hairline) solid var(--au-button-border);
-  border-radius: var(--au-radius-small);
+  border-radius: 0;
   background-color: var(--au-button-bg);
   color: var(--au-button-fg);
   font-family: var(--au-font-family-ui);
@@ -43,6 +42,11 @@
     box-shadow var(--au-transition-base);
 }
 
+.au-button__label,
+.au-button__icon {
+  font: inherit;
+  color: inherit;
+}
 .au-button__label {
   min-width: 0;
   overflow: hidden;
@@ -68,29 +72,53 @@
 /* ---------- sizes ---------- */
 
 .au-button--sm {
-  --au-button-height: 32px;
+  --au-button-height: var(--au-control-height-sm);
   --au-button-padding-x: var(--au-space-sm);
   --au-button-font-size: var(--au-font-size-caption);
 }
 
 .au-button--md {
-  --au-button-height: 40px;
+  --au-button-height: var(--au-control-height-md);
   --au-button-padding-x: var(--au-space-md);
   --au-button-font-size: var(--au-font-size-body);
 }
 
 .au-button--lg {
-  --au-button-height: 48px;
+  --au-button-height: var(--au-control-height-lg);
   --au-button-padding-x: var(--au-space-lg);
   --au-button-font-size: var(--au-font-size-body);
 }
 
 /* ---------- variants ---------- */
 
+/* 内嵌细线让实色按钮保留印刷边缘，外圈留给键盘焦点。 */
 .au-button--solid {
-  background-color: var(--au-button-bg);
-  border-color: var(--au-button-border);
-  color: var(--au-button-fg);
+  --au-button-bg: var(--au-color-action-bg);
+  --au-button-fg: var(--au-color-action-text);
+  --au-button-border: var(--au-button-bg);
+  --au-button-hover-bg: color-mix(in srgb, var(--au-button-bg) 90%, var(--au-button-fg));
+}
+.au-button--solid:enabled {
+  box-shadow:
+    inset 0 0 0 var(--au-control-inset) var(--au-button-bg),
+    inset 0 0 0 calc(var(--au-control-inset) + var(--au-border-width-hairline))
+      color-mix(in srgb, currentColor 34%, transparent);
+}
+.au-button--solid.au-button--accent {
+  --au-button-bg: var(--au-color-action-accent);
+  --au-button-fg: var(--au-color-action-on-accent);
+  --au-button-border: var(--au-button-bg);
+  --au-button-hover-bg: color-mix(in srgb, var(--au-button-bg) 92%, var(--au-color-shadow));
+}
+.au-button--solid.au-button--gold {
+  --au-button-bg: var(--au-color-action-gold);
+  --au-button-fg: var(--au-color-action-text);
+  --au-button-border: var(--au-button-bg);
+}
+.au-button--solid.au-button--danger {
+  --au-button-bg: var(--au-color-status-danger-bg);
+  --au-button-border: var(--au-color-status-danger-border);
+  --au-button-hover-bg: var(--au-color-bg-surface);
 }
 
 .au-button--outline {
@@ -108,19 +136,19 @@
 .au-button--link {
   height: auto;
   min-height: 0;
-  padding: 2px 0;
+  padding: var(--au-border-width-emphasis) 0;
   border-color: transparent;
   background-color: transparent;
   color: var(--au-button-fg);
   text-decoration: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--au-border-width-normal);
   text-underline-offset: 0.2em;
 }
 
 /* ---------- tones ---------- */
 
 .au-button--accent {
-  --au-button-fg: color-mix(in srgb, var(--au-color-accent-primary) 65%, var(--au-color-text-primary));
+  --au-button-fg: var(--au-color-text-accent);
   --au-button-border: color-mix(
     in srgb,
     var(--au-color-accent-primary) 55%,
@@ -131,7 +159,7 @@
 }
 
 .au-button--gold {
-  --au-button-fg: color-mix(in srgb, var(--au-color-accent-gold) 70%, var(--au-color-text-primary));
+  --au-button-fg: var(--au-color-text-gold);
   --au-button-border: color-mix(
     in srgb,
     var(--au-color-accent-gold) 55%,
@@ -142,15 +170,9 @@
 }
 
 .au-button--danger {
-  --au-button-fg: var(
-    --au-color-status-danger-text,
-    color-mix(in srgb, var(--au-color-accent-primary) 60%, var(--au-color-text-primary))
-  );
-  --au-button-border: var(
-    --au-color-status-danger-border,
-    color-mix(in srgb, var(--au-color-accent-primary) 55%, var(--au-color-border-subtle))
-  );
-  --au-button-hover-border: var(--au-color-status-danger-border, var(--au-color-accent-primary));
+  --au-button-fg: var(--au-color-status-danger-text);
+  --au-button-border: var(--au-color-status-danger-border);
+  --au-button-hover-border: var(--au-color-status-danger-text);
   --au-button-hover-glow: var(--au-glow-oxide);
 }
 
@@ -171,11 +193,11 @@
   background-color: transparent;
   border-color: transparent;
   box-shadow: none;
-  color: var(--au-color-accent-gold);
+  color: var(--au-color-text-gold);
 }
 
 .au-button:not(:disabled):not(.au-button--loading):active {
-  background-color: var(--au-color-bg-surface);
+  background-color: var(--au-button-hover-bg);
   border-color: var(--au-color-border-lit);
   box-shadow: none;
 }
@@ -186,23 +208,29 @@
 }
 
 .au-button:focus-visible {
-  outline: var(--au-focus-ring-width, 2px) solid
-    var(--au-color-focus-ring, var(--au-color-border-lit));
-  outline-offset: var(--au-focus-ring-offset, 2px);
+  outline: var(--au-focus-ring-width) solid var(--au-color-focus-ring);
+  outline-offset: var(--au-focus-ring-offset);
   box-shadow: var(--au-glow-gold);
 }
 
 .au-button--link:focus-visible {
-  outline-offset: 3px;
+  outline-offset: var(--au-space-xs);
+}
+
+.au-button[aria-pressed='true']:enabled:not(.au-button--loading) {
+  color: var(--au-color-text-gold);
+  border-color: var(--au-color-accent-gold);
+  background-color: var(--au-color-selected);
+  box-shadow: inset 0 calc(-1 * var(--au-border-width-emphasis)) var(--au-color-accent-gold);
 }
 
 /* ---------- disabled / loading ---------- */
 
 .au-button:disabled,
 .au-button[aria-disabled='true']:not(.au-button--loading) {
-  color: var(--au-color-text-disabled, var(--au-color-text-secondary));
-  background-color: var(--au-color-bg-disabled, var(--au-color-bg-surface));
-  border-color: var(--au-color-border-disabled, var(--au-color-border-subtle));
+  color: var(--au-color-text-disabled);
+  background-color: var(--au-color-bg-disabled);
+  border-color: var(--au-color-border-disabled);
   box-shadow: none;
   cursor: not-allowed;
 }
@@ -217,29 +245,12 @@
   cursor: progress;
 }
 
-.au-button__spinner {
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 1em;
-  height: 1em;
-  border: 1.5px solid color-mix(in srgb, currentColor 30%, transparent);
-  border-top-color: currentColor;
-  border-radius: 50%;
-  animation: au-button-spin 720ms linear infinite;
-}
-
 .au-button--full-width {
   width: 100%;
 }
 
-@keyframes au-button-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .au-button__spinner {
-    animation: none;
+  .au-button {
+    transition: none;
   }
 }

@@ -1,18 +1,32 @@
-import { Panel } from 'archive-ui-react';
+import { CatalogueCover } from './CatalogueCover';
+import { Button, Panel } from 'archive-ui-react';
 
 export function OverviewPage() {
   return (
     <div className="pg-page">
-      <Panel title="ARCHIVE UI · V0.1" corners material="paper" footer="A WORLD OF VINTAGE MYSTERY">
+      <CatalogueCover overview>
+        <Button
+          onClick={() => {
+            window.location.hash = 'components';
+          }}
+        >
+          打开组件图录 →
+        </Button>
+      </CatalogueCover>
+      <Panel
+        title="ARCHIVE UI · Overview"
+        corners
+        material="paper"
+        footer="A WORLD OF VINTAGE MYSTERY"
+      >
         <p>
           archive-ui-react 的设计语言「ARCHIVE UI」定位于复古未来主义编辑设计（Retro-Futurist
           Editorial）：将 20 世纪复古印刷品、古典编辑设计、装饰艺术与电影摄影融合进数字界面。
           界面不应是凭空生成的平整色块，而应像来自某种实体档案、旧书或历史文献。
         </p>
         <p>
-          本 Playground 直接引用组件库源码与真实样式入口
-          （<code>archive-ui-react/style.css</code>），
-          用于校准色彩、材质、字体、装饰、光影与主题变量的实际效果。
+          本 Playground 直接引用组件库源码与真实样式入口 （<code>archive-ui-react/style.css</code>
+          ）， 用于校准色彩、材质、字体、装饰、光影与主题变量的实际效果。
         </p>
       </Panel>
       <Panel title="设计原则">

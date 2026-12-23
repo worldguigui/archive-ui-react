@@ -1,8 +1,13 @@
 # 后续 M1–M4 实施建议（Q1–Q18 修订后）
 
-> 状态：建议稿。**未经阶段一审核与视觉项确认，不得开始实现。**
+[组件手册](README.md) · [当前实现](inventory.md) · [待确认项](open-questions.md)
 
-## 1. 前置门槛
+**当前进度**　M1 基础组件已完成。下一步是 M2 表单，M3 覆盖浮层、导航与数据展示，M4 处理档案组件。
+
+<details>
+<summary>设计阶段的前置门槛与基础设施清单</summary>
+
+## 1. 前置门槛（设计阶段）
 
 在写第一个正式组件前：
 
@@ -39,14 +44,16 @@
 - `foundations/interaction` 不导出公共路径。
 - 不为每个组件复制一套浮层/键盘逻辑。
 
-## 3. M1 顺序
+</details>
+
+## 3. M1 顺序（已完成）
 
 | 顺序 | 组件 | 说明 |
 | --- | --- | --- |
 | 1 | Typography | 排版基线 |
 | 2 | Divider、Spinner、Skeleton | 无状态/展示 |
-| 3 | Button、IconButton | Button 已实现；loading 暂用内部指示器，Spinner 公开后替换 |
-| 4 | Badge、Tag、Avatar | Tag 含 archive variant；Badge 状态 tone 待 A1 |
+| 3 | Button、IconButton | 均复用 Spinner |
+| 4 | Badge、Tag、Avatar | Tag 含 archive variant；Badge 状态色已采用 A1 |
 | 5 | Tooltip | 依赖 Floating UI 定位 |
 
 M1 完成标准：
@@ -150,6 +157,9 @@ Panel（正式化：variant default/editorial、interactive 默认 false）→ C
 | 表单库集成 | 中 | M2 早期验证 Controller/reset |
 | 视觉对比度 | 中 | 两主题验收；状态色对比度检查 |
 
+<details>
+<summary>设计阶段审核顺序与停止点（历史）</summary>
+
 ## 10. 审核顺序
 
 1. `decisions-q1-q18.md`
@@ -161,9 +171,11 @@ Panel（正式化：variant default/editorial、interactive 默认 false）→ C
 7. M1 组件文档
 8. 本实施计划
 
-## 11. 停止点
+## 11. 设计阶段停止点（已结束）
 
 - 不实现组件。
 - 不修改 `src/`、Token 数值、材质、构建配置。
 - 不安装依赖。
 - 等待审核与视觉项确认后再进入 M1。
+
+</details>

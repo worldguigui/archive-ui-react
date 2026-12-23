@@ -1,5 +1,7 @@
 # 表单系统专项设计
 
+[文档导航](../../README.md)
+
 > 状态：草案。适用于 M2 全部组件及 Select / DatePicker 等浮层型表单控件。
 
 ## 1. 两类表单控件
@@ -32,7 +34,7 @@ interface FormControlBase {
 - `required` 只表达必填语义与原生属性；是否显示星号由 FormField / 调用方决定。
 - `readOnly` 仅在原生支持且语义合理时出现：Input、Textarea。Checkbox/RadioGroupItem/Switch 不提供。
 - `size` 不适用于 Input 的原生数值 `size`；Input 必须 `Omit` 原生 `size`。
-- 共用样式使用组件级 CSS 变量实现；禁用/错误/焦点色使用 `tokens.md` 中已确认的 Token（具体状态色值待视觉批准）。
+- 共用样式使用组件级 CSS 变量实现；禁用/错误/焦点色使用 `tokens.md` 中已确认的 Token（明暗状态色已确认）。
 
 ## 3. 标签、描述与错误的关联
 
@@ -191,7 +193,7 @@ Q2/Q3 已确认新增以下 Token（规范见 `tokens.md`，尚未写入 CSS）�
 4. 控件高度/内边距仍使用组件局部变量；是否纳入全局 Token 暂不决定。
 5. DatePicker 的日历网格尺寸、星期标题样式仍需视觉校准。
 
-在状态色值批准前，不得发布带 success/warning/danger/info 的最终视觉；`invalid` 不得用 accent 冒充 danger 并宣称完成。
+success/warning/danger/info 使用已确认的状态色，`invalid` 不得用 accent 冒充 danger 并宣称完成。
 
 ## 10. 测试要求
 

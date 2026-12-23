@@ -1,4 +1,4 @@
-/** 间距、圆角、边框宽度 Token，与 src/styles/tokens/spacing.css 对应。 */
+/** 间距、圆角、边框宽度 Token，与 src/foundations/tokens/spacing.css 对应。 */
 export const spacing = {
   space: {
     xs: '0.25rem',

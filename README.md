@@ -1,30 +1,65 @@
 # archive-ui-react
 
-## 简介
+面向 React 的复古档案风格组件库。参考《重返未来：1999》的时代错位感，用印刷版式、纸张与胶片纹理、蚀刻线和角饰组织界面。默认使用暗色档案主题，设置 `data-theme="light"` 切换到亮色羊皮纸。
 
-仿照游戏《重返未来：1999》美术风格的前端组件库，用于特定风格的网页搭建。
+[文档导航](docs/README.md) · [组件 API](docs/components/README.md) · [设计语言](docs/design-system.md) · [开发指南](docs/development.md)
 
-基于 React + TypeScript + CSS Variables 开发，目标是提供具有复古档案、古典出版物、神秘学视觉气质的统一设计系统：多层背景材质、纹理叠加、装饰边框与角饰、出版物式文字层次，以及统一的设计 Token 与主题机制。
+## 本地看效果
 
-## 技术栈
+在项目根目录打开 PowerShell。需要 Node.js 20+ 和 pnpm 10+。
 
-| 项目 | 技术 |
-|---|---|
-| UI 框架 | React（peerDependencies，>=18.2.0 <20.0.0） |
-| 开发语言 | TypeScript |
-| 样式方案 | CSS + CSS Variables |
-| 构建 | Vite（lib 模式）+ esbuild（CSS） |
-| 包管理 | pnpm |
-| 单元测试 | Vitest |
-| 浏览器测试 | Playwright |
+```powershell
+pnpm install
+pnpm dev
+```
 
-## 安装
+依赖已装好时只运行第二行。保持终端开启，浏览器打开 [组件图录](http://localhost:5173/#components)。也可打开首页，点顶部 **Components**。端口若变动，使用终端打印的 Local 地址。按 `Ctrl+C` 停止。
+
+图录上方有组件索引和主题开关。用 Tab 聚焦书签按钮查看 Tooltip，用 Escape 收起。[其他预览页面](docs/playground.md) 可查看材质、主题变量和视觉原型。
+
+## M1 基础组件
+
+10 个基础组件已实现，另有 Panel 验证组件。M2–M4 的接口仍在设计中，API 稳定前请谨慎用于生产。
+
+| 类别 | 组件 |
+| --- | --- |
+| 文字与结构 | Typography、Divider |
+| 操作 | Button、IconButton |
+| 标记与身份 | Badge、Tag、Avatar |
+| 加载反馈 | Spinner、Skeleton |
+| 补充说明 | Tooltip |
+
+## 在应用中使用
+
+使用已发布版本时，先安装 React、React DOM（均为 >=18.2.0 且 <20.0.0）与组件包。要试用当前源码构建的版本，请看[本地打包验证](docs/development.md)。
 
 ```bash
 pnpm add archive-ui-react
 ```
 
-## 基本使用
+从根入口具名导入组件，全量样式只需引入一次。
+
+```tsx
+import 'archive-ui-react/style.css';
+import { Avatar, Badge, Button, Tag, Tooltip } from 'archive-ui-react';
+
+export function RecordActions() {
+  return (
+    <>
+      <Badge count={12} label="未读来信">
+        <Avatar name="张岱" />
+      </Badge>
+      <Tag variant="archive" tone="gold">AR-1972-031</Tag>
+      <Tooltip trigger={<Button>调阅</Button>}>查看卷宗与附录</Tooltip>
+    </>
+  );
+}
+```
+
+Tooltip 默认挂载到 document.body。局部主题可将主题节点传给 `portalContainer`。IconButton 必须提供 `aria-label`，Tooltip 只提供补充说明。
+
+<details>
+<summary>Panel 的标题、纸面材质、角饰和页脚示例</summary>
 
 ```tsx
 import 'archive-ui-react/style.css';
@@ -39,9 +74,24 @@ export default function App() {
 }
 ```
 
-主题：默认为暗色档案主题（Ink Archival）；在根节点设置 `data-theme="light"` 切换到亮色羊皮纸主题。设计语言见 [docs/design-system.md](docs/design-system.md)。
+</details>
 
-> 当前视觉基线已冻结（设计规范见 [docs/design-system.md](docs/design-system.md)，渲染架构见 [docs/rendering-system.md](docs/rendering-system.md)），进入组件集开发阶段；现有 Panel 为验证组件，组件 API 将随组件集开发持续演进，不建议用于生产。
+**升级说明**  按 Q15–Q17，根入口移除了 `cn`、`primitives`、`ColorPrimitives`。类名由应用自行合并，主题工具可用 `semanticDark` / `semanticLight`。原 `PanelMaterial` 类型改为 `SurfaceMaterial`。Button 的属性保持不变。
+
+<details>
+<summary>技术栈、开发命令和项目目录</summary>
+
+## 技术栈
+
+| 项目 | 技术 |
+|---|---|
+| UI 框架 | React（peerDependencies，>=18.2.0 <20.0.0） |
+| 开发语言 | TypeScript |
+| 样式方案 | CSS + CSS Variables |
+| 构建 | Vite（lib 模式）+ esbuild（CSS） |
+| 包管理 | pnpm |
+| 单元测试 | Vitest |
+| 浏览器测试 | Playwright |
 
 ## 本地开发
 
@@ -61,13 +111,17 @@ pnpm lint             # ESLint 检查
 ```text
 archive-ui-react/
 ├── src/                  # 组件库源码（tokens / styles / assets / components）
-├── playground/           # 开发预览应用（Overview / Components / Materials / Render Lab / Theme Editor）
+├── playground/           # 开发预览应用（Overview / Components / Materials / Render Lab / Theme Editor / Visual Spec）
 ├── docs/                 # 项目文档
 ├── public/playground/    # Playground 专属静态资源
 └── tests/                # 单元测试与 E2E 测试
 ```
 
 ## 版本变更
+
+### v1.0.0 2026-12-23 基础组件开发
+
+1. 完成 10 个基础组件和明暗状态色，Button 与 IconButton 共用 Spinner。
 
 ### v0.2.3 2026-12-07 Button组件开发
 
@@ -109,3 +163,5 @@ archive-ui-react/
 ### v0.0.1 项目初始化
 
 1. 项目初始化，readme.md和.gitignore的创建。
+
+</details>

@@ -1,8 +1,10 @@
 # 组件清单与职责定义
 
-> 状态：阶段一草案，已按 Q1–Q18 修订。
+[组件手册](README.md) · [文档导航](../README.md)
+
+> M1 已实现。M2–M4 为设计范围，Panel 另有验证版。
 > 原始任务书 56 个候选；Q6 新增 `RadioGroup` 后共 **57 个条目**：
-> **54 个公开草案** + **3 个不公开条目**（ArchiveLabel 合并、ImageLayer/PaperSheet 内部化）。
+> **54 个公开或候选** + **3 个不公开条目**（ArchiveLabel 合并、ImageLayer/PaperSheet 内部化）。
 > `FilmFrame` 为公开候选，最终视觉待确认。
 
 ## M1 · 基础组件（10）
@@ -10,15 +12,15 @@
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
 | Button | Primitive | **已实现（M1）** | 有可见文本的操作/提交按钮 | [button.md](./general/button.md) |
-| IconButton | Primitive | 公开草案 | 纯图标操作，必须有可访问名称 | [icon-button.md](./general/icon-button.md) |
-| Typography | Foundation | 公开草案 | 四角色字体与有限排版变体 | [typography.md](./general/typography.md) |
-| Badge | Primitive | 公开草案 | 计数/圆点状态标记 | [badge.md](./general/badge.md) |
-| Tag | Primitive | 公开草案 | 分类/状态标签；含 `archive` 变体 | [tag.md](./general/tag.md) |
-| Divider | Primitive | 公开草案 | 结构线/装饰线分隔 | [divider.md](./general/divider.md) |
-| Spinner | Primitive | 公开草案 | 不确定进度指示 | [spinner.md](./general/spinner.md) |
-| Skeleton | Primitive | 公开草案 | 加载占位骨架 | [skeleton.md](./general/skeleton.md) |
-| Avatar | Primitive | 公开草案 | 图片/首字母/错误回退的身份头像 | [avatar.md](./general/avatar.md) |
-| Tooltip | Composite | 公开草案 | hover/focus 的补充文本浮层 | [tooltip.md](./general/tooltip.md) |
+| IconButton | Primitive | **已实现（M1）** | 纯图标操作，必须有可访问名称 | [icon-button.md](./general/icon-button.md) |
+| Typography | Foundation | **已实现（M1）** | 四角色字体与有限排版变体 | [typography.md](./general/typography.md) |
+| Badge | Primitive | **已实现（M1）** | 计数/圆点状态标记 | [badge.md](./general/badge.md) |
+| Tag | Primitive | **已实现（M1）** | 分类与筛选标签；含 `archive` 变体 | [tag.md](./general/tag.md) |
+| Divider | Primitive | **已实现（M1）** | 结构线/装饰线分隔 | [divider.md](./general/divider.md) |
+| Spinner | Primitive | **已实现（M1）** | 不确定进度指示 | [spinner.md](./general/spinner.md) |
+| Skeleton | Primitive | **已实现（M1）** | 加载占位骨架 | [skeleton.md](./general/skeleton.md) |
+| Avatar | Primitive | **已实现（M1）** | 图片/首字母/错误回退的身份头像 | [avatar.md](./general/avatar.md) |
+| Tooltip | Composite | **已实现（M1）** | hover/focus 的补充文本浮层 | [tooltip.md](./general/tooltip.md) |
 
 ## M2 · 表单组件（11）
 
@@ -66,7 +68,7 @@
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
 | Card | Composite | 公开草案 | 媒体/标题/描述/操作的内容卡片 | [card.md](./data-display/card.md) |
-| Panel | Composite | 公开草案（正式化） | 带材质/标题/页脚的区域表面 | [panel.md](./data-display/panel.md) |
+| Panel | Composite | 验证版可用，正式版为草案 | 带材质/标题/页脚的区域表面 | [panel.md](./data-display/panel.md) |
 | List | Composite | 公开草案 | 一维同构内容/链接列表 | [list.md](./data-display/list.md) |
 | Table | Composite | 公开草案 | 二维数据、列定义、选择/排序状态 | [table.md](./data-display/table.md) |
 | Timeline | Composite | 公开草案 | 时间序列事件 | [timeline.md](./data-display/timeline.md) |
@@ -99,7 +101,7 @@
 | 原始候选 | 56 |
 | Q6 新增 | 1（RadioGroup） |
 | 文档条目总数 | 57 |
-| 公开草案 | 54（含 FilmFrame 公开候选） |
+| 公开或候选 | 54（含 FilmFrame 公开候选） |
 | 不公开条目 | 3（ArchiveLabel 合并；ImageLayer、PaperSheet 内部化） |
 
 > `ToastProvider` + `useToast` 是 Toast 的公开入口，不额外计为两个组件条目。`RadioGroupItem` 替代原候选 `Radio`，`RadioGroup` 为 Q6 新增。
@@ -109,4 +111,5 @@
 - FilmFrame：是否正式公开及视觉形态。
 - Tag `variant="archive"`：最终视觉。
 - Panel `variant="editorial"`：最终视觉。
-- 状态色（success/warning/danger/info）：具体取值与对比度。
+
+状态色已确认，[查看取值与对比度](visual-specs/status-colors.md)。

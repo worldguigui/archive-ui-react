@@ -1,6 +1,8 @@
-# 状态色视觉规范（原型候选）
+# 状态色视觉规范（M1）
 
-> 状态：**候选方案，待人工确认**。原型值未写入 Token。
+[文档导航](../../README.md)
+
+> 状态：明暗两套取值已确认并写入主题 Token。
 > 截图：[status-colors.png](../assets/visual/status-colors.png)
 
 ![状态色暗/亮主题对比](../assets/visual/status-colors.png)
@@ -22,7 +24,7 @@
 - 优先小面积：图标、文字、边框、浅色背景；不默认大面积高饱和填充。
 - 不能只靠颜色表达状态；必须有文字或图标。
 
-## 2. 候选值（暗色主题）
+## 2. 取值（暗色主题）
 
 | 语义 | text | bg | border | text/bg | text/panel | border/panel |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -34,7 +36,7 @@
 - panel 基准：`--au-color-bg-elevated`（`#29221E`）。
 - text/bg 与 text/panel 均 ≥ 4.5；border/panel 均 ≥ 3。
 
-## 3. 候选值（亮色主题）
+## 3. 取值（亮色主题）
 
 | 语义 | text | bg | border | text/bg | text/panel | border/panel |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -48,7 +50,7 @@
 
 ## 4. 与 Token 的关系
 
-建议语义名（尚未落地）：
+正式语义名：
 
 ```text
 --au-color-status-success-text / -bg / -border
@@ -73,7 +75,7 @@
 
 - 禁用态仍保留可读文本，不采用“灰到看不见”的做法。
 - 禁用态不使用 danger 色，避免“禁用但仍像错误”。
-- 该组值只用于原型检查，尚未写入 `--au-color-*-disabled`。
+- 该组值已写入 `--au-color-*-disabled`。
 
 ## 6. 组件映射
 
@@ -97,7 +99,7 @@
 - [ ] 小面积使用；没有大面积高饱和填充。
 - [ ] Disabled 状态不误用 danger。
 
-## 8. 尚存审美问题
+## 8. 原型评审问题（历史）
 
 1. 是否接受 Moss / Fog Blue 作为小面积状态色（现有规范把它们归为场景色）。
 2. 亮色 warning 的 border 是否足够明显（当前 `#8A6B3E`，对比度 4.46）。

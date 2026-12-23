@@ -1,5 +1,5 @@
 /**
- * 字体 Token —— 四类字体角色，与 src/styles/tokens/typography.css 对应。
+ * 字体 Token —— 四类字体角色，与 src/foundations/tokens/typography.css 对应。
  * 首版使用系统字体栈，自带字体文件为后续计划。
  */
 export const typography = {
@@ -26,9 +26,9 @@ export const typography = {
     bold: 700,
   },
   letterSpacing: {
-    display: '0.12em',
-    heading: '0.08em',
-    label: '0.16em',
+    display: '0.035em',
+    heading: '0.055em',
+    label: '0.12em',
   },
   lineHeight: {
     tight: 1.35,

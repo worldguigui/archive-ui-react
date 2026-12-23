@@ -1,5 +1,7 @@
 # FilmFrame 视觉规范（原型候选）
 
+[文档导航](../../README.md)
+
 > 状态：**公开候选 + 视觉候选，待人工确认**。原型未实现为正式组件。
 > 截图：[film-frame.png](../assets/visual/film-frame.png)
 

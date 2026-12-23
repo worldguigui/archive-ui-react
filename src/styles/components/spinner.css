@@ -1,0 +1,47 @@
+.au-spinner {
+  --au-diameter: var(--au-spinner-size-md);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  width: var(--au-diameter);
+  height: var(--au-diameter);
+  color: inherit;
+  pointer-events: none;
+  border: var(--au-border-width-emphasis) solid color-mix(in srgb, currentColor 24%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+}
+.au-spinner--sm {
+  --au-diameter: var(--au-spinner-size-sm);
+}
+.au-spinner--lg {
+  --au-diameter: var(--au-spinner-size-lg);
+}
+.au-spinner--gold {
+  color: var(--au-color-text-gold);
+}
+.au-spinner--accent {
+  color: var(--au-color-text-accent);
+}
+.au-spinner--muted {
+  color: var(--au-color-text-secondary);
+}
+.au-spinner__label {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes au-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .au-spinner {
+    animation: au-spin var(--au-duration-spin) linear infinite;
+  }
+}

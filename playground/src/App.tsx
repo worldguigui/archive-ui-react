@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { cn } from 'archive-ui-react';
+import { useEffect, useState } from 'react';
 import { OverviewPage } from './pages/OverviewPage';
 import { ComponentsPage } from './pages/ComponentsPage';
 import { MaterialsPage } from './pages/MaterialsPage';
@@ -18,19 +17,51 @@ const PAGES: Array<{ id: PageId; label: string }> = [
 ];
 
 export default function App() {
-  const [page, setPage] = useState<PageId>('overview');
+  const [hash, setHash] = useState(window.location.hash);
+  const [section, specimen] = hash.slice(1).split('/');
+  const page = PAGES.find((item) => item.id === section)?.id ?? 'overview';
+  useEffect(() => {
+    const navigate = () => setHash(window.location.hash);
+    window.addEventListener('hashchange', navigate);
+    return () => window.removeEventListener('hashchange', navigate);
+  }, []);
+  useEffect(() => {
+    const target =
+      page === 'components' && specimen ? document.getElementById('components/' + specimen) : null;
+    if (target) target.scrollIntoView({ block: 'center' });
+    else window.scrollTo(0, 0);
+  }, [page, specimen]);
 
   return (
     <div className="pg-app">
       <nav className="pg-nav" aria-label="Playground 导航">
-        <span className="pg-nav__brand">archive-ui-react</span>
+        <a href="#overview" className="pg-nav__brand">
+          <svg
+            aria-hidden="true"
+            width="34"
+            height="34"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+          >
+            <circle cx="20" cy="20" r="15" />
+            <circle cx="20" cy="20" r="12" strokeDasharray="1 3" />
+            <path d="M20 0 23 17 40 20 23 23 20 40 17 23 0 20 17 17Z" fill="currentColor" />
+            <path d="M6 6 34 34M6 34 34 6" />
+          </svg>
+          Archive UI
+        </a>
         <ul className="pg-nav__list">
           {PAGES.map(({ id, label }) => (
             <li key={id}>
               <button
                 type="button"
-                className={cn('pg-nav__item', page === id && 'pg-nav__item--active')}
-                onClick={() => setPage(id)}
+                className={page === id ? 'pg-nav__item pg-nav__item--active' : 'pg-nav__item'}
+                aria-current={page === id ? 'page' : undefined}
+                onClick={() => {
+                  window.location.hash = id;
+                  window.scrollTo(0, 0);
+                }}
               >
                 {label}
               </button>
@@ -40,7 +71,7 @@ export default function App() {
       </nav>
       <main className="pg-main">
         {page === 'overview' && <OverviewPage />}
-        {page === 'components' && <ComponentsPage />}
+        {page === 'components' && <ComponentsPage active={specimen} />}
         {page === 'materials' && <MaterialsPage />}
         {page === 'render-lab' && <RenderLabPage />}
         {page === 'theme-editor' && <ThemeEditorPage />}

@@ -1,0 +1,73 @@
+.au-badge {
+  --au-mark-size: var(--au-icon-size-lg);
+  --au-dot-size: var(--au-space-sm);
+  --au-mark-color: var(--au-color-text-primary);
+  --au-mark-bg: var(--au-color-bg-elevated);
+  --au-mark-border: var(--au-color-border-metal);
+  display: inline-flex;
+  vertical-align: middle;
+}
+.au-badge--sm {
+  --au-mark-size: var(--au-icon-size-sm);
+  --au-dot-size: calc(var(--au-space-sm) - var(--au-border-width-emphasis));
+}
+.au-badge--accent {
+  --au-mark-color: var(--au-color-text-accent);
+  --au-mark-border: var(--au-color-accent-primary);
+}
+.au-badge--gold {
+  --au-mark-color: var(--au-color-text-gold);
+  --au-mark-border: var(--au-color-accent-gold);
+}
+.au-badge--success {
+  --au-mark-color: var(--au-color-status-success-text);
+  --au-mark-bg: var(--au-color-status-success-bg);
+  --au-mark-border: var(--au-color-status-success-border);
+}
+.au-badge--info {
+  --au-mark-color: var(--au-color-status-info-text);
+  --au-mark-bg: var(--au-color-status-info-bg);
+  --au-mark-border: var(--au-color-status-info-border);
+}
+.au-badge--danger {
+  --au-mark-color: var(--au-color-status-danger-text);
+  --au-mark-bg: var(--au-color-status-danger-bg);
+  --au-mark-border: var(--au-color-status-danger-border);
+}
+.au-badge--warning {
+  --au-mark-color: var(--au-color-status-warning-text);
+  --au-mark-bg: var(--au-color-status-warning-bg);
+  --au-mark-border: var(--au-color-status-warning-border);
+}
+.au-badge__mark {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--au-mark-size);
+  height: var(--au-mark-size);
+  padding-inline: var(--au-space-xs);
+  border: var(--au-border-width-hairline) solid var(--au-mark-border);
+  border-radius: var(--au-radius-small);
+  background: var(--au-mark-bg);
+  color: var(--au-mark-color);
+  font: var(--au-font-size-caption)/1 var(--au-font-family-numeric);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.au-badge--attached {
+  position: relative;
+}
+.au-badge--attached > .au-badge__mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(40%, -40%);
+  pointer-events: none;
+}
+.au-badge--dot > .au-badge__mark {
+  min-width: var(--au-dot-size);
+  border-radius: 50%;
+  height: var(--au-dot-size);
+  background: var(--au-mark-border);
+  padding: 0;
+  box-shadow: 0 0 0 var(--au-border-width-hairline) var(--au-color-bg-surface);
+}

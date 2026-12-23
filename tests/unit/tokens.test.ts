@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { primitives, semanticDark, semanticLight, spacing, typography } from '../../src/tokens';
+import { primitives, semanticDark, semanticLight, spacing, typography } from '../../src/foundations/tokens';
 
 describe('color primitives', () => {
   it('原始色板是合法的十六进制颜色值', () => {

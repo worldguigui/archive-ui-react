@@ -1,10 +1,12 @@
 # 组件开发规范
 
+[文档导航](README.md)
+
 本文档规定向 `src/components/` 新增组件时遵循的约定。规范基于 Panel 组件建立的模式，随组件库演进增量调整。
 
 ## 目录与文件
 
-目标结构（M1 前迁移；当前源码尚未移动）：
+组件目录结构：
 
 ```text
 src/components/{domain}/{Component}/
@@ -32,7 +34,7 @@ src/components/{domain}/{Component}/
 
 - 组件根节点 class：`au-{component}`；子元素：`au-{component}__{element}`；变体/状态：`au-{component}--{modifier}`。
 - 组件样式一律引用 CSS Variables（`--au-*`），不得硬编码颜色、字号、间距。
-- 视觉数值先查 `src/styles/themes/default.css` 是否已有对应 Token，没有则先补 Token 再使用。
+- 视觉数值先查 `src/foundations/theme/default.css` 是否已有对应 Token，没有则先补 Token 再使用。
 - 不使用行内样式承载主题相关视觉。
 - 不编写影响宿主全局元素的样式（如 `body`、`*` 选择器）。
 

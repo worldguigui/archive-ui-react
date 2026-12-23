@@ -1,5 +1,7 @@
 # 渲染体系与美术资源架构
 
+[文档导航](README.md)
+
 > 本文档定义 archive-ui-react 的渲染体系与美术资源体系。
 > 关键架构决策的背景与取舍见 `docs/decisions/`；材质参数明细见 `docs/materials/`。
 

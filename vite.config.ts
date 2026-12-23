@@ -20,7 +20,7 @@ export default defineConfig({
     rollupOptions: {
       // React、React DOM 及其运行时子路径（如 react/jsx-runtime）一律 external，
       // 不得进入组件库打包产物。
-      external: [/^react($|\/)/, /^react-dom($|\/)/],
+      external: ['@floating-ui/react', /^react($|\/)/, /^react-dom($|\/)/],
     },
   },
 });

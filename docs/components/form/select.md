@@ -1,16 +1,40 @@
 # Select
 
-> 状态：草案（阶段一）· 需人工审核。M2 表单组件 / 浮层。
+[组件手册](../README.md) / [完整清单](../inventory.md)
 
-## 1. 职责
+> 状态：接口草案，待评审。M2 表单组件 / 浮层。
 
 从一组互斥选项中选择一个值。它是自定义外观的单选控件，保留原生表单提交能力，但不使用原生 `<select>` 的弹层。
 
-**使用场景**：选项较多、需要统一视觉、需要描述文本或清空操作的单选。
-**不适用**：选项很少且可直接展示（用 RadioGroup）；多选（V1 不做）；可搜索的复杂命令（用 Popover + Menu）。
-**区别**：Select 是表单值控件；DropdownMenu 是命令菜单；RadioGroup 是平铺单选。
+- **使用场景**：选项较多、需要统一视觉、需要描述文本或清空操作的单选。
+- **不适用**：选项很少且可直接展示（用 RadioGroup）；多选（V1 不做）；可搜索的复杂命令（用 Popover + Menu）。
+- **区别**：Select 是表单值控件；DropdownMenu 是命令菜单；RadioGroup 是平铺单选。
 
-## 2. 边界
+## 预期用法
+
+```tsx
+<Select
+  options={[
+    { value: 'public', label: '公开' },
+    { value: 'internal', label: '内部' },
+    { value: 'secret', label: '机密', description: '仅馆长可阅' },
+  ]}
+  placeholder="选择密级"
+  onValueChange={setLevel}
+/>
+
+<Select
+  options={options}
+  value={level}
+  onValueChange={setLevel}
+  clearable
+  invalid={!!error}
+  name="level"
+/>
+```
+
+<details>
+<summary>适用边界</summary>
 
 - 数据驱动 `options`，不支持 children 选项；富选项面板请用 Popover + Menu。
 - V1 不支持选项分组、异步加载、虚拟滚动、多选、创建新选项。
@@ -18,7 +42,9 @@
 - 不使用原生 `<select>` 的视觉，但通过隐藏 input 参与表单提交。
 - 不使用 `onChange`（值语义），统一 `onValueChange`。
 
-## 3. Props
+</details>
+
+## Props
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
@@ -42,6 +68,9 @@
 | `closeOnOutsideClick` | `boolean` | `true` | 外部点击关闭 |
 | `placement` | `Placement` | `'bottom-start'` | 弹层方位 |
 | `portalContainer` | `HTMLElement \| null` | body | Portal 容器 |
+
+<details>
+<summary>展开 TypeScript 定义</summary>
 
 ```tsx
 import type { HTMLAttributes, ReactNode } from 'react';
@@ -82,7 +111,9 @@ export interface SelectProps
 }
 ```
 
-## 4. DOM 映射
+</details>
+
+## DOM 映射
 
 - 根：`<div class="au-select">`；`className` / `style` 作用于根。
 - 触发：内部 `<button type="button" role="combobox">`；`id`、`aria-label`、`aria-labelledby`、`aria-describedby`、`aria-invalid`、`required` 作用于触发按钮。
@@ -90,7 +121,7 @@ export interface SelectProps
 - `ref` 指向触发按钮。
 - 清空按钮与触发器是兄弟节点，不嵌套 `<button>`。
 
-## 5. 事件与状态
+## 事件与状态
 
 - `onValueChange`：选择选项或清空时触发；受控模式不自行更新。
 - `onOpenChange`：打开/关闭；受控模式不自行关闭。
@@ -98,7 +129,7 @@ export interface SelectProps
 - 键盘：↑/↓ 移动高亮；Home/End；Enter/Space 选择；Escape 关闭；Tab 关闭并离开；typeahead 按 `textValue`/字符串 label 匹配。
 - 快速打开/关闭：取消未完成的定位/焦点任务；不保留过期高亮。
 
-## 6. 视觉
+## 视觉
 
 - 触发按钮外观接近 Input，使用 UI 字体与同尺寸高度；chevron 图标旋转表示打开。
 - 弹层使用 plain 轻表面、hairline 边框、`--au-shadow-deep`；最大高度约 320px，超出滚动。
@@ -106,13 +137,13 @@ export interface SelectProps
 - 清空按钮为小尺寸图标按钮，出现在触发区域尾部；不覆盖文字。
 - 无效态使用 `--au-color-status-danger-*`（色值待确认）；焦点环与 Input 一致。
 
-## 7. 组合与扩展
+## 组合与扩展
 
 - 与 FormField 组合获得标签、描述、错误；`FormFieldControl` 注入的 `id` / `aria-*` 必须落到触发按钮。
 - 需要分组/搜索/多选时，不扩展 Select；另立 Combobox 或使用 Popover + Menu。
 - `options` 必须唯一；调用方可用 `useMemo` 稳定数组，组件不要求。
 
-## 8. 无障碍
+## 无障碍
 
 - 触发按钮：`role="combobox"`、`aria-haspopup="listbox"`、`aria-expanded`、`aria-controls`、`aria-activedescendant`。
 - 弹层：`role="listbox"`；选项 `role="option"`、`aria-selected`、`aria-disabled`。
@@ -122,30 +153,8 @@ export interface SelectProps
 - `required` 通过 `aria-required` 或隐藏 input 的 required 表达；空值校验由调用方决定。
 - 触摸：选项高度至少 44px 的可点击区域（视觉可更紧凑）。
 
-## 9. 示例
-
-```tsx
-<Select
-  options={[
-    { value: 'public', label: '公开' },
-    { value: 'internal', label: '内部' },
-    { value: 'secret', label: '机密', description: '仅馆长可阅' },
-  ]}
-  placeholder="选择密级"
-  onValueChange={setLevel}
-/>
-
-<Select
-  options={options}
-  value={level}
-  onValueChange={setLevel}
-  clearable
-  invalid={!!error}
-  name="level"
-/>
-```
-
-## 10. 边界情况
+<details>
+<summary>边界情况</summary>
 
 - 无选项：打开仍可，显示 `emptyText`；触发器可聚焦。
 - `value` 不匹配任何选项：显示 placeholder，开发环境警告；不清空调用方值。
@@ -157,10 +166,15 @@ export interface SelectProps
 - 表单 reset：自定义控件不自动响应原生 reset；需要时由调用方重置 value。V1 不提供 `onReset`。
 - 清空在 disabled 时：清空按钮不渲染或禁用；不得触发 onValueChange。
 
-## 11. 依赖与实现注意
+</details>
+
+<details>
+<summary>依赖与实现注意</summary>
 
 - 依赖内部 OverlayPortal / OverlayPositioner / DismissableLayer / Typeahead；不依赖 DropdownMenu。
 - 隐藏 input 的 value 用空字符串表示未选；不要提交字面量 `null`。
 - 选项列表使用固定 DOM 顺序；高亮项滚动到可视区。
 - 开发环境校验重复 value、缺失 textValue；生产环境不抛错。
 - 定位/焦点依赖若采用第三方 Headless Primitive，需先完成依赖决策。
+
+</details>

@@ -11,7 +11,7 @@
  *
  * 注意：材质基色（--au-material-paper-base / --au-material-film-base）与
  * 随主题切换的 film 纹理图源（--au-texture-film-grain-image）是身份要素，
- * 必须随明暗主题重映射，定义在 themes/default.css，不在本文件。
+ * 必须随明暗主题重映射，定义在 theme/default.css，不在本文件。
  *
  * 已实现材质：plain / paper / film；油墨 / 金属 / 木质 / 烟熏玻璃为后续计划。
  */
@@ -52,7 +52,7 @@
 
   /* —— 纹理图资产登记：主题无关的图源在此注册一次 ——
      paper / plain 为可平铺透明层；film 的图源（--au-texture-film-grain-image）
-     随主题成对（暗版 / 亮版反转图），定义在 themes/default.css。
+     随主题成对（暗版 / 亮版反转图），定义在 theme/default.css。
      注意：url 位于自定义属性内，依赖构建工具做相对路径重写；
      若产物路径错误，需将这两条迁移至能正确处理的文件并注释说明。 */
   --au-texture-grain-image: url('../../assets/textures/paper-grain.svg');

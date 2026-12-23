@@ -1,5 +1,7 @@
 # paper 材质规范
 
+[文档导航](../README.md)
+
 > 旧纸（深棕档案调）· 强度等级 2 · 档案卡、编辑卡、信件用。
 > 类定义：`src/styles/materials/paper.css`
 

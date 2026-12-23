@@ -1,6 +1,6 @@
 /*
  * Panel —— 暗色档案面板（参照游戏内档案卡与榜单条目的视觉关系）：
- * 发丝线分区、衬线金色标题、二级信息用小号标注体。
+ * 发丝线分区、衬线标题、二级信息用小号标注体。
  *
  * 图层槽位约定（材质系统的组件侧实现）：
  * - ::before 纹理层：消费 --au-material-grain-image / --au-material-grain-size /
@@ -19,18 +19,9 @@
   /* 隔离层叠上下文：::before 的混合模式只与面板自身底色合成，不外泄页面背景 */
   isolation: isolate;
   border: var(--au-border-width-hairline) solid var(--au-color-border-subtle);
-  border-radius: var(--au-radius-medium);
+  border-radius: var(--au-radius-small);
   box-shadow: var(--au-shadow-soft);
   overflow: hidden;
-  transition:
-    border-color var(--au-transition-base),
-    box-shadow var(--au-transition-base);
-}
-
-/* 悬停：边框提亮一档 + 局部暖光，模拟灯光扫过档案封面 */
-.au-panel:hover {
-  border-color: var(--au-color-border-metal);
-  box-shadow: var(--au-shadow-soft), var(--au-glow-gold);
 }
 
 /* 纹理层：颗粒图源、显示形态（size/position/repeat）、混合模式与强度都来自入口变量，
@@ -63,41 +54,29 @@
   z-index: 0;
 }
 
-/* 头部：表面色 + 一线古金微光，模拟档案夹的烫金封脊。
-   分隔线由 ::after 蚀刻渐变线承担（胡桃木→余烬→胡桃木，两端淡出），
-   模拟金属刻痕被烛光照亮的效果。 */
+/* 题头保持透明，纸张与底片可连续铺到页边。 */
 .au-panel__header {
   position: relative;
   z-index: 1;
-  padding: var(--au-space-sm) var(--au-space-md);
-  background-image: linear-gradient(180deg, rgba(177, 138, 85, 0.08), transparent);
-  background-color: var(--au-color-bg-surface);
+  margin-inline: var(--au-space-lg);
+  padding-block: var(--au-space-md) var(--au-space-sm);
+  border-bottom: var(--au-border-width-hairline) solid var(--au-color-keyline);
 }
-
-.au-panel__header::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-image: var(--au-gradient-etch-line);
-  pointer-events: none;
-}
-
 .au-panel__title {
+  border-inline-start: var(--au-border-width-emphasis) solid var(--au-color-accent-gold);
+  padding-inline-start: var(--au-space-sm);
   font-family: var(--au-font-family-display);
   font-size: var(--au-font-size-title);
-  font-weight: var(--au-font-weight-bold);
+  font-weight: var(--au-font-weight-regular);
   line-height: var(--au-line-height-tight);
   letter-spacing: var(--au-letter-spacing-heading);
-  color: var(--au-color-accent-gold);
+  color: var(--au-color-text-primary);
 }
 
 .au-panel__content {
   position: relative;
   z-index: 1;
-  padding: var(--au-space-md);
+  padding: var(--au-space-md) var(--au-space-lg) var(--au-space-lg);
   flex: 1;
   font-size: var(--au-font-size-body);
   line-height: var(--au-line-height-editorial);
@@ -107,7 +86,7 @@
 .au-panel__footer {
   position: relative;
   z-index: 1;
-  padding: var(--au-space-sm) var(--au-space-md);
+  padding: var(--au-space-sm) var(--au-space-lg);
   border-top: var(--au-border-width-hairline) solid var(--au-color-border-subtle);
   font-family: var(--au-font-family-ui);
   font-size: var(--au-font-size-caption);
@@ -127,24 +106,24 @@
 }
 
 .au-panel--corners .au-panel__corner--top-left {
-  top: 4px;
-  left: 4px;
+  top: var(--au-space-xs);
+  left: var(--au-space-xs);
 }
 
 .au-panel--corners .au-panel__corner--top-right {
-  top: 4px;
-  right: 4px;
+  top: var(--au-space-xs);
+  right: var(--au-space-xs);
   transform: scaleX(-1);
 }
 
 .au-panel--corners .au-panel__corner--bottom-left {
-  bottom: 4px;
-  left: 4px;
+  bottom: var(--au-space-xs);
+  left: var(--au-space-xs);
   transform: scaleY(-1);
 }
 
 .au-panel--corners .au-panel__corner--bottom-right {
-  bottom: 4px;
-  right: 4px;
+  bottom: var(--au-space-xs);
+  right: var(--au-space-xs);
   transform: scale(-1);
 }

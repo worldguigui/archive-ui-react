@@ -1,0 +1,114 @@
+.pg-specimens__layout {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--au-space-lg);
+}
+.pg-index {
+  position: sticky;
+  top: var(--au-space-md);
+  display: grid;
+  gap: var(--au-space-xs);
+  max-height: calc(100vh - 2 * var(--au-space-md));
+  overflow: auto;
+  padding: var(--au-space-xs);
+}
+.pg-index .au-typography {
+  margin: var(--au-space-sm);
+  grid-column: 1/-1;
+}
+.pg-index a {
+  padding: var(--au-space-sm);
+  color: var(--au-color-text-primary);
+  font: var(--au-font-size-body) var(--au-font-family-display);
+  text-decoration: none;
+  border-inline-start: var(--au-border-width-emphasis) solid transparent;
+}
+.pg-index a span {
+  margin-inline-end: var(--au-space-md);
+  font: var(--au-font-size-caption) var(--au-font-family-numeric);
+  color: var(--au-color-text-gold);
+}
+.pg-index a:hover,
+.pg-index a[aria-current] {
+  background: var(--au-color-selected);
+  border-color: var(--au-color-accent-gold);
+}
+.pg-index a:last-child {
+  border-top: var(--au-border-width-hairline) solid var(--au-color-keyline);
+}
+.pg-specimens__grid > .au-panel:target,
+.pg-specimens__grid > .au-panel:has(:target),
+.pg-specimens__examples .pg-grid:target > .au-panel {
+  border-color: var(--au-color-accent-gold);
+}
+.pg-specimens__examples .pg-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.pg-specimens__examples {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .pg-specimens__layout {
+    grid-template-columns: 100%;
+    gap: var(--au-space-md);
+  }
+  .pg-index {
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    max-height: none;
+  }
+  .pg-index a span {
+    margin-inline-end: var(--au-space-sm);
+  }
+  .pg-index a:last-child {
+    border-top: 0;
+  }
+}
+@media (max-width: 540px) {
+  .pg-specimens__examples .pg-grid {
+    grid-template-columns: 100%;
+  }
+  .pg-index a {
+    font-size: var(--au-font-size-caption);
+  }
+  .pg-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pg-specimens__row,
+.pg-specimens__stack {
+  display: flex;
+  gap: var(--au-space-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pg-specimens__row {
+  gap: var(--au-space-sm);
+}
+.pg-specimens__row > .au-divider--vertical {
+  height: 1.1em;
+  align-self: center;
+  margin-inline: var(--au-space-xs);
+}
+.pg-specimens__stack {
+  flex-direction: column;
+  align-items: flex-start;
+}
+.pg-specimens__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--au-space-md);
+}
+.pg-specimens__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--au-space-xs);
+  font-size: var(--au-font-size-caption);
+}
+.pg-specimens__loading {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--au-space-sm);
+}

@@ -1,0 +1,71 @@
+.au-tooltip {
+  z-index: var(--au-z-tooltip);
+  max-width: min(var(--au-tooltip-max-width), calc(100vw - var(--au-space-md)));
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  text-align: start;
+  border: var(--au-border-width-hairline) solid var(--au-color-border-metal);
+  border-radius: 0;
+  padding: var(--au-space-sm) var(--au-space-md);
+  background-color: var(--au-color-action-bg);
+  color: var(--au-color-action-text);
+  box-shadow: var(--au-shadow-soft);
+  font: var(--au-font-size-caption)/var(--au-line-height-normal) var(--au-font-family-ui);
+}
+.au-tooltip__arrow {
+  position: absolute;
+  width: var(--au-tooltip-arrow-size);
+  height: var(--au-tooltip-arrow-size);
+  background-color: inherit;
+  transform: rotate(45deg);
+  border: inherit;
+  pointer-events: none;
+}
+.au-tooltip[data-side='top'] .au-tooltip__arrow {
+  bottom: calc(var(--au-tooltip-arrow-size) / -2 - var(--au-border-width-hairline));
+  border-top: 0;
+  border-left: 0;
+}
+.au-tooltip[data-side='bottom'] .au-tooltip__arrow {
+  top: calc(var(--au-tooltip-arrow-size) / -2 - var(--au-border-width-hairline));
+  border-bottom: 0;
+  border-right: 0;
+}
+.au-tooltip[data-side='left'] .au-tooltip__arrow {
+  right: calc(var(--au-tooltip-arrow-size) / -2 - var(--au-border-width-hairline));
+  border-left: 0;
+  border-bottom: 0;
+}
+.au-tooltip[data-side='right'] .au-tooltip__arrow {
+  left: calc(var(--au-tooltip-arrow-size) / -2 - var(--au-border-width-hairline));
+  border-right: 0;
+  border-top: 0;
+}
+.au-tooltip[data-state='closed'] {
+  pointer-events: none;
+  opacity: 0;
+}
+@keyframes au-tooltip-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes au-tooltip-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .au-tooltip[data-state='open'] {
+    animation: au-tooltip-fade var(--au-duration-fast) var(--au-ease-out);
+  }
+  .au-tooltip[data-state='closed'] {
+    animation: au-tooltip-exit var(--au-duration-fast) var(--au-ease-standard);
+  }
+}

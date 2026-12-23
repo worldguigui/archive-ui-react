@@ -1,0 +1,35 @@
+.au-icon-button {
+  --au-icon-size: var(--au-icon-size-md);
+  width: var(--au-button-height);
+  flex: none;
+  padding: 0;
+  line-height: 0;
+}
+.au-icon-button--circle {
+  border-radius: 50%;
+}
+.au-icon-button--sm {
+  --au-icon-size: var(--au-icon-size-sm);
+}
+.au-icon-button--lg {
+  --au-icon-size: var(--au-icon-size-lg);
+}
+.au-icon-button__icon {
+  display: grid;
+  place-items: center;
+  width: var(--au-icon-size);
+  height: var(--au-icon-size);
+  font-size: var(--au-icon-size);
+  color: inherit;
+  line-height: 1;
+}
+.au-icon-button__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+@media (pointer: coarse) {
+  .au-icon-button {
+    width: max(var(--au-touch-target), var(--au-button-height));
+    height: max(var(--au-touch-target), var(--au-button-height));
+  }
+}

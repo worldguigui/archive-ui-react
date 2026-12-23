@@ -1,5 +1,5 @@
 /**
- * 颜色 Token —— 与 src/styles/tokens/primitives.css、themes/default.css 保持一一对应。
+ * 颜色 Token —— 与 src/foundations/tokens/primitives.css、theme/default.css 保持一一对应。
  *
  * 两层结构：
  * - primitives：原始色板（组件不得直接使用）；
@@ -29,6 +29,22 @@ export type ColorPrimitives = typeof primitives;
 
 /** 暗色档案主题（默认）的语义色。 */
 export const semanticDark = {
+  focusRing: '#fd9258',
+  statusSuccessText: '#c3cbb4',
+  statusSuccessBg: '#2b3228',
+  statusSuccessBorder: '#7c8a68',
+  statusWarningText: '#d8b77f',
+  statusWarningBg: '#3a2f22',
+  statusWarningBorder: '#b18a55',
+  statusDangerText: '#e09a7c',
+  statusDangerBg: '#3b2621',
+  statusDangerBorder: '#b25c3e',
+  statusInfoText: '#afc2cc',
+  statusInfoBg: '#28323a',
+  statusInfoBorder: '#6f8797',
+  textDisabled: '#8b8377',
+  bgDisabled: '#211d1a',
+  borderDisabled: '#3a332e',
   bgCanvas: '#11100f',
   bgSurface: '#1b1917',
   bgElevated: '#29221e',
@@ -37,6 +53,7 @@ export const semanticDark = {
   borderSubtle: '#49372d',
   borderMetal: '#806744',
   borderLit: '#fd9258',
+  actionOnAccent: '#fff6e4',
   accentPrimary: '#a65332',
   accentGold: '#b18a55',
   overlay: 'rgba(17, 16, 15, 0.82)',
@@ -45,6 +62,22 @@ export const semanticDark = {
 
 /** 亮色羊皮纸主题（data-theme="light"）的语义色。 */
 export const semanticLight = {
+  focusRing: '#c25522',
+  statusSuccessText: '#4e5b42',
+  statusSuccessBg: '#e8ecdf',
+  statusSuccessBorder: '#7a8767',
+  statusWarningText: '#7a5a28',
+  statusWarningBg: '#f4ead8',
+  statusWarningBorder: '#8a6b3e',
+  statusDangerText: '#8c3e26',
+  statusDangerBg: '#f4e4dc',
+  statusDangerBorder: '#b25c3e',
+  statusInfoText: '#3f5563',
+  statusInfoBg: '#e6edf0',
+  statusInfoBorder: '#6f8797',
+  textDisabled: '#766a59',
+  bgDisabled: '#ede6d7',
+  borderDisabled: '#c9bca6',
   bgCanvas: '#e9e2d2',
   bgSurface: '#f1ebdd',
   bgElevated: '#f8f3e7',
@@ -53,6 +86,7 @@ export const semanticLight = {
   borderSubtle: '#c2b394',
   borderMetal: '#8a734f',
   borderLit: '#c25522',
+  actionOnAccent: '#fff6e4',
   accentPrimary: '#a65332',
   accentGold: '#8a6b3e',
   overlay: 'rgba(41, 34, 30, 0.55)',

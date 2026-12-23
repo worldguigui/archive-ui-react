@@ -23,9 +23,9 @@
   --au-font-weight-regular: 400;
   --au-font-weight-bold: 700;
 
-  --au-letter-spacing-display: 0.12em;
-  --au-letter-spacing-heading: 0.08em;
-  --au-letter-spacing-label: 0.16em;
+  --au-letter-spacing-display: 0.035em;
+  --au-letter-spacing-heading: 0.055em;
+  --au-letter-spacing-label: 0.12em;
 
   --au-line-height-tight: 1.35;
   --au-line-height-normal: 1.6;

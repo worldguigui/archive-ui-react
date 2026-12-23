@@ -1,0 +1,41 @@
+.au-avatar {
+  --au-avatar-size: var(--au-avatar-size-md);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  vertical-align: middle;
+  flex: none;
+  overflow: hidden;
+  width: var(--au-avatar-size);
+  height: var(--au-avatar-size);
+  background: var(--au-color-selected);
+  outline: var(--au-border-width-hairline) solid var(--au-color-keyline);
+  outline-offset: var(--au-border-width-emphasis);
+  border: var(--au-border-width-hairline) solid var(--au-color-border-metal);
+  border-radius: var(--au-radius-small);
+  font: var(--au-font-weight-regular) var(--au-font-size-body)/1 var(--au-font-family-display);
+  color: var(--au-color-text-gold);
+}
+.au-avatar--sm {
+  --au-avatar-size: var(--au-avatar-size-sm);
+  font-size: var(--au-font-size-caption);
+}
+.au-avatar--lg {
+  --au-avatar-size: var(--au-avatar-size-lg);
+  font-size: var(--au-font-size-title);
+}
+.au-avatar--circle {
+  border-radius: 50%;
+}
+.au-avatar__fallback {
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+}
+.au-avatar__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -1,16 +1,32 @@
 # ArchiveHeader
 
-> 状态：草案（阶段一）· 需人工审核。M4 档案特色组件。
+[组件手册](../README.md) / [完整清单](../inventory.md)
 
-## 1. 职责
+> 状态：接口草案，待评审。M4 档案特色组件。
 
 可复用的档案头部：编号、标题、副标题、分类、日期、附加元信息、印章与操作。它解决的是“不同档案容器需要一致的头部信息层级”的问题。
 
-**使用场景**：ArchivePanel 的头部、自定义档案布局、档案详情页首屏、档案封面旁的信息区。
-**不适用**：通用页面标题（用 Typography）；卡片标题（用 Card/ArchiveCard）；封面图（用 ArchiveCover）。
-**区别**：ArchiveHeader 只负责头部信息结构，不提供表面容器。
+- **使用场景**：ArchivePanel 的头部、自定义档案布局、档案详情页首屏、档案封面旁的信息区。
+- **不适用**：通用页面标题（用 Typography）；卡片标题（用 Card/ArchiveCard）；封面图（用 ArchiveCover）。
+- **区别**：ArchiveHeader 只负责头部信息结构，不提供表面容器。
 
-## 2. 边界
+## 预期用法
+
+```tsx
+<ArchiveHeader
+  archiveNo="AR-1972-031"
+  title="雨夜来信"
+  subtitle="私人通信"
+  classification={<Tag tone="gold">机密</Tag>}
+  date="1972-11-03"
+  stamp={<ArchiveStamp label="已归档" />}
+  actions={<DropdownMenu ... />}
+  headingLevel={2}
+/>
+```
+
+<details>
+<summary>适用边界</summary>
 
 - 不渲染外层材质/边框/阴影；由父容器提供。
 - 不解析/格式化日期与编号；日期为 ReactNode，编号为字符串。
@@ -18,7 +34,9 @@
 - 不负责路由/操作行为；actions 由调用方提供。
 - 印章通过 ReactNode 注入，不强制依赖 ArchiveStamp。
 
-## 3. Props
+</details>
+
+## Props
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
@@ -32,6 +50,9 @@
 | `actions` | `ReactNode` | — | 操作区 |
 | `headingLevel` | `HeadingLevel` | `3` | 标题级别 |
 | `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | 间距/字号等级 |
+
+<details>
+<summary>展开 TypeScript 定义</summary>
 
 ```tsx
 import type { HTMLAttributes, ReactNode } from 'react';
@@ -51,7 +72,9 @@ export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 't
 }
 ```
 
-## 4. 结构
+</details>
+
+## 结构
 
 - 根 `<header class="au-archive-header">`。
 - 顶部元信息行：编号、分类、日期、meta；使用 numeric/UI 字体。
@@ -60,14 +83,14 @@ export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 't
 - 无 archiveNo 时顶部行仍可由分类/日期/meta 组成；全部为空则不渲染该行。
 - 不提供 `index` 或目录；用 ArchiveIndex 单独组合。
 
-## 5. 事件与状态
+## 事件与状态
 
 - 无自定义事件；原生事件透传根。
 - 状态：Default、Compact（size=sm）、Large（size=lg）。
 - 无 hover/focus/disabled；交互由 actions 提供。
 - 不自动播报。
 
-## 6. 视觉
+## 视觉
 
 - 编号使用 numeric 字体，字距略增；分类使用 `Tag`（档案编号用 `variant="archive"`）；日期使用 numeric。
 - 标题使用 display/heading；副标题使用 caption/secondary。
@@ -76,14 +99,14 @@ export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 't
 - 不继承面板材质纹理（装饰/文字属于 L4，不叠加纸纹）。
 - 大小随 size；窄屏由调用方隐藏次要字段或换行。
 
-## 7. 组合与扩展
+## 组合与扩展
 
 - 被 ArchivePanel 使用；也可独立放在 ArchiveCover 旁边形成自定义详情头部。
 - actions 可放 Button/IconButton/DropdownMenu。
 - 不提供 `badge`/`tag` 专用 props；classification 接收 ReactNode。
 - 需要更多元信息时用 `meta` 自由组合，不无限增加字段。
 
-## 8. 无障碍
+## 无障碍
 
 - 根 `<header>`；标题是页面/区段标题，级别由 headingLevel 控制。
 - 编号/分类/日期是文本，不使用背景图承载唯一信息。
@@ -92,22 +115,8 @@ export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 't
 - 视觉顺序与 DOM 阅读顺序一致；不要用 grid 把标题排到编号前面却保留错误 DOM 顺序。
 - `header` 在 section/article 内是区段头部；独立使用时不要制造多余地标。
 
-## 9. 示例
-
-```tsx
-<ArchiveHeader
-  archiveNo="AR-1972-031"
-  title="雨夜来信"
-  subtitle="私人通信"
-  classification={<Tag tone="gold">机密</Tag>}
-  date="1972-11-03"
-  stamp={<ArchiveStamp label="已归档" />}
-  actions={<DropdownMenu ... />}
-  headingLevel={2}
-/>
-```
-
-## 10. 边界情况
+<details>
+<summary>边界情况</summary>
 
 - `title` 为空：开发环境报错；头部失去语义。
 - 所有元信息为空：只渲染标题/副标题/操作。
@@ -117,9 +126,14 @@ export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 't
 - 日期格式不一致：组件不格式化，调用方负责统一。
 - 嵌套 header：不要嵌套；页面/区段各用一次。
 
-## 11. 依赖与实现注意
+</details>
+
+<details>
+<summary>依赖与实现注意</summary>
 
 - 无组件依赖；ArchivePanel 依赖本组件。
 - 不硬编码字号；使用 HeadingLevel 与排版 Token。
 - 不渲染材质；不占用 `::before`/`::after` 槽。
 - 装饰印章的定位由父容器/本组件布局共同决定，需与视觉规范校准。
+
+</details>

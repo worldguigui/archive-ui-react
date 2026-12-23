@@ -1,16 +1,37 @@
 # DatePicker
 
-> 状态：草案（阶段一）· 需人工审核。M2 表单组件 / 浮层。
+[组件手册](../README.md) / [完整清单](../inventory.md)
 
-## 1. 职责
+> 状态：接口草案，待评审。M2 表单组件 / 浮层。
 
 选择一个日历日期（不含时间）。它解决的是“用户需要按日历浏览并选择日期，同时避免时区错位”的问题。
 
-**使用场景**：档案日期、生效日、截止日、检索时间范围（单日）。
-**不适用**：时间选择（V1 不做）；日期范围（V1 不做）；仅需年份/月份（用 Select）；自由文本日期（用 Input）。
-**区别**：DatePicker 输出规范日期字符串；Input 不保证日期语义；Select 不适合日历浏览。
+- **使用场景**：档案日期、生效日、截止日、检索时间范围（单日）。
+- **不适用**：时间选择（V1 不做）；日期范围（V1 不做）；仅需年份/月份（用 Select）；自由文本日期（用 Input）。
+- **区别**：DatePicker 输出规范日期字符串；Input 不保证日期语义；Select 不适合日历浏览。
 
-## 2. 边界
+## 预期用法
+
+```tsx
+<DatePicker defaultValue="1972-11-03" onValueChange={setDate} />
+<DatePicker
+  value={date}
+  min="1900-01-01"
+  max="2100-12-31"
+  disabledDate={(d) => d.endsWith('-01-01')}
+  locale="zh-CN"
+  clearable
+  name="archive-date"
+/>
+<FormField id="date" invalid={!!error}>
+  <FormField.Label>归档日期</FormField.Label>
+  <FormField.Control><DatePicker /></FormField.Control>
+  <FormField.Error>{error}</FormField.Error>
+</FormField>
+```
+
+<details>
+<summary>适用边界</summary>
 
 - 值类型固定为 `YYYY-MM-DD` 字符串，表示**本地日历日期**，不带时间与时区。
 - V1 不支持日期范围、时间、秒级、农历、时区转换。
@@ -18,7 +39,9 @@
 - 不做远程节假日/禁用日期数据；通过 `disabledDate` 回调由调用方提供。
 - 显示格式随 `locale`，值格式不随 locale 改变。
 
-## 3. Props
+</details>
+
+## Props
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
@@ -42,6 +65,9 @@
 | `closeOnEscape` | `boolean` | `true` | Escape 关闭 |
 | `closeOnOutsideClick` | `boolean` | `true` | 外部点击关闭 |
 | `portalContainer` | `HTMLElement \| null` | body | Portal 容器 |
+
+<details>
+<summary>展开 TypeScript 定义</summary>
 
 ```tsx
 import type { HTMLAttributes } from 'react';
@@ -82,7 +108,9 @@ export interface DatePickerProps
 }
 ```
 
-## 4. DOM 映射与表单
+</details>
+
+## DOM 映射与表单
 
 - 根：`<div class="au-date-picker">`；`className` / `style` 作用于根。
 - 触发：内部 `<button type="button">` 显示格式化日期；`id`、`aria-label`、`aria-labelledby`、`aria-describedby`、`aria-invalid`、`required` 落到触发按钮；`ref` 指向触发按钮。
@@ -90,7 +118,7 @@ export interface DatePickerProps
 - 隐藏 `<input type="hidden" name value>` 提交 `YYYY-MM-DD`；无 name 不提交。
 - 清空按钮为触发器的兄弟，不嵌套 button。
 
-## 5. 日期语义
+## 日期语义
 
 - 规范值：`YYYY-MM-DD`。`2024-02-29` 合法；`2023-02-29` 非法。
 - 禁止用 `new Date('YYYY-MM-DD')` 解析；内部按年/月/日构造本地日期。
@@ -99,7 +127,7 @@ export interface DatePickerProps
 - 时区边界：组件只处理日历日期；如果业务需要某个时区的时间戳，由调用方在提交时转换，不能把时区塞进组件内部。
 - 非法值字符串：按 `null` 处理并开发环境警告；不抛错。
 
-## 6. 事件与状态
+## 事件与状态
 
 - `onValueChange`：选择日期或清空时触发；受控模式不自行更新。
 - `onOpenChange`：打开/关闭；受控模式不自行关闭。
@@ -108,7 +136,7 @@ export interface DatePickerProps
 - 打开：点击触发按钮或 Enter/Space；不在 focus 时自动打开，避免键盘浏览意外弹层。
 - 关闭：选择日期（默认）、Escape、外部点击、清空（清空后是否关闭由实现固定：建议不关闭，留在日历）。
 
-## 7. 视觉
+## 视觉
 
 - 触发控件外观与 Input 一致，使用 UI/numeric 字体显示日期。
 - 日历为 plain 轻表面；今天、选中、禁用三种状态必须可区分。
@@ -117,7 +145,7 @@ export interface DatePickerProps
 - 禁用日期降低对比度但保持可读；不显示为“删除线”（语义不明确）。
 - 弹层阴影、边框、箭头遵守浮层视觉基线。
 
-## 8. 无障碍
+## 无障碍
 
 - 触发按钮：`aria-haspopup="dialog"`、`aria-expanded`、`aria-controls`。
 - 弹层：`role="dialog"`，`aria-label` 为当前月份/年份；日历 `role="grid"`。
@@ -127,27 +155,8 @@ export interface DatePickerProps
 - 不能只靠颜色区分选中/今天/禁用；需要 `aria-selected`、`aria-current="date"`、`aria-disabled`。
 - 触摸：日期单元格命中区至少 40×40px。
 
-## 9. 示例
-
-```tsx
-<DatePicker defaultValue="1972-11-03" onValueChange={setDate} />
-<DatePicker
-  value={date}
-  min="1900-01-01"
-  max="2100-12-31"
-  disabledDate={(d) => d.endsWith('-01-01')}
-  locale="zh-CN"
-  clearable
-  name="archive-date"
-/>
-<FormField id="date" invalid={!!error}>
-  <FormField.Label>归档日期</FormField.Label>
-  <FormField.Control><DatePicker /></FormField.Control>
-  <FormField.Error>{error}</FormField.Error>
-</FormField>
-```
-
-## 10. 边界情况
+<details>
+<summary>边界情况</summary>
 
 - 值为非法格式/不存在日期：视为 `null`，警告；受控值不被改写。
 - `min > max`：开发环境警告；禁用所有日期并显示说明，不静默交换。
@@ -159,7 +168,10 @@ export interface DatePickerProps
 - 表单 reset：不自动响应；调用方重置 value。
 - 快速切换月份：取消过期焦点任务，避免焦点跳到错误日期。
 
-## 11. 依赖与实现注意
+</details>
+
+<details>
+<summary>依赖与实现注意</summary>
 
 - 依赖内部 OverlayPortal / Positioner / FocusScope（有限）/ 日期工具 / IconButton。
 - 日历计算必须用本地日期分量，避免 UTC 解析；闰年、月长度、周首日需单测。
@@ -167,3 +179,5 @@ export interface DatePickerProps
 - 触发按钮与隐藏 input 的值必须一致；表单提交不包含格式化显示文本。
 - 不硬编码月份名；由 Intl 生成；`labels` 只覆盖操作按钮文本。
 - 若引入日期库或第三方日历，需先完成依赖决策。
+
+</details>
