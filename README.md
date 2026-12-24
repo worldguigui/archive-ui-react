@@ -1,6 +1,6 @@
 # archive-ui-react
 
-面向 React 的叙事界面组件库。以《重返未来：1999》的美术创作为研究对象，探索怎样用疏密、光色、材质与文字组织观看顺序。默认提供暗色档案和亮色羊皮纸两套主题。
+面向 React 的通用组件库。以《重返未来：1999》的美术创作为研究对象，探索怎样用疏密、光色、材质与文字组织观看顺序。默认提供暗色档案和亮色羊皮纸两套主题。
 
 [美术方法与画稿对照](docs/art-direction.md) · [文档导航](docs/README.md) · [组件 API](docs/components/README.md) · [设计语言](docs/design-system.md) · [开发指南](docs/development.md)
 
@@ -19,10 +19,11 @@ pnpm dev
 
 ## 已实现的组件
 
-M1 至 M4 共 54 个公开组件条目。[填写观测记录](http://localhost:5173/#components/form-field)可试用全部表单组件。[档案合订本](http://localhost:5173/#components/archive-header)展示了封面、卷内目录和底片样张。API 稳定前请谨慎用于生产。
+[统一图录](http://localhost:5173/#components)有 83 个公开条目。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
 
 | 类别 | 组件 |
 | --- | --- |
+| [复合表单](http://localhost:5173/#components/input-group) | DateRangePicker、DateTimePicker、TreeSelect、Transfer、Rate、InputGroup |
 | 文字与结构 | Typography、Divider |
 | 操作 | Button、IconButton |
 | 标记与身份 | Badge、Tag、Avatar |
@@ -37,8 +38,13 @@ M1 至 M4 共 54 个公开组件条目。[填写观测记录](http://localhost:5
 | [导航](http://localhost:5173/#components/navigation-menu) | NavigationMenu、Tabs、Breadcrumb、Steps、Pagination |
 | [资料与图像](http://localhost:5173/#components/card) | Panel、Card、Image、Descriptions、Statistic、Empty |
 | [目录与数据](http://localhost:5173/#components/table) | List、Table、Tree、Timeline |
-| [档案编目](http://localhost:5173/#components/archive-panel) | ArchiveHeader、ArchiveMetadata、ArchiveIndex、ArchiveStamp |
-| [档案展示](http://localhost:5173/#components/archive-cover) | ArchiveCover、ArchiveCard、ArchivePanel、FilmFrame |
+| [排版与装饰](http://localhost:5173/#components/archive-cover) | TableOfContents、Cover、Stamp、FilmFrame |
+| [布局](http://localhost:5173/#components/container) | Container、Flex、Space、Grid、Row、Col、Scrollbar、Splitter |
+| [输入与选择](http://localhost:5173/#components/form) | Form、AutoComplete、Upload、TimePicker、ColorPicker、Cascader、Segmented、Calendar |
+| [展示与导航](http://localhost:5173/#components/carousel) | Link、Icon、Anchor、BackTop、Carousel、Collapse、Drawer |
+| [状态与确认](http://localhost:5173/#components/result) | Loading、Result、Notification、Popconfirm |
+
+**升级提示**　Archive 前缀的组件和类型已从包入口移除。原档案示例仍可查看。新名称、替代组件和字段转换见[迁移指南](docs/components/common.md)。
 
 ## 在应用中使用
 
@@ -48,7 +54,23 @@ M1 至 M4 共 54 个公开组件条目。[填写观测记录](http://localhost:5
 pnpm add archive-ui-react
 ```
 
-从根入口具名导入组件，全量样式只需引入一次。
+推荐用命名空间区分不同组件库。组件仍以 Button、Input 等标准名称导出，全量样式只需引入一次。
+
+```tsx
+import * as AU from 'archive-ui-react';
+import 'archive-ui-react/style.css';
+
+export function Actions() {
+  return (
+    <AU.Space>
+      <AU.Button>保存</AU.Button>
+      <AU.Button variant="ghost">取消</AU.Button>
+    </AU.Space>
+  );
+}
+```
+
+也可以具名导入组件，重名时使用 `import { Button as AuButton } from 'archive-ui-react'`。
 
 ```tsx
 import 'archive-ui-react/style.css';
@@ -129,6 +151,17 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.1 2026-12-24 复合表单与文件操作
+
+- 增加了日期范围、日期时间、树形选择、穿梭框、评分和输入框组合。
+- 表单支持异步校验，选择器支持搜索和多选，附件支持预览、进度与重试。
+
+### 通用组件与示例调整
+
+1. 新增 27 个通用组件，补齐布局、输入、导航与操作反馈。
+2. 将档案业务组件移入示例，保留可独立使用的封面、印章、目录和胶片框。
+3. 图录新增内容工作台，可以试用文章编辑、排期和栏目预览。
 
 ### v1.0.0 2026-12-24 档案组件开发
 

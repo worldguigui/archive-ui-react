@@ -36,6 +36,7 @@ export interface DatePickerProps extends Omit<
   onValueChange?: (value: string | null) => void;
   min?: string;
   max?: string;
+  mode?: 'date' | 'month' | 'year';
   disabledDate?: (date: string) => boolean;
   locale?: string;
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
@@ -142,6 +143,7 @@ export interface RadioGroupItemProps extends Omit<
 }
 
 export interface SelectOption {
+  group?: string;
   value: string;
   label: ReactNode;
   /** label 不是纯文本时，为类型搜索与屏幕阅读器提供文本。 */
@@ -154,7 +156,13 @@ export interface SelectProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'onChange' | 'defaultValue' | 'children'
 > {
-  options: SelectOption[];
+  options: readonly SelectOption[];
+  searchable?: boolean;
+  loadOptions?: import('../shared/useSearch').SearchLoader<SelectOption>;
+  multiple?: boolean;
+  values?: readonly string[];
+  defaultValues?: readonly string[];
+  onValuesChange?: (values: string[]) => void;
   value?: string | null;
   defaultValue?: string | null;
   onValueChange?: (value: string | null) => void;

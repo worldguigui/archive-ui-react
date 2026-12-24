@@ -1,5 +1,7 @@
 # 待确认项
 
+> 本页保留阶段设计记录。当前公共 API 见[通用组件与迁移](common.md)。
+
 [组件手册](README.md) · [工程决策](decisions-q1-q18.md) · [评审原型](visual-specs/README.md)
 
 M1 至 M4 已实现。当前实现沿用现有视觉方向，Panel 提供出版物式排版，Image 提供两种可选处理，FilmFrame 独立导出。ArchiveCard 的 selected 只表示视觉状态，点击行为由应用提供。下面保留设计阶段的问题与评审依据，实际范围以[组件清单](inventory.md)为准。

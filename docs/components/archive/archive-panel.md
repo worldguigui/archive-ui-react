@@ -2,12 +2,12 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-panel)
+> 仅供 Playground 使用，不从组件包导出。[通用组件迁移](../common.md) · [查看示例](http://localhost:5173/#components/archive-panel)
 
 档案卷宗/章节容器：在 Panel 的表面能力之上，增加档案编号、标题、分类、日期、印章、操作与页脚等结构。它解决的是“整份卷宗需要稳定的档案头部与容器语义”的问题。
 
 - **使用场景**：卷宗详情页、档案章节、档案室分区、完整档案内容。
-- **不适用**：档案网格条目（用 ArchiveCard）；通用区域（用 Panel）；纯封面展示（用 ArchiveCover）。
+- **不适用**：档案网格条目（用 ArchiveCard）；通用区域（用 Panel）；纯封面展示（用 Cover）。
 - **区别**：ArchivePanel 是卷宗级容器；ArchiveCard 是记录卡片；Panel 是无档案语义的通用区域。
 
 ## 用法
@@ -18,20 +18,20 @@
   title="雨夜来信"
   classification={<Tag tone="gold">机密</Tag>}
   date="1972-11-03"
-  stamp={<ArchiveStamp label="已归档" tone="accent" rotate={-4} />}
+  stamp={<Stamp label="已归档" tone="accent" rotate={-4} />}
   actions={<Button size="sm">编辑</Button>}
   footer="最后复核：1984-06-17"
   corners
 >
   <Descriptions items={metadata} />
-  <ArchiveIndex ... />
+  <TableOfContents ... />
 </ArchivePanel>
 ```
 
 <details>
 <summary>适用边界</summary>
 
-- 不内置内容分栏、侧栏、目录；ArchiveIndex 由 children/footer 组合。
+- 不内置内容分栏、侧栏、目录；TableOfContents 由 children/footer 组合。
 - 不内置折叠/展开；需要时用 Accordion。
 - 不格式化日期/编号；日期为 ReactNode，编号为字符串。
 - 不内置点击/路由；操作由 actions 提供。
@@ -111,7 +111,7 @@ export interface ArchivePanelProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 ## 组合与扩展
 
 - 内部头部由 ArchiveHeader 实现；也可通过 `meta`/`stamp`/`actions` 扩展。
-- 目录/索引：在 children 中放 ArchiveIndex，或在 footer 放编号信息；不提供 `index` prop，避免布局假设。
+- 目录/索引：在 children 中放 TableOfContents，或在 footer 放编号信息；不提供 `index` prop，避免布局假设。
 - 内容可自由组合 Table、Descriptions、Timeline、Alert 等。
 - 需要单条记录卡片用 ArchiveCard，不把 ArchivePanel 塞进网格。
 - 需要侧栏布局时由调用方 CSS Grid 组合，不扩展组件。

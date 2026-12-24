@@ -1,12 +1,9 @@
+import { ArchiveHeader, ArchiveCard, ArchiveMetadata, ArchivePanel } from './ArchiveRecords';
 import { useState } from 'react';
 import {
-  ArchiveHeader,
-  ArchiveCard,
-  ArchiveCover,
-  ArchiveIndex,
-  ArchiveMetadata,
-  ArchivePanel,
-  ArchiveStamp,
+  Cover,
+  TableOfContents,
+  Stamp,
   FilmFrame,
   Button,
   Image,
@@ -18,11 +15,11 @@ import { studies, type Study } from './studies';
 
 export const archiveExamples = [
   ['archive-header', 'ArchiveHeader'],
-  ['archive-cover', 'ArchiveCover'],
+  ['archive-cover', 'Cover'],
   ['archive-panel', 'ArchivePanel'],
-  ['archive-stamp', 'ArchiveStamp'],
+  ['archive-stamp', 'Stamp'],
   ['archive-metadata', 'ArchiveMetadata'],
-  ['archive-index', 'ArchiveIndex'],
+  ['archive-index', 'TableOfContents'],
   ['archive-card', 'ArchiveCard'],
   ['film-frame', 'FilmFrame'],
 ] as const;
@@ -65,7 +62,7 @@ export function ArchiveDemo({
       />
       <div id="components/archive-cover">
         {art ? (
-          <ArchiveCover
+          <Cover
             src={scene.image}
             alt={scene.alt}
             treatment="archival"
@@ -87,9 +84,7 @@ export function ArchiveDemo({
         headingLevel={3}
         classification={<Tag variant="archive">观测日志</Tag>}
         date="1999.12.31"
-        stamp={
-          <ArchiveStamp id="components/archive-stamp" label="已编目" tone="gold" rotate={-6} />
-        }
+        stamp={<Stamp id="components/archive-stamp" label="已编目" tone="gold" rotate={-6} />}
         footer="FIELD NOTES   /   01 — 12"
       >
         <div className="pg-archive__summary">
@@ -102,7 +97,7 @@ export function ArchiveDemo({
               { label: '页数', value: '12 页' },
             ]}
           />
-          <ArchiveIndex
+          <TableOfContents
             id="components/archive-index"
             title="卷内目录"
             entries={entries.map(([number, label, id, locator]) => ({
@@ -127,7 +122,7 @@ export function ArchiveDemo({
         selected={saved}
         cover={art ? <Image src={other.image} alt={other.alt} ratio="4/3" /> : undefined}
         stamp={
-          <ArchiveStamp
+          <Stamp
             label={saved ? '已收藏' : '副本'}
             variant="block"
             tone={saved ? 'gold' : 'neutral'}

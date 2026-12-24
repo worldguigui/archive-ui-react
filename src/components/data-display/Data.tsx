@@ -97,6 +97,8 @@ export const List = forwardRef<HTMLUListElement, ListProps>(function List(
 export const Descriptions = forwardRef<HTMLDListElement, DescriptionsProps>(function Descriptions(
   {
     items,
+    variant = 'default',
+    separated = true,
     columns = 3,
     layout = 'horizontal',
     bordered,
@@ -116,7 +118,8 @@ export const Descriptions = forwardRef<HTMLDListElement, DescriptionsProps>(func
       data-size={size}
       data-layout={layout}
       data-bordered={bordered}
-      className={cn('au-descriptions', className)}
+      data-separated={separated}
+      className={cn('au-descriptions', 'au-descriptions--' + variant, className)}
       style={{ '--au-columns': columns, ...style } as CSSProperties}
     >
       {items.map((item, i) => (

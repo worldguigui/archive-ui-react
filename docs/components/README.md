@@ -1,8 +1,12 @@
 # 组件手册
 
+[进阶组件与组合示例](advanced.md)
+
 [文档导航](../README.md) · [本地预览](../playground.md) · [完整清单与职责](inventory.md) · [公共 API 约定](api-conventions.md)
 
 ## 现在可用
+
+[新增 27 个通用组件与旧版迁移说明](common.md) · [工作台](http://localhost:5173/#components/container)
 
 从 `archive-ui-react` 引入组件和类型，另引入一次 `archive-ui-react/style.css`。本地运行 `pnpm dev` 后可以直接打开下表中的预览链接。
 
@@ -24,7 +28,7 @@
 
 [打开观测记录](http://localhost:5173/#components/form-field) · [Input](form/input.md) · [Textarea](form/textarea.md) · [Checkbox](form/checkbox.md) · [RadioGroup](form/radio.md) · [RadioGroupItem](form/radio.md) · [Switch](form/switch.md) · [Select](form/select.md) · [NumberInput](form/number-input.md) · [Slider](form/slider.md) · [DatePicker](form/date-picker.md) · [FormField](form/form-field.md)
 
-## M3 反馈、导航与数据展示 · M4 档案
+## 反馈、导航与数据展示
 
 [打开浮层演示](http://localhost:5173/#components/popover) · [Popover](feedback/popover.md) · [Dialog](feedback/dialog.md) · [AlertDialog](feedback/alert-dialog.md)
 
@@ -35,7 +39,8 @@
 | M3 反馈与浮层 | [DropdownMenu](feedback/dropdown-menu.md) · [ContextMenu](feedback/context-menu.md) · [Toast](feedback/toast.md) · [Alert](feedback/alert.md) · [Progress](feedback/progress.md) · [Accordion](feedback/accordion.md) |
 | M3 导航 | [Tabs](navigation/tabs.md) · [Breadcrumb](navigation/breadcrumb.md) · [Pagination](navigation/pagination.md) · [Menu](navigation/menu.md) · [NavigationMenu](navigation/navigation-menu.md) · [Steps](navigation/steps.md) |
 | M3 数据展示 | [Card](data-display/card.md) · [Panel](data-display/panel.md) · [List](data-display/list.md) · [Table](data-display/table.md) · [Timeline](data-display/timeline.md) · [Empty](data-display/empty.md) · [Descriptions](data-display/descriptions.md) · [Image](data-display/image.md) · [Statistic](data-display/statistic.md) · [Tree](data-display/tree.md) |
-| M4 档案 | [ArchiveCard](archive/archive-card.md) · [ArchivePanel](archive/archive-panel.md) · [ArchiveHeader](archive/archive-header.md) · [ArchiveMetadata](archive/archive-metadata.md) · [ArchiveStamp](archive/archive-stamp.md) · [ArchiveCover](archive/archive-cover.md) · [ArchiveIndex](archive/archive-index.md) · [FilmFrame](archive/film-frame.md) |
+| 装饰与目录 | [Cover](archive/archive-cover.md) · [Stamp](archive/archive-stamp.md) · [TableOfContents](archive/archive-index.md) · [FilmFrame](archive/film-frame.md) |
+| 页面组合示例（包内不导出） | [卡片](archive/archive-card.md) · [卷宗](archive/archive-panel.md) · [题头](archive/archive-header.md) · [字段](archive/archive-metadata.md) |
 | 合并或内部 | [ArchiveLabel](archive/archive-label.md) 并入 Tag，另有 [ImageLayer](archive/image-layer.md) 和 [PaperSheet](archive/paper-sheet.md) |
 
 ## 组件系统
@@ -80,8 +85,8 @@
 | 合并 | `ArchiveLabel` → `Tag variant="archive"` | 已确认（Q8） |
 | 内部化 | `ImageLayer` | 已确认（Q9） |
 | 内部化 | `PaperSheet` | 已确认（Q9） |
-| 公开 | `FilmFrame` | M4 独立画框，也供 ArchiveCover 复用 |
-| 保留独立公开 | `ArchiveMetadata` | 已确认（Q10）；内部可复用 Descriptions |
+| 公开 | `FilmFrame` | M4 独立画框，也供 Cover 复用 |
+| 已移入示例 | `ArchiveMetadata` | 通用字段使用 Descriptions 的 lined 变体 |
 | 正式化既有组件 | `Panel` | 删除 `tier`，使用 `variant="default\|editorial"`；默认无 hover（Q4/Q5） |
 
 ### 5. 基础设施

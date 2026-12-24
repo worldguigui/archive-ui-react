@@ -4,4 +4,4 @@ export { RadioGroup, RadioGroupItem, Switch, Checkbox } from './Choices';
 export { FormField } from './FormField';
 export { Slider } from './Slider';
 export { Select } from './Select';
-export { DatePicker } from './DatePicker';
+export { Calendar, type CalendarProps, DatePicker } from './DatePicker';

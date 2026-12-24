@@ -1,0 +1,26 @@
+import { test, expect } from '@playwright/test';
+test('征稿表单支持搜索多选、穿梭、键盘评分、校验与重置', async ({ page }) => {
+  await page.goto('/#components/input-group');
+  const form = page.locator('.pg-submission');
+  await form.getByText('记录设置').click();
+  await expect(form.getByRole('alert')).toContainText('至少两个字');
+  await form.getByLabel('专题名').fill('星图');
+  await form.getByLabel('关键词').click();
+  const search = page.getByPlaceholder('搜索…');
+  await search.fill('旅行');
+  await search.press('Enter');
+  await search.fill('摄影');
+  await search.press('Enter');
+  await search.press('Escape');
+  await expect(form.getByLabel('关键词')).toContainText('+1');
+  await form.getByText('建筑').click();
+  await form.getByText('移入 →').click();
+  await expect(form.getByText('已选 · 2')).toBeVisible();
+  await form.getByLabel('3 分').press('ArrowRight');
+  await expect(form.getByLabel('4 分')).toBeChecked();
+  await form.getByText('记录设置').click();
+  await expect(form.locator('output')).toContainText('星图');
+  await form.getByText('重置设置').click();
+  await expect(form.getByLabel('专题名')).toHaveValue('');
+  await expect(form.getByLabel('3 分')).toBeChecked();
+});

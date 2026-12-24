@@ -1,4 +1,4 @@
-# ArchiveStamp
+# Stamp
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
@@ -8,15 +8,15 @@
 
 - **使用场景**：ArchiveCard/ArchivePanel 的角标、档案封面状态、审批结果、封存标记。
 - **不适用**：通用标签（用 Tag）；错误提示（用 Alert）；可点击操作（用 Button）；纯装饰纹样（属于装饰资产，不是组件）。
-- **区别**：ArchiveStamp 有状态语义与印章视觉；Tag 是通用/分类标签（档案编号用 `Tag variant="archive"`）。
+- **区别**：Stamp 有状态语义与印章视觉；Tag 是通用/分类标签（档案编号用 `Tag variant="archive"`）。
 
 ## 用法
 
 ```tsx
-<ArchiveStamp label="已归档" tone="gold" rotate={-4} date="1972-11-03" />
-<ArchiveStamp label="机密" tone="accent" variant="block" size="sm" />
-<ArchiveStamp label="作废" tone="danger" rotate={3} />
-<ArchiveStamp label="馆藏" decorative />
+<Stamp label="已归档" tone="gold" rotate={-4} date="1972-11-03" />
+<Stamp label="机密" tone="accent" variant="block" size="sm" />
+<Stamp label="作废" tone="danger" rotate={3} />
+<Stamp label="馆藏" decorative />
 ```
 
 <details>
@@ -48,7 +48,7 @@
 ```tsx
 import type { HTMLAttributes, ReactNode } from 'react';
 
-export interface ArchiveStampProps extends HTMLAttributes<HTMLSpanElement> {
+export interface StampProps extends HTMLAttributes<HTMLSpanElement> {
   label: ReactNode;
   date?: ReactNode;
   tone?: 'neutral' | 'accent' | 'gold' | 'danger';
@@ -80,10 +80,10 @@ export interface ArchiveStampProps extends HTMLAttributes<HTMLSpanElement> {
 
 ## 组合与扩展
 
-- ArchiveCard/ArchivePanel 通过 `stamp` 槽注入；ArchiveCover 也可放印章。
+- ArchiveCard/ArchivePanel 通过 `stamp` 槽注入；Cover 也可放印章。
 - 纯装饰的印章（如背景纹章）用 `decorative`，但不应传播状态信息。
 - 不做“可点击盖章”交互；需要时另立交互组件。
-- 不把 ArchiveStamp 用作 Tag；可移除分类用 Tag。
+- 不把 Stamp 用作 Tag；可移除分类用 Tag。
 
 ## 无障碍
 

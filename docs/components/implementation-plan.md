@@ -1,8 +1,10 @@
 # 后续 M1–M4 实施建议（Q1–Q18 修订后）
 
+> 本页保留阶段设计记录。当前公共 API 见[通用组件与迁移](common.md)。
+
 [组件手册](README.md) · [当前实现](inventory.md) · [待确认项](open-questions.md)
 
-**当前进度**　M1 至 M4 已实现。共 54 个公开条目，另有 3 项合并或保留为内部实现。见[统一图录](http://localhost:5173/#components)。
+**M4 结束时**　M1 至 M4 已实现。共 54 个公开条目，另有 3 项合并或保留为内部实现。见[统一图录](http://localhost:5173/#components)。
 
 <details>
 <summary>设计阶段的前置门槛与基础设施清单</summary>

@@ -47,7 +47,7 @@ test('图录与渲染实验室在窄屏可用', async ({ page }) => {
   const width = () => page.evaluate(() => document.documentElement.scrollWidth);
   expect(await width()).toBe(320);
   await page.getByLabel('观测日期', { exact: true }).click();
-  await page.getByRole('grid').waitFor();
+  await page.getByRole('dialog').getByRole('grid').waitFor();
   expect(await width()).toBe(320);
   await page.keyboard.press('Escape');
   await page.goto('/#render-lab');

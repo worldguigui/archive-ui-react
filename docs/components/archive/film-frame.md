@@ -13,14 +13,14 @@ Q9 判断依据：
 
 - 它不是单纯的材质效果，而是可包裹任意内容的布局框架；具备独立内容承载能力。
 - 齿孔、留白和帧号按画框尺寸调整。
-- 若只提供 `ArchiveCover frame="film"`，会限制它在海报、档案封面之外的使用；因此保留独立导出。
+- 若只提供 `Cover frame="film"`，会限制它在海报、档案封面之外的使用；因此保留独立导出。
 
 ## 2. 使用边界
 
 在任意展示内容外绘制胶片画框。它解决的是“展示位需要胶片叙事框架”的问题；不承担图片处理（treatment）、标题排版或交互。
 
 **适用**：档案封面、展览海报位、影像展示。
-**不适用**：普通内容容器（用 Panel/Card）、图片处理（用 Image/ArchiveCover treatment）、装饰边框（等待 decoration API）。
+**不适用**：普通内容容器（用 Panel/Card）、图片处理（用 Image/Cover treatment）、装饰边框（等待 decoration API）。
 
 ## 3. Props 草案
 
@@ -52,7 +52,7 @@ V1 只做水平齿孔（左右两侧）。`orientation` 与 `tone="gold"` 暂不
 - 齿孔资产需要在不同尺寸下保持比例；任意 children 可能破坏画框比例。
 - 内容溢出/滚动时，画框如何裁剪需定义：V1 建议内容在画框内裁切，不允许画框随内容无限拉伸。
 - `frameNo` 是叙事文本；默认作为纯装饰（aria-hidden），若承载信息需调用方提供可访问文本。
-- ArchiveCover 内部可复用 FilmFrame；不得让两个入口产生不同视觉规则。
+- Cover 内部可复用 FilmFrame；不得让两个入口产生不同视觉规则。
 
 ## 5. 视觉约束
 
@@ -66,9 +66,9 @@ V1 只做水平齿孔（左右两侧）。`orientation` 与 `tone="gold"` 暂不
 
 具体原型参数见 [visual-specs/film-frame.md](../visual-specs/film-frame.md)：画框背景 `#151310`、边框 `1px rgba(232,224,209,.15)`、齿孔 `9×14px`、内缩 `5px`、帧号 `8px`。原型值仅供参考。正式样式使用材质 Token，帧号使用数字字体和标注字号。
 
-## 6. 与 ArchiveCover 的关系
+## 6. 与 Cover 的关系
 
-- `ArchiveCover frame="film"` 复用 FilmFrame，加载齿孔/画框资产。
+- `Cover frame="film"` 复用 FilmFrame，加载齿孔/画框资产。
 - 两者共享同一视觉实现，避免两套齿孔规则。
 - 资产路径与尺寸由视觉规范控制；调用方只选择 `frame` 预设或直接使用 FilmFrame。
 - 画框与 `treatment="film"` 是正交的：可以只加画框不调色，也可以只调色不加画框；封面默认不开启画框和调色。

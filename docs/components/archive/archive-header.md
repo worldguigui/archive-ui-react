@@ -2,12 +2,12 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-header)
+> 仅供 Playground 使用，不从组件包导出。[通用组件迁移](../common.md) · [查看示例](http://localhost:5173/#components/archive-header)
 
 可复用的档案头部：编号、标题、副标题、分类、日期、附加元信息、印章与操作。它解决的是“不同档案容器需要一致的头部信息层级”的问题。
 
 - **使用场景**：ArchivePanel 的头部、自定义档案布局、档案详情页首屏、档案封面旁的信息区。
-- **不适用**：通用页面标题（用 Typography）；卡片标题（用 Card/ArchiveCard）；封面图（用 ArchiveCover）。
+- **不适用**：通用页面标题（用 Typography）；卡片标题（用 Card/ArchiveCard）；封面图（用 Cover）。
 - **区别**：ArchiveHeader 只负责头部信息结构，不提供表面容器。
 
 ## 用法
@@ -19,7 +19,7 @@
   subtitle="私人通信"
   classification={<Tag tone="gold">机密</Tag>}
   date="1972-11-03"
-  stamp={<ArchiveStamp label="已归档" />}
+  stamp={<Stamp label="已归档" />}
   actions={<DropdownMenu ... />}
   headingLevel={2}
 />
@@ -32,7 +32,7 @@
 - 不解析/格式化日期与编号；日期为 ReactNode，编号为字符串。
 - 不内置布局分栏/响应式折叠；窄屏由调用方调整或简化字段。
 - 不负责路由/操作行为；actions 由调用方提供。
-- 印章通过 ReactNode 注入，不强制依赖 ArchiveStamp。
+- 印章通过 ReactNode 注入，不强制依赖 Stamp。
 
 </details>
 
@@ -81,7 +81,7 @@ export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 't
 - 标题行：标题 + 副标题；标题为 `h{headingLevel}`。
 - 右侧/下方：actions 与 stamp 槽；无内容时不保留空占位。
 - 无 archiveNo 时顶部行仍可由分类/日期/meta 组成；全部为空则不渲染该行。
-- 不提供 `index` 或目录；用 ArchiveIndex 单独组合。
+- 不提供 `index` 或目录；用 TableOfContents 单独组合。
 
 ## 事件与状态
 
@@ -101,7 +101,7 @@ export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 't
 
 ## 组合与扩展
 
-- 被 ArchivePanel 使用；也可独立放在 ArchiveCover 旁边形成自定义详情头部。
+- 被 ArchivePanel 使用；也可独立放在 Cover 旁边形成自定义详情头部。
 - actions 可放 Button/IconButton/DropdownMenu。
 - 不提供 `badge`/`tag` 专用 props；classification 接收 ReactNode。
 - 需要更多元信息时用 `meta` 自由组合，不无限增加字段。

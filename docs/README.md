@@ -1,5 +1,7 @@
 # 文档导航
 
+[通用组件与升级说明](components/common.md) · [内容工作台](http://localhost:5173/#components/container)
+
 [项目首页](../README.md) · [运行 Playground](playground.md) · [查看组件](components/README.md) · [完整清单](components/inventory.md)
 
 先按要做的事选入口。**已实现**可直接导入，**验证组件**用于测试工程链路，**草案**和**原型**只描述候选方案。

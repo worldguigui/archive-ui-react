@@ -1,12 +1,82 @@
-import { forwardRef, useId } from 'react';
-import { Card, Panel, Descriptions } from '../data-display';
-import { cn } from '../../foundations/utilities/cn';
-import type {
-  ArchiveHeaderProps,
-  ArchiveMetadataProps,
-  ArchiveCardProps,
-  ArchivePanelProps,
-} from './contracts';
+import { forwardRef, useId, type HTMLAttributes, type ReactNode } from 'react';
+import {
+  Card,
+  Panel,
+  Descriptions,
+  type Size,
+  type SurfaceMaterial,
+  type HeadingLevel,
+} from '../../../src';
+import { cn } from '../../../src/foundations/utilities/cn';
+export interface ArchiveHeaderProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  title: ReactNode;
+  archiveNo?: string;
+  subtitle?: ReactNode;
+  classification?: ReactNode;
+  date?: ReactNode;
+  meta?: ReactNode;
+  stamp?: ReactNode;
+  actions?: ReactNode;
+  headingLevel?: HeadingLevel;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+export interface ArchiveMetadataItem {
+  id?: string;
+  label: ReactNode;
+  value: ReactNode;
+}
+
+export interface ArchiveMetadataProps extends Omit<HTMLAttributes<HTMLDListElement>, 'children'> {
+  items: readonly ArchiveMetadataItem[];
+  columns?: 1 | 2 | 3 | 4;
+  layout?: 'horizontal' | 'vertical';
+  separated?: boolean;
+  size?: 'sm' | 'md';
+  labelWidth?: string | number;
+}
+
+export interface ArchiveCardProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  archiveNo: string;
+  title: ReactNode;
+  subtitle?: ReactNode;
+  classification?: ReactNode;
+  date?: ReactNode;
+  summary?: ReactNode;
+  metadata?: readonly ArchiveMetadataItem[];
+  cover?: ReactNode;
+  stamp?: ReactNode;
+  actions?: ReactNode;
+  footer?: ReactNode;
+  material?: SurfaceMaterial;
+  orientation?: 'vertical' | 'horizontal';
+  size?: Size;
+  selected?: boolean;
+  headingLevel?: HeadingLevel;
+  textureIntensity?: number;
+  lightingIntensity?: number;
+}
+
+export interface ArchivePanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+  archiveNo: string;
+  title: ReactNode;
+  subtitle?: ReactNode;
+  classification?: ReactNode;
+  date?: ReactNode;
+  meta?: ReactNode;
+  stamp?: ReactNode;
+  actions?: ReactNode;
+  footer?: ReactNode;
+  children?: ReactNode;
+  material?: SurfaceMaterial;
+  padding?: 'none' | 'sm' | 'md' | 'lg';
+  bordered?: boolean;
+  elevation?: 'none' | 'soft' | 'deep';
+  corners?: boolean;
+  headingLevel?: HeadingLevel;
+  textureIntensity?: number;
+  lightingIntensity?: number;
+}
 
 // Panel 自带 header。共用题头内容，避免嵌套两个 header。
 function Heading({
@@ -25,22 +95,22 @@ function Heading({
   const line = [archiveNo, classification, date, meta].some((value) => value != null);
   return (
     <>
-      <div className="au-archive-header__text">
+      <div className="pg-archive-header__text">
         {line && (
-          <div className="au-archive-header__meta">
-            {archiveNo && <span className="au-archive-header__number">{archiveNo}</span>}
+          <div className="pg-archive-header__meta">
+            {archiveNo && <span className="pg-archive-header__number">{archiveNo}</span>}
             {classification}
-            {date != null && <span className="au-archive-header__date">{date}</span>}
+            {date != null && <span className="pg-archive-header__date">{date}</span>}
             {meta}
           </div>
         )}
-        <Title className="au-archive-header__title" id={headingId}>
+        <Title className="pg-archive-header__title" id={headingId}>
           {title}
         </Title>
-        {subtitle != null && <div className="au-archive-header__subtitle">{subtitle}</div>}
+        {subtitle != null && <div className="pg-archive-header__subtitle">{subtitle}</div>}
       </div>
-      {stamp != null && <div className="au-archive-header__stamp">{stamp}</div>}
-      {actions != null && <div className="au-archive-header__actions">{actions}</div>}
+      {stamp != null && <div className="pg-archive-header__stamp">{stamp}</div>}
+      {actions != null && <div className="pg-archive-header__actions">{actions}</div>}
     </>
   );
 }
@@ -63,7 +133,7 @@ export const ArchiveHeader = forwardRef<HTMLElement, ArchiveHeaderProps>(functio
   ref,
 ) {
   return (
-    <header {...rest} ref={ref} className={cn('au-archive-header', className)} data-size={size}>
+    <header {...rest} ref={ref} className={cn('pg-archive-header', className)} data-size={size}>
       <Heading
         {...{
           archiveNo,
@@ -88,8 +158,9 @@ export const ArchiveMetadata = forwardRef<HTMLDListElement, ArchiveMetadataProps
         {...rest}
         ref={ref}
         columns={columns}
-        className={cn('au-archive-metadata', className)}
-        data-separated={separated}
+        variant="lined"
+        className={className}
+        separated={separated}
         items={items.map(({ id, label, value }) => ({ id, label, children: value }))}
       />
     );
@@ -122,7 +193,7 @@ export const ArchiveCard = forwardRef<HTMLElement, ArchiveCardProps>(function Ar
       {...rest}
       ref={ref}
       as="article"
-      className={cn('au-archive-card', className)}
+      className={cn('pg-archive-card', className)}
       material={material}
       padding={size}
       data-size={size}
@@ -132,7 +203,7 @@ export const ArchiveCard = forwardRef<HTMLElement, ArchiveCardProps>(function Ar
       <ArchiveHeader
         {...{ archiveNo, title, subtitle, classification, date, stamp, headingLevel, size }}
       />
-      {summary != null && <div className="au-archive-card__summary">{summary}</div>}
+      {summary != null && <div className="pg-archive-card__summary">{summary}</div>}
       {!!metadata?.length && (
         <ArchiveMetadata items={metadata} size={size === 'sm' ? 'sm' : 'md'} />
       )}
@@ -166,9 +237,9 @@ export const ArchivePanel = forwardRef<HTMLElement, ArchivePanelProps>(function 
       {...rest}
       ref={ref}
       material={material}
-      className={cn('au-archive-panel', className)}
+      className={cn('pg-archive-panel', className)}
       header={
-        <div className="au-archive-header" data-size="lg">
+        <div className="pg-archive-header" data-size="lg">
           <Heading
             {...{
               archiveNo,

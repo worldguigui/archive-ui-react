@@ -1,3 +1,5 @@
+import { submission, SubmissionDemo } from './SubmissionDemo';
+import { StudioDemo, links, layouts, controls, views } from './StudioDemo';
 import { ArchiveDemo, archiveExamples } from './ArchiveDemo';
 import { CollectionDemo, commands, routes, dataViews } from './CollectionDemo';
 import { OverlayDemo, overlayExamples } from './OverlayDemo';
@@ -35,7 +37,17 @@ const specimens = [
 ];
 
 const groups = [
-  { label: '档案索引', title: 'M4 / 档案', entries: archiveExamples },
+  { label: '征稿设置', title: 'M5 / 复合表单', entries: links(submission) },
+  { label: '布局索引', title: '布局', entries: links(layouts) },
+  { label: '输入与选择', title: '输入与选择', entries: links(controls) },
+  { label: '展示和操作', title: '展示和操作', entries: links(views) },
+  {
+    label: '装饰与目录',
+    title: '装饰与目录',
+    entries: archiveExamples.filter(([slug]) =>
+      ['archive-stamp', 'archive-index', 'archive-cover', 'film-frame'].includes(slug),
+    ),
+  },
   { label: '浮层索引', title: 'M3 / 浮层', entries: overlayExamples },
   { label: '反馈索引', title: 'M3 / 菜单与反馈', entries: commands },
   { label: '导航索引', title: 'M3 / 导航', entries: routes },
@@ -120,6 +132,7 @@ export function ComponentsPage({
         </div>
       </div>
       <div className="pg-specimens__row pg-jump">
+        <a href="#components/container">内容工作台</a>
         <a href="#components/archive-header">档案合订本</a>
         <a href="#components/table">录音目录</a>
         <a href="#components/card">图像样张</a>
@@ -149,10 +162,12 @@ export function ComponentsPage({
           ))}
         </aside>
         <div className="pg-page pg-specimens__examples">
-          <ArchiveDemo study={study} art={showArt} active={active} />
+          <StudioDemo />
+          <SubmissionDemo />
           <OverlayDemo />
           <CollectionDemo study={study} art={showArt} />
           <FormDemo />
+          <ArchiveDemo study={study} art={showArt} active={active} />
           <Divider label="M1 · 基础组件" />
           <div className="pg-specimens__grid">
             <section id="components/typography" className="pg-example">

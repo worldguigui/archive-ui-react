@@ -29,4 +29,6 @@
 @import './components/feedback.css';
 @import './components/navigation.css';
 @import './components/data.css';
-@import './components/archive.css';
+@import './components/decoration.css';
+@import './components/common.css';
+@import './components/advanced.css';

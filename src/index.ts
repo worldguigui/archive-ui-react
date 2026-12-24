@@ -17,4 +17,7 @@ export { spacing, type SpacingTokens } from './foundations/tokens/spacing';
 export * from './components/form';
 export * from './components/feedback';
 export * from './components/navigation';
-export * from './components/archive';
+export * from './components/decoration';
+export * from './components/layout';
+export * from './components/controls';
+export * from './components/views';

@@ -75,6 +75,8 @@ export interface DescriptionItem {
 
 export interface DescriptionsProps extends Omit<HTMLAttributes<HTMLDListElement>, 'children'> {
   items: readonly DescriptionItem[];
+  variant?: 'default' | 'lined';
+  separated?: boolean;
   columns?: 1 | 2 | 3 | 4;
   layout?: 'horizontal' | 'vertical';
   bordered?: boolean;

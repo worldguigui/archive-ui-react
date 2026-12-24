@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { cn } from '../../foundations/utilities/cn';
 import { ImageSurface } from '../data-display/Image';
-import type { FilmFrameProps, ArchiveCoverProps } from './contracts';
+import type { FilmFrameProps, CoverProps } from './contracts';
 
 export const FilmFrame = forwardRef<HTMLDivElement, FilmFrameProps>(function FilmFrame(
   { size = 'md', frameNo, inset = true, children, className, ...rest },
@@ -40,11 +40,11 @@ function coverRatio(value: number | string) {
   const parts = String(value).split('/').map(Number);
   if (parts.length <= 2 && parts.every((n) => Number.isFinite(n) && n > 0))
     return parts[0] / (parts[1] ?? 1);
-  if (import.meta.env.DEV) console.warn('ArchiveCover 宽高比无效，回退到 4/3');
+  if (import.meta.env.DEV) console.warn('Cover 宽高比无效，回退到 4/3');
   return 4 / 3;
 }
 
-export const ArchiveCover = forwardRef<HTMLElement, ArchiveCoverProps>(function ArchiveCover(
+export const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
   {
     src,
     alt,
@@ -71,7 +71,7 @@ export const ArchiveCover = forwardRef<HTMLElement, ArchiveCoverProps>(function 
   const Heading = ('h' + headingLevel) as 'h3';
   const heading = title != null || subtitle != null;
   const surface = (
-    <div className="au-archive-cover__surface" data-overlay={overlay}>
+    <div className="au-cover__surface" data-overlay={overlay}>
       <ImageSurface
         key={src}
         {...{ src, alt, treatment, fit, loading, onLoad, onError }}
@@ -79,15 +79,15 @@ export const ArchiveCover = forwardRef<HTMLElement, ArchiveCoverProps>(function 
         fallback={fallback ?? (alt || '封面暂不可用')}
       />
       {(heading || label != null || stamp != null) && (
-        <div className="au-archive-cover__copy">
+        <div className="au-cover__copy">
           {(label != null || stamp != null) && (
-            <div className="au-archive-cover__marks">
+            <div className="au-cover__marks">
               {label != null && <span>{label}</span>}
               {stamp}
             </div>
           )}
           {heading && (
-            <div className="au-archive-cover__heading">
+            <div className="au-cover__heading">
               {title != null && <Heading>{title}</Heading>}
               {subtitle != null && <div>{subtitle}</div>}
             </div>
@@ -97,7 +97,7 @@ export const ArchiveCover = forwardRef<HTMLElement, ArchiveCoverProps>(function 
     </div>
   );
   return (
-    <figure {...rest} ref={ref} className={cn('au-archive-cover', className)}>
+    <figure {...rest} ref={ref} className={cn('au-cover', className)}>
       {frame === 'film' ? <FilmFrame>{surface}</FilmFrame> : surface}
       {caption != null && <figcaption>{caption}</figcaption>}
     </figure>

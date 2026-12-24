@@ -1,4 +1,4 @@
-# ArchiveCover
+# Cover
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
@@ -8,26 +8,26 @@
 档案封面：以图片为主体，叠加标题、副标题、说明、分类/印章与统一的可读性遮罩。它解决的是“封面需要叙事性排版，而普通图片只有 alt”的问题。
 
 - **使用场景**：档案卡封面、卷宗首页、展览海报位、影像档案。
-- **不适用**：普通内容图片（用 Image）；头像（用 Avatar）；纯文字标题（用 ArchiveHeader）；可点击灯箱（等待 ImagePreview）。
-- **区别**：ArchiveCover 是封面组合；Image 是图片；ArchiveCard 是记录卡。
+- **不适用**：普通内容图片（用 Image）；头像（用 Avatar）；纯文字标题（用 Typography）；可点击灯箱（等待 ImagePreview）。
+- **区别**：Cover 是封面组合；Image 是图片；Card 承载多种内容。
 
 ## 用法
 
 ```tsx
-<ArchiveCover
+<Cover
   src="/archive/letter.webp"
   alt="带有水渍的信件封面"
   title="雨夜来信"
   subtitle="私人通信 · 1972"
   label={<Tag tone="gold">机密</Tag>}
-  stamp={<ArchiveStamp label="已归档" rotate={-4} />}
+  stamp={<Stamp label="已归档" rotate={-4} />}
   treatment="archival"
   overlay="gradient"
   ratio="4/3"
   caption="信纸边缘有明显水渍与折痕。"
 />
 
-<ArchiveCover
+<Cover
   src="/archive/film.webp"
   alt="夜间街道的胶片影像"
   title="伦敦，1972"
@@ -35,7 +35,7 @@
   frame="film"
 />
 
-<ArchiveCover src={src} alt="档案封面" fallback={<Empty variant="compact" title="封面不可用" />} />
+<Cover src={src} alt="档案封面" fallback={<Empty variant="compact" title="封面不可用" />} />
 ```
 
 <details>
@@ -77,7 +77,7 @@
 import type { HTMLAttributes, ReactNode, SyntheticEvent } from 'react';
 import type { HeadingLevel } from '../api-conventions';
 
-export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'onLoad' | 'onError'> {
+export interface CoverProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'onLoad' | 'onError'> {
   src: string;
   alt: string;
   title?: ReactNode;
@@ -102,7 +102,7 @@ export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 
 ## 结构
 
-- 根 `<figure class="au-archive-cover">`。
+- 根 `<figure class="au-cover">`。
 - 媒体层：Image（内部）+ treatment 叠加；`frame="film"` 增加齿孔画框（装饰 span）。
 - treatment 默认 `none`；`archival` / `film` 由调用方显式选择，避免角色立绘/插画被强制处理。
 - 遮罩层：`overlay` 控制文字可读性；`gradient` 使用语义 overlay 渐变，`solid` 使用半透明色块。
@@ -132,8 +132,8 @@ export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 ## 组合与扩展
 
 - 作为 ArchiveCard 的 `cover`；也可独立用于展览位。
-- 印章：ArchiveStamp；标签：`Tag`。
-- 需要多图轮播/预览时另立组件，不向 ArchiveCover 添加状态。
+- 印章：Stamp；标签：`Tag`。
+- 需要多图轮播/预览时另立组件，不向 Cover 添加状态。
 - 需要不同画框时通过 `frame` 预设扩展，不开放任意装饰插槽。
 
 ## 无障碍

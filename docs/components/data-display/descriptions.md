@@ -1,5 +1,7 @@
 # Descriptions
 
+设置 `variant="lined"` 在字段下方显示结构线。通过 `separated={false}` 关闭线条，保留紧凑排版。原档案字段的 value 对应每一项的 children。
+
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
 > 状态：M3 已实现。[查看示例](http://localhost:5173/#components/descriptions)

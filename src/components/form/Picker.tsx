@@ -27,6 +27,7 @@ type Props = Omit<
   SelectProps,
   'options' | 'onValueChange' | 'placeholder' | 'defaultValue' | 'defaultOpen' | 'emptyText'
 > & {
+  header?: ReactNode;
   month?: string;
   kind: 'select' | 'date-picker';
   display: ReactNode;
@@ -40,6 +41,8 @@ type Props = Omit<
 };
 export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
   {
+    header,
+    multiple,
     month,
     kind,
     display,
@@ -88,7 +91,7 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
         padding: 8,
         apply({ availableHeight, rects, elements }) {
           Object.assign(elements.floating.style, {
-            maxHeight: Math.max(0, availableHeight) + 'px',
+            maxHeight: 'min(24rem, ' + Math.max(0, availableHeight) + 'px)',
             minWidth: list ? 'min(' + rects.reference.width + 'px, calc(100vw - 16px))' : '',
           });
         },
@@ -115,8 +118,9 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
       {...getFloatingProps()}
       className="au-picker__popup"
       data-nested={parent != null || undefined}
-      role={list ? 'listbox' : 'dialog'}
-      id={popupId}
+      role={header ? 'presentation' : list ? 'listbox' : 'dialog'}
+      aria-multiselectable={(!header && multiple) || undefined}
+      id={header ? undefined : popupId}
       aria-labelledby={
         month
           ? undefined
@@ -124,7 +128,19 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
       }
       aria-label={month ?? aria['aria-label']}
     >
-      {children}
+      {header}
+      {header ? (
+        <div
+          role="listbox"
+          id={popupId}
+          aria-label={aria['aria-label'] ?? '选项'}
+          aria-multiselectable={multiple}
+        >
+          {children}
+        </div>
+      ) : (
+        children
+      )}
     </div>
   );
   return (

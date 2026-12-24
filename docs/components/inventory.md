@@ -2,10 +2,18 @@
 
 [组件手册](README.md) · [文档导航](../README.md)
 
-> M1 至 M4 已实现，54 个公开条目均可在图录中查看。
-> 原始任务书 56 个候选；Q6 新增 `RadioGroup` 后共 **57 个条目**：
-> **54 个公开条目** + **3 个不公开条目**（ArchiveLabel 合并、ImageLayer/PaperSheet 内部化）。
-> `FilmFrame` 可独立使用，也可通过 ArchiveCover 的 frame 属性启用。
+> 当前共 83 个公开条目。原来的档案业务组件保留为页面示例。见[迁移指南](common.md)。
+
+## [M5 · 复合表单](advanced.md)（6）
+
+DateRangePicker、DateTimePicker、TreeSelect、Transfer、Rate、InputGroup
+
+## 通用扩展（27）
+
+- 布局（8）　Container、Flex、Space、Grid、Row、Col、Scrollbar、Splitter
+- 输入与选择（8）　Form、AutoComplete、Upload、TimePicker、ColorPicker、Cascader、Segmented、Calendar
+- 展示与导航（7）　Link、Icon、Anchor、BackTop、Carousel、Collapse、Drawer
+- 反馈（4）　Loading、Notification、Result、Popconfirm
 
 ## M1 · 基础组件（10）
 
@@ -78,20 +86,20 @@
 | Statistic | Composite | 已实现 | 单值指标 + 格式化/趋势 | [statistic.md](./data-display/statistic.md) |
 | Tree | Composite | 已实现 | 层级展开/单选 | [tree.md](./data-display/tree.md) |
 
-## M4 · 档案特色（11）
+## 装饰与目录（4 个公开组件，另列页面示例与内部实现）
 
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
-| ArchiveCard | Archive | 已实现 | 固定档案字段的记录卡 | [archive-card.md](./archive/archive-card.md) |
-| ArchivePanel | Archive | 已实现 | 卷宗/章节容器 | [archive-panel.md](./archive/archive-panel.md) |
-| ArchiveHeader | Archive | 已实现 | 可复用档案头部 | [archive-header.md](./archive/archive-header.md) |
-| ArchiveMetadata | Archive | 已实现（Q10） | 独立档案字段键值组件；内部可复用 Descriptions | [archive-metadata.md](./archive/archive-metadata.md) |
-| ArchiveStamp | Archive | 已实现 | 状态印章 | [archive-stamp.md](./archive/archive-stamp.md) |
+| ArchiveCard | 页面示例 | 不导出 | 固定档案字段的记录卡 | [archive-card.md](./archive/archive-card.md) |
+| ArchivePanel | 页面示例 | 不导出 | 卷宗/章节容器 | [archive-panel.md](./archive/archive-panel.md) |
+| ArchiveHeader | 页面示例 | 不导出 | 可复用档案头部 | [archive-header.md](./archive/archive-header.md) |
+| ArchiveMetadata | 页面示例 | 不导出 | 独立档案字段键值组件；内部可复用 Descriptions | [archive-metadata.md](./archive/archive-metadata.md) |
+| Stamp | 装饰与目录 | 已实现 | 状态印章 | [archive-stamp.md](./archive/archive-stamp.md) |
 | ArchiveLabel | Archive | **不公开：并入 Tag** | 能力由 `Tag variant="archive"` 承载 | [archive-label.md](./archive/archive-label.md) |
-| ArchiveCover | Archive | 已实现 | 封面图 + 标题/印章/遮罩 | [archive-cover.md](./archive/archive-cover.md) |
-| ArchiveIndex | Archive | 已实现 | 编目索引/目录 | [archive-index.md](./archive/archive-index.md) |
+| Cover | 装饰与目录 | 已实现 | 封面图 + 标题/印章/遮罩 | [archive-cover.md](./archive/archive-cover.md) |
+| TableOfContents | 装饰与目录 | 已实现 | 编目索引/目录 | [archive-index.md](./archive/archive-index.md) |
 | ImageLayer | Archive（视觉能力） | **不公开：内部** | 图片处理叠加层 | [image-layer.md](./archive/image-layer.md) |
-| FilmFrame | Archive | 已实现 | 胶片齿孔画框 + children 布局 | [film-frame.md](./archive/film-frame.md) |
+| FilmFrame | 装饰与目录 | 已实现 | 胶片齿孔画框 + children 布局 | [film-frame.md](./archive/film-frame.md) |
 | PaperSheet | Archive（视觉能力） | **不公开：内部** | paper 纸张表面预设 | [paper-sheet.md](./archive/paper-sheet.md) |
 
 ## 统计
@@ -100,9 +108,10 @@
 | --- | --- |
 | 原始候选 | 56 |
 | Q6 新增 | 1（RadioGroup） |
-| 文档条目总数 | 57 |
-| 公开条目 | 54（含 FilmFrame） |
-| 不公开条目 | 3（ArchiveLabel 合并；ImageLayer、PaperSheet 内部化） |
+| M1–M4 原始文档条目 | 57 |
+| 公开条目 | 83（基础 10、表单 11、反馈导航与数据 25、装饰与目录 4、通用扩展 27、M5 共 6） |
+| 仅页面示例 | 4 |
+| 合并或内部 | 3（ArchiveLabel 合并；ImageLayer、PaperSheet 内部化） |
 
 > `ToastProvider` + `useToast` 是 Toast 的公开入口，不额外计为两个组件条目。`RadioGroupItem` 替代原候选 `Radio`，`RadioGroup` 为 Q6 新增。
 

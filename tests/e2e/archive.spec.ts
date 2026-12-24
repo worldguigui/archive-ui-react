@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
 });
 test('合订本内容跟随参考画稿，画框与成像独立', async ({ page }) => {
   const archive = page.getByRole('region', { name: '档案组件' });
-  const cover = archive.locator('.au-archive-cover');
+  const cover = archive.locator('.au-cover');
   const image = cover.getByRole('img');
   await image.scrollIntoViewIfNeeded();
   await expect
@@ -45,23 +45,23 @@ test('小屏下两个主题的标题、印章、图像和长编号均不横向�
   const archive = page.locator('.pg-archive');
   await archive.getByRole('button', { name: '封面胶片框' }).click();
   await archive
-    .locator('.au-archive-header__number')
+    .locator('.pg-archive-header__number')
     .first()
     .evaluate((el) => (el.textContent = 'AR'.repeat(60)));
   for (const study of ['盐湖来风', '夜班电台']) {
     await page.getByRole('button', { name: study }).click();
-    await expect(archive.locator('.au-archive-stamp').first()).toBeVisible();
+    await expect(archive.locator('.au-stamp').first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     expect(await archive.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
 });
-test('统一图录覆盖全部 54 个公开组件条目，不重复、不漏链', async ({ page }) => {
+test('统一图录覆盖全部 83 个公开组件条目，不重复、不漏链', async ({ page }) => {
   const links = page.locator('.pg-index a');
-  await expect(links).toHaveCount(54);
+  await expect(links).toHaveCount(83);
   const ids = await links.evaluateAll((els) =>
     els.map((el) => (el as HTMLAnchorElement).hash.slice(1)),
   );
-  expect(new Set(ids).size).toBe(54);
+  expect(new Set(ids).size).toBe(83);
   expect(
     await page.evaluate(
       (keys) => keys.filter((key) => document.querySelectorAll('[id="' + key + '"]').length !== 1),

@@ -1,16 +1,13 @@
-import { createRef } from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
-import { it, expect, vi } from 'vitest';
 import {
   ArchiveHeader,
   ArchiveCard,
-  ArchiveCover,
-  ArchivePanel,
-  ArchiveStamp,
-  ArchiveIndex,
   ArchiveMetadata,
-  FilmFrame,
-} from '../../src';
+  ArchivePanel,
+} from '../../playground/src/pages/ArchiveRecords';
+import { createRef } from 'react';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { it, expect, vi } from 'vitest';
+import { Cover, Stamp, TableOfContents, FilmFrame } from '../../src';
 it('档案题头把编号、日期、标题和操作交给语义化元素', () => {
   const ref = createRef<HTMLElement>();
   const onClick = vi.fn();
@@ -75,8 +72,8 @@ it('印章钳制角度，仅装饰性印章对读屏隐藏', () => {
   try {
     render(
       <>
-        <ArchiveStamp label="作废" date="12.31" rotate={-30} variant="block" tone="danger" />
-        <ArchiveStamp label="副本" decorative />
+        <Stamp label="作废" date="12.31" rotate={-30} variant="block" tone="danger" />
+        <Stamp label="副本" decorative />
       </>,
     );
     const stamp = screen.getByText('作废').parentElement!;
@@ -91,7 +88,7 @@ it('印章钳制角度，仅装饰性印章对读屏隐藏', () => {
 });
 it('索引按标题命名，只有带地址的项可导航', () => {
   render(
-    <ArchiveIndex
+    <TableOfContents
       title="总目"
       variant="numbered"
       entries={[
@@ -116,7 +113,7 @@ it('封面复用图片处理，失败回退、更换图源和加载事件', () =
     onLoad: load,
     onError: error,
   };
-  const view = render(<ArchiveCover {...props} src="a.png" treatment="film" frame="film" />);
+  const view = render(<Cover {...props} src="a.png" treatment="film" frame="film" />);
   const img = screen.getByRole('img');
   expect(img).toHaveAttribute('loading', 'lazy');
   expect(img.parentElement).toHaveAttribute('data-treatment', 'film');
@@ -126,7 +123,7 @@ it('封面复用图片处理，失败回退、更换图源和加载事件', () =
   fireEvent.error(img);
   expect(error).toHaveBeenCalledOnce();
   expect(screen.getByText('图片缺失')).toBeVisible();
-  view.rerender(<ArchiveCover {...props} src="b.png" />);
+  view.rerender(<Cover {...props} src="b.png" />);
   fireEvent.load(screen.getByRole('img'));
   expect(load).toHaveBeenCalledOnce();
   expect(screen.getByRole('img').parentElement).toHaveAttribute('data-treatment', 'none');

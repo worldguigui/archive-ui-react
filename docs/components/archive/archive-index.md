@@ -1,4 +1,4 @@
-# ArchiveIndex
+# TableOfContents
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
@@ -8,12 +8,12 @@
 
 - **使用场景**：卷宗目录、档案分类索引、章节导航、展览图录。
 - **不适用**：数据表格（用 Table）；普通链接列表（用 List）；时间序列（用 Timeline）；步骤流程（用 Steps）。
-- **区别**：ArchiveIndex 是静态目录/索引；List 无编号/定位语义；Table 是二维数据。
+- **区别**：TableOfContents 是静态目录/索引；List 无编号/定位语义；Table 是二维数据。
 
 ## 用法
 
 ```tsx
-<ArchiveIndex
+<TableOfContents
   title="卷宗目录"
   entries={[
     { id: 'a', number: '01', label: '来源说明', href: '#origin' },
@@ -38,7 +38,7 @@
 
 | 属性 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `entries` | `ArchiveIndexEntry[]` | **必填** | 索引条目 |
+| `entries` | `TableOfContentsEntry[]` | **必填** | 索引条目 |
 | `title` | `ReactNode` | — | 索引标题 |
 | `variant` | `'plain' \| 'dotted' \| 'numbered'` | `'dotted'` | 引导线/编号样式 |
 | `size` | `'sm' \| 'md'` | `'md'` | 尺寸/间距 |
@@ -52,7 +52,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { HeadingLevel } from '../api-conventions';
 
-export interface ArchiveIndexEntry {
+export interface TableOfContentsEntry {
   id: string;
   label: ReactNode;
   number?: string;      // 编号，如 “01” / “A-12”
@@ -62,8 +62,8 @@ export interface ArchiveIndexEntry {
   active?: boolean;
 }
 
-export interface ArchiveIndexProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'title'> {
-  entries: readonly ArchiveIndexEntry[];
+export interface TableOfContentsProps extends Omit<HTMLAttributes<HTMLElement>, 'children' | 'title'> {
+  entries: readonly TableOfContentsEntry[];
   title?: ReactNode;
   variant?: 'plain' | 'dotted' | 'numbered';
   size?: 'sm' | 'md';
@@ -75,7 +75,7 @@ export interface ArchiveIndexProps extends Omit<HTMLAttributes<HTMLElement>, 'ch
 
 ## 结构
 
-- 根 `<nav class="au-archive-index">`；有 title 时 `aria-labelledby` 指向标题，否则需 `aria-label`（开发环境警告）。
+- 根 `<nav class="au-table-of-contents">`；有 title 时 `aria-labelledby` 指向标题，否则需 `aria-label`（开发环境警告）。
 - 标题渲染为 `h{headingLevel}`。
 - 条目 `<ol>`；每项 `<li>`。
 - 条目布局：number（numeric，可选） + label + 引导线（CSS） + locator（numeric）。
@@ -104,8 +104,8 @@ export interface ArchiveIndexProps extends Omit<HTMLAttributes<HTMLElement>, 'ch
 ## 组合与扩展
 
 - 可作为 ArchivePanel 的 children 或侧栏内容；不提供 `index` prop 强制布局。
-- 需要折叠分组时，用 Accordion + 多个 ArchiveIndex。
-- 需要二维数据时用 Table；不要给 ArchiveIndex 增加排序/筛选。
+- 需要折叠分组时，用 Accordion + 多个 TableOfContents。
+- 需要二维数据时用 Table；不要给 TableOfContents 增加排序/筛选。
 - 需要页码跳转时，href 使用锚点（如 `#page-12`）；组件不处理滚动。
 
 ## 无障碍
@@ -127,7 +127,7 @@ export interface ArchiveIndexProps extends Omit<HTMLAttributes<HTMLElement>, 'ch
 - 超长 label：换行；引导线不挤占文字。
 - 无 number/locator：只显示 label，布局仍对齐。
 - active 项无 href：允许；但导航语义缺失，建议提供链接。
-- 多个 ArchiveIndex：各自需要名称；避免 page 级重复 landmark。
+- 多个 TableOfContents：各自需要名称；避免 page 级重复 landmark。
 - 索引与标题重复：不要在 Panel 标题和索引标题重复同一文案。
 
 </details>

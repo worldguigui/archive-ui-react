@@ -1,4 +1,5 @@
-import { forwardRef, useId, useState } from 'react';
+import { Select } from './Select';
+import { forwardRef, useId, useCallback, useRef, useState, type Ref } from 'react';
 import { Picker } from './Picker';
 import { useValue } from './state';
 import type { DatePickerProps } from './types';
@@ -35,26 +36,26 @@ function jump(d: Date, n: number) {
 function focusDay(day: HTMLButtonElement | null) {
   day?.focus({ preventScroll: true });
 }
-export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(function DatePicker(
-  {
-    value,
-    defaultValue = null,
-    onValueChange,
-    open,
-    defaultOpen = false,
-    onOpenChange,
-    locale = 'zh-CN',
-    weekStartsOn = 1,
-    labels,
-    clearLabel = labels?.clear ?? '清除日期',
-    placeholder = '选择日期',
-    min,
-    max,
-    disabledDate,
-    ...props
-  },
-  ref,
-) {
+function DateView({
+  inline,
+  buttonRef: ref,
+  value,
+  defaultValue = null,
+  onValueChange,
+  open,
+  defaultOpen = false,
+  onOpenChange,
+  locale = 'zh-CN',
+  weekStartsOn = 1,
+  labels,
+  clearLabel = labels?.clear ?? '清除日期',
+  placeholder = '选择日期',
+  min,
+  max,
+  disabledDate,
+  ...props
+}: DatePickerProps & { inline?: boolean; buttonRef?: Ref<HTMLButtonElement> }) {
+  const touched = useRef(false);
   const [raw, set] = useValue(value, defaultValue, onValueChange);
   const [show, toggle] = useValue(open, defaultOpen, onOpenChange);
   const selected = parse(raw);
@@ -69,6 +70,11 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   }
   const initial = selected ?? (start && start > today ? start : end && end < today ? end : today);
   const [cursor, move] = useState(initial);
+  const [previousValue, remember] = useState(raw);
+  if (inline && previousValue !== raw) {
+    remember(raw);
+    if (selected && key(selected) !== key(cursor)) move(selected);
+  }
 
   const id = useId();
   const month = cursor.toLocaleDateString(locale, { year: 'numeric', month: 'long' });
@@ -85,8 +91,104 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     );
 
   function navigate(d: Date) {
+    touched.current = key(cursor) !== key(d);
     if (d.getFullYear() > 0 && d.getFullYear() < 10000) move(d);
   }
+  const dayRef = useCallback(
+    (node: HTMLButtonElement | null) => {
+      if (!inline || touched.current) {
+        focusDay(node);
+        if (node) touched.current = false;
+      }
+    },
+    [inline],
+  );
+  const calendar = (
+    <div className="au-date-picker__calendar">
+      <div className="au-date-picker__header">
+        <button
+          type="button"
+          aria-label={labels?.previousMonth ?? '上个月'}
+          onClick={() => navigate(jump(cursor, -1))}
+        >
+          ‹
+        </button>
+        <span aria-live="polite">{month}</span>
+        <button
+          type="button"
+          aria-label={labels?.nextMonth ?? '下个月'}
+          onClick={() => navigate(jump(cursor, 1))}
+        >
+          ›
+        </button>
+      </div>
+      {reversed && <div role="alert">最早日期晚于最晚日期</div>}
+      <div
+        role="grid"
+        aria-label={month}
+        onKeyDown={(e) => {
+          const delta: Record<string, number> = {
+            ArrowUp: -7,
+            ArrowDown: 7,
+            ArrowLeft: -1,
+            ArrowRight: 1,
+            Home: -offset(cursor),
+            End: 6 - offset(cursor),
+          };
+          if (e.key in delta) {
+            e.preventDefault();
+            navigate(add(cursor, delta[e.key]));
+          }
+          if (e.key === 'PageUp' || e.key === 'PageDown') {
+            e.preventDefault();
+            navigate(jump(cursor, (e.key === 'PageUp' ? -1 : 1) * (e.shiftKey ? 12 : 1)));
+          }
+        }}
+      >
+        <div role="row">
+          {Array.from({ length: 7 }, (_, i) => (
+            <span key={i} role="columnheader">
+              {add(base, i).toLocaleDateString(locale, { weekday: 'short' })}
+            </span>
+          ))}
+        </div>
+        {Array.from({ length: 6 }, (_, row) => (
+          <div key={row} role="row">
+            {Array.from({ length: 7 }, (_, col) => {
+              const d = add(base, 7 * row + col);
+              const s = key(d),
+                active = key(cursor) === s,
+                off = blocked(d);
+              return (
+                <button
+                  key={col}
+                  type="button"
+                  role="gridcell"
+                  aria-label={s}
+                  aria-current={key(today) === s ? 'date' : undefined}
+                  aria-disabled={off}
+                  aria-selected={raw === s}
+                  data-outside={d.getMonth() !== cursor.getMonth()}
+                  ref={active ? dayRef : null}
+                  tabIndex={active ? 0 : -1}
+                  onClick={() => {
+                    if (!off) {
+                      if (inline) navigate(d);
+                      set(s);
+                      toggle(false);
+                    }
+                  }}
+                >
+                  {d.getDate()}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+  if (inline) return calendar;
   return (
     <Picker
       {...props}
@@ -104,88 +206,71 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
       clearLabel={clearLabel}
       onClear={() => set(null)}
     >
-      <div className="au-date-picker__calendar">
-        <div className="au-date-picker__header">
-          <button
-            type="button"
-            aria-label={labels?.previousMonth ?? '上个月'}
-            onClick={() => navigate(jump(cursor, -1))}
-          >
-            ‹
-          </button>
-          <span aria-live="polite">{month}</span>
-          <button
-            type="button"
-            aria-label={labels?.nextMonth ?? '下个月'}
-            onClick={() => navigate(jump(cursor, 1))}
-          >
-            ›
-          </button>
-        </div>
-        {reversed && <div role="alert">最早日期晚于最晚日期</div>}
-        <div
-          role="grid"
-          aria-label={month}
-          onKeyDown={(e) => {
-            const delta: Record<string, number> = {
-              ArrowUp: -7,
-              ArrowDown: 7,
-              ArrowLeft: -1,
-              ArrowRight: 1,
-              Home: -offset(cursor),
-              End: 6 - offset(cursor),
-            };
-            if (e.key in delta) {
-              e.preventDefault();
-              navigate(add(cursor, delta[e.key]));
-            }
-            if (e.key === 'PageUp' || e.key === 'PageDown') {
-              e.preventDefault();
-              navigate(jump(cursor, (e.key === 'PageUp' ? -1 : 1) * (e.shiftKey ? 12 : 1)));
-            }
-          }}
-        >
-          <div role="row">
-            {Array.from({ length: 7 }, (_, i) => (
-              <span key={i} role="columnheader">
-                {add(base, i).toLocaleDateString(locale, { weekday: 'short' })}
-              </span>
-            ))}
-          </div>
-          {Array.from({ length: 6 }, (_, row) => (
-            <div key={row} role="row">
-              {Array.from({ length: 7 }, (_, col) => {
-                const d = add(base, 7 * row + col);
-                const s = key(d),
-                  active = key(cursor) === s,
-                  off = blocked(d);
-                return (
-                  <button
-                    key={col}
-                    type="button"
-                    role="gridcell"
-                    aria-label={s}
-                    aria-current={key(today) === s ? 'date' : undefined}
-                    aria-disabled={off}
-                    aria-selected={raw === s}
-                    data-outside={d.getMonth() !== cursor.getMonth()}
-                    ref={active ? focusDay : null}
-                    tabIndex={active ? 0 : -1}
-                    onClick={() => {
-                      if (!off) {
-                        set(s);
-                        toggle(false);
-                      }
-                    }}
-                  >
-                    {d.getDate()}
-                  </button>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </div>
+      {calendar}
     </Picker>
+  );
+}
+
+export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(function DatePicker(
+  { mode = 'date', ...props },
+  ref,
+) {
+  if (mode !== 'date') {
+    const { min, max, disabledDate, weekStartsOn: week, locale, labels, ...rest } = props;
+    void week;
+    void labels;
+    const year =
+      Number((props.value || props.defaultValue)?.slice(0, 4)) || new Date().getFullYear();
+    const first = min
+      ? +min.slice(0, 4)
+      : Math.max(1, Math.min(year, max ? +max.slice(0, 4) : year) - 100);
+    const last = max ? +max.slice(0, 4) : Math.min(9999, Math.max(first, year) + 20);
+    const options = [];
+    for (let y = first; y <= last; y++) {
+      const group = String(y).padStart(4, '0');
+      for (let m = 1; m <= (mode === 'month' ? 12 : 1); m++) {
+        const v = mode === 'year' ? group : group + '-' + String(m).padStart(2, '0');
+        if ((min && v < min.slice(0, v.length)) || (max && v > max.slice(0, v.length))) continue;
+        options.push({
+          value: v,
+          label: v,
+          group: mode === 'year' ? undefined : group,
+          disabled: disabledDate?.(v),
+        });
+      }
+    }
+    return <Select {...rest} lang={locale} searchable ref={ref} options={options} />;
+  }
+  return <DateView {...props} buttonRef={ref} />;
+});
+export type CalendarProps = Pick<
+  DatePickerProps,
+  | 'value'
+  | 'defaultValue'
+  | 'onValueChange'
+  | 'min'
+  | 'max'
+  | 'disabledDate'
+  | 'weekStartsOn'
+  | 'labels'
+  | 'locale'
+  | 'className'
+  | 'id'
+  | 'aria-label'
+>;
+export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calendar(
+  { className, id, 'aria-label': label, ...props },
+  ref,
+) {
+  return (
+    <div
+      ref={ref}
+      role="group"
+      aria-label={label ?? '日历'}
+      id={id}
+      className={['au-calendar', className].filter(Boolean).join(' ')}
+    >
+      <DateView {...props} inline />
+    </div>
   );
 });

@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-metadata) Q10 已确认：保留独立公开语义组件。
+> 仅供 Playground 使用，不从组件包导出。[通用组件迁移](../common.md) · [查看示例](http://localhost:5173/#components/archive-metadata) Q10 已确认：保留独立公开语义组件。
 > M4 档案特色组件。内部可复用 Descriptions 布局，但 API 与档案语义独立。
 
 以档案字段的视觉语言展示“标签—值”对：编号使用等宽、字段用细线分隔、密级/来源等元数据保持紧凑。它解决的是“档案详情需要一致的元数据排版”的问题。
@@ -97,7 +97,7 @@ export interface ArchiveMetadataProps extends Omit<HTMLAttributes<HTMLDListEleme
 ## 组合与扩展
 
 - 在 ArchiveCard 中通过 `metadata` 数组内部渲染。
-- 在 ArchivePanel 中可直接使用，与 ArchiveIndex/Descriptions 组合。
+- 在 ArchivePanel 中可直接使用，与 TableOfContents/Descriptions 组合。
 - 需要 span/分组/边框等 Descriptions 能力时，使用 Descriptions 并接受通用视觉。
 - 不添加 `span`：若需要跨列，使用 Descriptions 或外层布局；避免两个近似组件 API 分叉。
 
