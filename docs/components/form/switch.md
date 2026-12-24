@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M2 表单组件。
+> 状态：M2 已实现。 [查看示例](http://localhost:5173/#components/switch)
 
 表示一个即时生效的开/关状态。它与 Checkbox 的差别不是视觉，而是语义：Switch 通常立即应用设置，不等待表单提交。
 

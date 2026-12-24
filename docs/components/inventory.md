@@ -2,7 +2,7 @@
 
 [组件手册](README.md) · [文档导航](../README.md)
 
-> M1 已实现。M2–M4 为设计范围，Panel 另有验证版。
+> M1 与 M2 已实现。M3–M4 为设计范围，Panel 另有验证版。
 > 原始任务书 56 个候选；Q6 新增 `RadioGroup` 后共 **57 个条目**：
 > **54 个公开或候选** + **3 个不公开条目**（ArchiveLabel 合并、ImageLayer/PaperSheet 内部化）。
 > `FilmFrame` 为公开候选，最终视觉待确认。
@@ -26,17 +26,17 @@
 
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
-| Input | Primitive | 公开草案 | 原生单行文本输入 + `prefix/suffix` | [input.md](./form/input.md) |
-| Textarea | Primitive | 公开草案 | 原生多行文本输入 | [textarea.md](./form/textarea.md) |
-| Checkbox | Primitive | 公开草案 | 布尔多选 + 半选 | [checkbox.md](./form/checkbox.md) |
-| RadioGroup | Composite | 公开草案（Q6 新增） | 管理单选 name/value/键盘/状态 | [radio.md](./form/radio.md) |
-| RadioGroupItem | Primitive | 公开草案（替代旧 Radio） | 组内互斥选项 | [radio.md](./form/radio.md) |
-| Switch | Primitive | 公开草案 | 即时生效的开/关状态 | [switch.md](./form/switch.md) |
-| Select | Composite | 公开草案 | 自定义外观的单选 listbox + 隐藏 input | [select.md](./form/select.md) |
-| NumberInput | Primitive | 公开草案 | 数值输入/步进/边界 + `prefix/suffix` | [number-input.md](./form/number-input.md) |
-| Slider | Primitive | 公开草案 | 单值范围选择 | [slider.md](./form/slider.md) |
-| DatePicker | Composite | 公开草案 | 本地日历日期选择（`YYYY-MM-DD`） | [date-picker.md](./form/date-picker.md) |
-| FormField | Composite | 公开草案 | `FormField.Label/Control/Description/Error` 关联 | [form-field.md](./form/form-field.md) |
+| Input | Primitive | 已实现 | 原生单行文本输入 + `prefix/suffix` | [input.md](./form/input.md) |
+| Textarea | Primitive | 已实现 | 原生多行文本输入 | [textarea.md](./form/textarea.md) |
+| Checkbox | Primitive | 已实现 | 布尔多选 + 半选 | [checkbox.md](./form/checkbox.md) |
+| RadioGroup | Composite | 已实现（Q6 新增） | 管理单选 name/value/键盘/状态 | [radio.md](./form/radio.md) |
+| RadioGroupItem | Primitive | 已实现（替代旧 Radio） | 组内互斥选项 | [radio.md](./form/radio.md) |
+| Switch | Primitive | 已实现 | 即时生效的开/关状态 | [switch.md](./form/switch.md) |
+| Select | Composite | 已实现 | 自定义外观的单选 listbox + 隐藏 input | [select.md](./form/select.md) |
+| NumberInput | Primitive | 已实现 | 数值输入/步进/边界 + `prefix/suffix` | [number-input.md](./form/number-input.md) |
+| Slider | Primitive | 已实现 | 单值范围选择 | [slider.md](./form/slider.md) |
+| DatePicker | Composite | 已实现 | 本地日历日期选择（`YYYY-MM-DD`） | [date-picker.md](./form/date-picker.md) |
+| FormField | Composite | 已实现 | `FormField.Label/Control/Description/Error` 关联 | [form-field.md](./form/form-field.md) |
 
 ## M3 · 反馈与浮层（9）
 

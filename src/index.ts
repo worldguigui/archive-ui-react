@@ -13,3 +13,4 @@ export type {
 export { semanticDark, semanticLight, type SemanticColors } from './foundations/tokens/colors';
 export { typography, type TypographyTokens } from './foundations/tokens/typography';
 export { spacing, type SpacingTokens } from './foundations/tokens/spacing';
+export * from './components/form';

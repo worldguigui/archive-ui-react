@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M2 表单组件。
+> 状态：M2 已实现。 [查看示例](http://localhost:5173/#components/textarea)
 
 多行文本输入。它与 Input 共享尺寸、错误、禁用与原生受控语义，但允许换行与垂直调整大小。
 

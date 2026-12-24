@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M2 表单组件。
+> 状态：M2 已实现。 [查看示例](http://localhost:5173/#components/checkbox)
 
 布尔多选控件，支持受控/非受控、半选（indeterminate）与内联标签。它解决的是“从多个独立选项中选择任意个”的问题。
 

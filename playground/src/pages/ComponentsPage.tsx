@@ -14,6 +14,7 @@ import {
 } from 'archive-ui-react';
 import { studies, studyKeys, type Study } from './studies';
 import { applyTheme } from './theme';
+import { FormDemo, formExamples } from './FormDemo';
 import './components-page.css';
 
 const specimens = [
@@ -74,7 +75,7 @@ export function ComponentsPage({
             ARCHIVE UI / COMPONENTS
           </Typography>
           <Typography as="h1" variant="display">
-            基础组件图录
+            组件图录
           </Typography>
           <Typography as="p" variant="title" italic tone="gold">
             {scene.english}
@@ -105,23 +106,47 @@ export function ComponentsPage({
           </Button>
         </div>
       </div>
+      <div className="pg-specimens__row pg-jump">
+        <a href="#components/form-field">表单演示</a>
+        <a href="#components/typography">基础组件</a>
+        <a href="#components/panel">材质对照</a>
+      </div>
       <div className="pg-specimens__layout">
-        <nav className="pg-index" aria-label="组件索引">
-          <Typography variant="label" tone="secondary">
-            目录 / INDEX
-          </Typography>
-          {specimens.map(([slug, name], i) => (
-            <a
-              key={slug}
-              href={'#components/' + slug}
-              aria-current={active === slug ? 'location' : undefined}
-            >
-              <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              {name}
-            </a>
-          ))}
-        </nav>
+        <aside className="pg-catalogue-index">
+          <nav className="pg-index" aria-label="表单索引">
+            <Typography variant="label" tone="secondary">
+              M2 / 表单
+            </Typography>
+            {formExamples.map(([slug, name], i) => (
+              <a
+                key={slug}
+                href={'#components/' + slug}
+                aria-current={active === slug ? 'location' : undefined}
+              >
+                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                {name}
+              </a>
+            ))}
+          </nav>
+          <nav className="pg-index" aria-label="组件索引">
+            <Typography variant="label" tone="secondary">
+              M1 / 基础
+            </Typography>
+            {specimens.map(([slug, name], i) => (
+              <a
+                key={slug}
+                href={'#components/' + slug}
+                aria-current={active === slug ? 'location' : undefined}
+              >
+                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                {name}
+              </a>
+            ))}
+          </nav>
+        </aside>
         <div className="pg-page pg-specimens__examples">
+          <FormDemo />
+          <Divider label="M1 · 基础组件" />
           <div className="pg-specimens__grid">
             <section id="components/typography" className="pg-example">
               <Typography variant="title" as="h2" italic tone="secondary">
@@ -350,8 +375,8 @@ export function ComponentsPage({
             <Panel title="纸面材质" material="paper" corners>
               <p>短纤维在侧光中显出纹路。明暗样张与纹理强度可在 Materials 页查看。</p>
             </Panel>
-            <Panel>
-              <p>无标题的纯内容面板。</p>
+            <Panel material="film">
+              <p>胶片 · 乳剂亮度图与镜头暗角</p>
             </Panel>
           </div>
         </div>

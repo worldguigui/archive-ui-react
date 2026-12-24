@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：草案（阶段一）· Q11 已确认：采用点号复合组件。
+> 状态：M2 已实现· Q11 已确认：采用点号复合组件。 [查看示例](http://localhost:5173/#components/form-field)
 > M2 表单组件（组合型）。
 
 把标签、描述、错误与单个表单控件组织成一个可访问的整体，并自动建立 ID / ARIA 关联。它解决的是“每个表单控件都手写 id、aria-describedby、aria-invalid”的重复与遗漏。

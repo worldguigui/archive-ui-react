@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：草案（阶段一）· Q6 已确认：新增 `RadioGroup` 与 `RadioGroupItem`，独立 `Radio` 不再公开。
+> 状态：M2 已实现· Q6 已确认：新增 `RadioGroup` 与 `RadioGroupItem`，独立 `Radio` 不再公开。 [查看示例](http://localhost:5173/#components/radio)
 > M2 表单组件。
 
 RadioGroup 管理一组互斥选项的 `name`、当前值、禁用、尺寸与错误状态；RadioGroupItem 表示其中一个选项。它解决的是“多个选项中必须且只能选一个”的问题。

@@ -136,12 +136,12 @@ body {
 
 .pg-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 20px;
 }
 
 .pg-grid--editor {
-  grid-template-columns: minmax(280px, 1fr) 2fr;
+  grid-template-columns: minmax(min(100%, 280px), 1fr) 2fr;
   align-items: start;
 }
 
@@ -263,6 +263,15 @@ body {
   }
 }
 
+@media (max-width: 760px) {
+  .pg-grid--editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-preview {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
 .pg-editor {
   display: flex;
   flex-direction: column;
@@ -359,7 +368,7 @@ code {
 /* 一、资产目录 */
 .pg-lab__assets {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: 16px;
 }
 
@@ -401,7 +410,7 @@ code {
 /* 二、槽位解构：Panel 组件与裸元素复刻并排 */
 .pg-lab__anatomy {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 20px;
   align-items: stretch;
 }
@@ -445,7 +454,7 @@ code {
 /* 三、图层堆叠沙盘 */
 .pg-lab__sandbox {
   display: grid;
-  grid-template-columns: minmax(320px, 1.2fr) minmax(280px, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 20px;
   align-items: start;
 }
@@ -469,7 +478,7 @@ code {
 
 .pg-lab__layer-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 12px;
 }
 
@@ -542,7 +551,7 @@ code {
 /* 五、材质样品区 */
 .pg-lab__specimens {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 20px;
 }
 
@@ -721,7 +730,7 @@ code {
  */
 .pg-frame-gallery {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 16px;
 }
 

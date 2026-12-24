@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { Panel } from 'archive-ui-react';
+import { Panel, Input, Switch, Button } from 'archive-ui-react';
 import paperGrain from '../../../src/assets/textures/paper-grain.svg';
 import filmEmulsion from '../../../src/assets/textures/film-emulsion.webp';
 
@@ -484,9 +484,22 @@ export function RenderLabPage() {
       <section className="pg-lab">
         <h3 className="pg-subheading">六、跨组件复用检查</h3>
         <p className="pg-note">
-          验收同一贴图跨组件复用（Panel / Card / Dialog 同光照贴图对照）。 Card、Dialog
-          组件落地后启用本区。
+          保持内容、排版与光照一致，比较三种底材上输入框的焦点边缘、开关位置和按钮文字。Card 与
+          Dialog 留到对应阶段再加入。
         </p>
+        <div className="pg-lab__specimens">
+          {(['paper', 'film', 'plain'] as const).map((material) => (
+            <Panel key={material} material={material} title={material}>
+              <div className="pg-lab__controls-row">
+                <Input aria-label={material + ' 记录'} defaultValue="海岸电台 · 03:17" fullWidth />
+                <Switch defaultChecked>保留读数</Switch>
+                <Button onClick={() => (location.hash = 'components/form-field')}>
+                  打开表单演示
+                </Button>
+              </div>
+            </Panel>
+          ))}
+        </div>
       </section>
 
       <section className="pg-lab">

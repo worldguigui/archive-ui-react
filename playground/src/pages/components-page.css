@@ -47,11 +47,11 @@
 }
 .pg-specimens__layout {
   display: grid;
-  grid-template-columns: 11rem minmax(0, 1fr);
+  grid-template-columns: 13rem minmax(0, 1fr);
   align-items: start;
   gap: var(--au-space-xl);
 }
-.pg-index {
+.pg-catalogue-index {
   position: sticky;
   top: var(--au-space-md);
   display: grid;
@@ -60,12 +60,15 @@
   overflow: auto;
   padding: var(--au-space-xs);
 }
+.pg-index {
+  display: grid;
+}
 .pg-index .au-typography {
   margin: var(--au-space-sm);
   grid-column: 1/-1;
 }
 .pg-index a {
-  padding: var(--au-space-sm);
+  padding: var(--au-space-xs) var(--au-space-sm);
   color: var(--au-color-text-secondary);
   font: var(--au-font-size-body) var(--au-font-family-display);
   text-decoration: none;
@@ -117,8 +120,11 @@
     grid-template-columns: 100%;
     gap: var(--au-space-md);
   }
-  .pg-index {
+  .pg-catalogue-index {
     position: static;
+    max-height: none;
+  }
+  .pg-index {
     grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
     max-height: none;
   }
@@ -202,4 +208,52 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: var(--au-space-sm);
+}
+
+.pg-jump a {
+  font: var(--au-font-size-body) var(--au-font-family-ui);
+  color: var(--au-color-text-gold);
+  text-underline-offset: 0.35em;
+  padding: var(--au-space-xs) var(--au-space-sm);
+}
+.pg-record {
+  background: var(--au-color-bg-surface);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-top: var(--au-border-width-hairline) solid var(--au-color-rule);
+}
+.pg-record h2 {
+  margin-block: var(--au-space-xs) var(--au-space-lg);
+}
+.pg-record__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--au-space-lg) var(--au-space-xl);
+}
+.pg-record__grid > * {
+  min-width: 0;
+}
+.pg-record__wide {
+  grid-column: 1/-1;
+}
+.pg-record pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--au-color-text-secondary);
+}
+.pg-record__grid > :target,
+.pg-record__grid > :has(:target) {
+  outline: var(--au-border-width-hairline) solid var(--au-color-accent-gold);
+  outline-offset: var(--au-space-sm);
+}
+@media (max-width: 680px) {
+  .pg-record__grid {
+    grid-template-columns: 100%;
+  }
+  .pg-index a {
+    overflow-wrap: anywhere;
+  }
+  .pg-catalogue-index {
+    grid-template-columns: 100%;
+  }
 }

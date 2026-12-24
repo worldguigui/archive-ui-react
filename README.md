@@ -17,9 +17,9 @@ pnpm dev
 
 图录中可切换三幅参考画稿，单独切换明暗，或点 **收起插画** 检查无图时的组件层次。详见[插画与组件的明暗关系](docs/decisions/008-插画与组件的明暗关系.md)。用 Tab 聚焦书签按钮查看 Tooltip，用 Escape 收起。[其他预览页面](docs/playground.md) 可查看材质、主题变量和视觉原型。
 
-## M1 基础组件
+## M1 基础组件与 M2 表单
 
-10 个基础组件已实现，另有 Panel 验证组件。M2–M4 的接口仍在设计中，API 稳定前请谨慎用于生产。
+10 个基础组件与 11 个表单组件已实现，另有 Panel 验证组件。[填写观测记录](http://localhost:5173/#components/form-field)可试用全部表单组件。M3–M4 的接口仍在设计中，API 稳定前请谨慎用于生产。
 
 | 类别 | 组件 |
 | --- | --- |
@@ -28,6 +28,10 @@ pnpm dev
 | 标记与身份 | Badge、Tag、Avatar |
 | 加载反馈 | Spinner、Skeleton |
 | 补充说明 | Tooltip |
+| 文本与数字输入 | Input、Textarea、NumberInput |
+| 选择与开关 | Checkbox、RadioGroup、RadioGroupItem、Switch、Select |
+| 日期与滑动调节 | DatePicker、Slider |
+| 表单字段 | FormField |
 
 ## 在应用中使用
 
@@ -118,6 +122,12 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.0 2026-12-24 表单组件开发
+
+1. 完成 11 个表单组件。
+2. 把基础组件和表单组件放在同一份图录里，新增了可以填写、校验、预览和重置的观测记录。
+3. 新增三种材质下的控件对照，修复了渲染实验室和主题编辑器在手机上显示不全的问题。
 
 ### v1.0.0 2026-12-24 基础组件样式修改
 
