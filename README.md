@@ -19,7 +19,7 @@ pnpm dev
 
 ## 已实现的组件
 
-[统一图录](http://localhost:5173/#components)有 99 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互、应用布局和字体作用域。[字体与调色](http://localhost:5173/#components/font-scope)可以整页试用预设、对比画稿并保存[图片配方](docs/components/visual-specs/image-recipe.md)。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
+[统一图录](http://localhost:5173/#components)有 100 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互、应用布局和字体作用域。[字体与调色](http://localhost:5173/#components/font-scope)可以整页试用预设、对比画稿并保存[图片配方](docs/components/visual-specs/image-recipe.md)。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
 
 | 类别 | 组件 |
 | --- | --- |
@@ -27,6 +27,7 @@ pnpm dev
 | [数据与交互](http://localhost:5173/#components/image-preview) | VirtualList、VirtualTable、InfiniteScroll、ImagePreview、Watermark、Tour、Mentions |
 | [应用布局](http://localhost:5173/#components/layout) | Layout、Header、Aside、Main、Footer、PageHeader、Affix、Resizable |
 | [美术系统](http://localhost:5173/#components/font-scope) | FontScope |
+| [背景图容器](http://localhost:5173/#components/image-background) | ImageBackground |
 | 文字与结构 | Typography、Divider |
 | 操作 | Button、IconButton |
 | 标记与身份 | Badge、Tag、Avatar |
@@ -50,6 +51,12 @@ pnpm dev
 **升级提示**　Archive 前缀的组件和类型已从包入口移除。原档案示例仍可查看。新名称、替代组件和字段转换见[迁移指南](docs/components/common.md)。
 
 ## 在应用中使用
+
+使用当前 dev 版本时，在组件库目录执行 `pnpm pack:verify`，然后在另一个 React 项目根目录执行以下命令。路径按组件库所在位置调整。
+
+```powershell
+pnpm add "D:/CodePackage/archive-ui-react/dist/archive-ui-react-1.0.5.tgz"
+```
 
 使用已发布版本时，先安装 React、React DOM（均为 >=18.2.0 且 <20.0.0）与组件包。要试用当前源码构建的版本，请看[本地打包验证](docs/development.md)。
 
@@ -154,6 +161,11 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.5 2026-12-24 背景图容器与回顶按钮
+
+- 新增支持渐变遮罩的背景图容器，可以叠放文字、按钮和其他组件。
+- 回到顶部按钮跟随页面明暗主题。
 
 ### v1.0.4 2026-12-24 字体预设、图片调色与动效
 

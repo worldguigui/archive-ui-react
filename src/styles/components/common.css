@@ -222,7 +222,13 @@
   margin-top: var(--au-space-md);
   justify-content: flex-end;
 }
-.au-back-top {
+.au-back-top.au-button {
+  --au-button-bg: var(--au-color-bg-surface);
+  --au-button-border: var(--au-color-rule);
+  --au-button-fg: var(--au-color-text-primary);
+  --au-button-hover-bg: var(--au-color-bg-elevated);
+  width: var(--au-button-height);
+  padding-inline: 0;
   position: fixed;
   right: var(--au-space-lg);
   bottom: var(--au-space-lg);

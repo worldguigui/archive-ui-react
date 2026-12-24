@@ -84,3 +84,22 @@ test('配方可保存重放，切换主题不改变像素，白平衡按画稿�
   await page.setViewportSize({ width: 320, height: 740 });
   expect(await area.evaluate((e) => e.scrollWidth <= e.clientWidth)).toBe(true);
 });
+
+test('背景图覆盖容器、内容可操作，回顶按钮使用主题表面色', async ({ page }) => {
+  const bg = page.locator('.au-image-background');
+  await bg.scrollIntoViewIfNeeded();
+  for (const width of [1200, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    if (width === 320) await page.getByRole('button', { name: /切换到亮色/ }).click();
+    await bg.scrollIntoViewIfNeeded();
+    await expect(page.locator('.au-back-top')).toHaveCSS(
+      'background-color',
+      width === 320 ? 'rgb(242, 235, 226)' : 'rgb(26, 34, 39)',
+    );
+    expect(
+      await bg.evaluate((e) => Math.abs(e.clientHeight - e.querySelector('img')!.clientHeight)),
+    ).toBeLessThan(2);
+  }
+  await bg.getByRole('button').click();
+  await expect(page.locator('.pg-art')).toBeInViewport();
+});

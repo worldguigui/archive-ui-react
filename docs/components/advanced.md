@@ -79,3 +79,14 @@ export function App() {
 字体栈使用设备已安装的字体，缺字或未安装时逐级回退，不从网络下载。组件通过 display、editorial、ui、numeric 四个角色取字。库内 Portal 继承声明处的预设和动效偏好。Toast 以 ToastProvider 的位置为准。
 
 控件在 120 毫秒内回应悬停和选中，开关与弹层采用 180 毫秒的过渡。系统减少动态效果或外层 motion="reduced" 优先，关闭过渡、循环动画和轮播自动推进，手动操作保留。
+
+## [背景图容器](http://localhost:5173/#components/image-background)
+
+ImageBackground 把装饰图片放在内容背后，内容决定容器高度。minHeight 可设最小高度，overlay 可选 left、right、bottom 或 none。窄容器自动将有遮罩的内容移到底部。图片加载失败仍显示主题底色和子组件。treatment 复用 Image 调色配方。需要替代文本的正文图片请用 Image。
+
+```tsx
+<AU.ImageBackground src="/images/night.jpg" minHeight="24rem" overlay="left">
+  <AU.Typography variant="heading">静默之后</AU.Typography>
+  <AU.Button>进入</AU.Button>
+</AU.ImageBackground>
+``

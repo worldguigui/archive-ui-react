@@ -6,3 +6,4 @@ export * from './Table';
 export * from './Tree';
 
 export * from './Virtual';
+export * from './ImageBackground';

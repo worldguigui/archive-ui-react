@@ -8,6 +8,7 @@ import { CollectionDemo, commands, routes, dataViews } from './CollectionDemo';
 import { OverlayDemo, overlayExamples } from './OverlayDemo';
 import { useState } from 'react';
 import {
+  ImageBackground,
   Avatar,
   FontScope,
   type FontPreset,
@@ -42,7 +43,7 @@ const specimens = [
 ];
 
 const groups = [
-  { label: '字体与成像', title: 'M8 / 美术系统', entries: links(['FontScope']) },
+  { label: '字体与成像', title: 'M8 / 美术系统', entries: links(['FontScope', 'ImageBackground']) },
   { label: '页面结构', title: 'M7 / 应用布局', entries: links(frame) },
   { label: '校阅工具', title: 'M6 / 数据与交互', entries: links(reading) },
   { label: '征稿设置', title: 'M5 / 复合表单', entries: links(submission) },
@@ -198,6 +199,32 @@ export function ComponentsPage({
             reduced={reduced}
             reduce={reduce}
           />
+          <ImageBackground
+            id="components/image-background"
+            src={showArt ? scene.image : ''}
+            minHeight="22rem"
+          >
+            <Typography variant="label" tone="secondary">
+              IMAGE BACKGROUND / 01
+            </Typography>
+            <Typography as="h2" variant="heading">
+              {scene.title}
+            </Typography>
+            <Typography italic tone="gold">
+              {scene.english}
+            </Typography>
+            <Typography style={{ maxWidth: '14em', marginBlock: 'var(--au-space-lg)' }}>
+              {scene.caption}
+            </Typography>
+            <Button
+              variant="outline"
+              onClick={() => {
+                window.location.hash = 'components/font-scope';
+              }}
+            >
+              查看调色对照 →
+            </Button>
+          </ImageBackground>
           <OverlayDemo />
           <CollectionDemo study={study} art={showArt} />
           <FormDemo />

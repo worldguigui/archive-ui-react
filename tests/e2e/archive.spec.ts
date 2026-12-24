@@ -55,13 +55,13 @@ test('小屏下两个主题的标题、印章、图像和长编号均不横向�
     expect(await archive.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   }
 });
-test('统一图录覆盖全部 99 个公开组件条目，不重复、不漏链', async ({ page }) => {
+test('统一图录覆盖全部 100 个公开组件条目，不重复、不漏链', async ({ page }) => {
   const links = page.locator('.pg-index a');
-  await expect(links).toHaveCount(99);
+  await expect(links).toHaveCount(100);
   const ids = await links.evaluateAll((els) =>
     els.map((el) => (el as HTMLAnchorElement).hash.slice(1)),
   );
-  expect(new Set(ids).size).toBe(99);
+  expect(new Set(ids).size).toBe(100);
   expect(
     await page.evaluate(
       (keys) => keys.filter((key) => document.querySelectorAll('[id="' + key + '"]').length !== 1),
