@@ -47,7 +47,7 @@ test('图像样张随选项卡切换，所有目录都有落点', async ({ page 
   const tab = page.getByRole('tab', { name: '原图' });
   await tab.press('End');
   await expect(page.getByRole('tab', { name: '胶片' })).toHaveAttribute('aria-selected', 'true');
-  await expect(page.locator('.au-image__surface').first()).toHaveAttribute(
+  await expect(page.getByRole('tabpanel').locator('.au-image__surface')).toHaveAttribute(
     'data-treatment',
     'film',
   );

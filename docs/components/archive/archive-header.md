@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M4 档案特色组件。
+> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-header)
 
 可复用的档案头部：编号、标题、副标题、分类、日期、附加元信息、印章与操作。它解决的是“不同档案容器需要一致的头部信息层级”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：通用页面标题（用 Typography）；卡片标题（用 Card/ArchiveCard）；封面图（用 ArchiveCover）。
 - **区别**：ArchiveHeader 只负责头部信息结构，不提供表面容器。
 
-## 预期用法
+## 用法
 
 ```tsx
 <ArchiveHeader

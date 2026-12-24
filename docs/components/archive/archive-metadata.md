@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：草案（阶段一）· Q10 已确认：保留独立公开语义组件。
+> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-metadata) Q10 已确认：保留独立公开语义组件。
 > M4 档案特色组件。内部可复用 Descriptions 布局，但 API 与档案语义独立。
 
 以档案字段的视觉语言展示“标签—值”对：编号使用等宽、字段用细线分隔、密级/来源等元数据保持紧凑。它解决的是“档案详情需要一致的元数据排版”的问题。
@@ -11,7 +11,7 @@
 - **不适用**：通用键值对（用 Descriptions）；表格数据（用 Table）；长正文（用 Typography）。
 - **区别**：ArchiveMetadata 是独立公开的档案字段组件，内部可复用 Descriptions 布局；语义仍是 `<dl>`，不是“只有颜色不同的 Descriptions”（Q10）。
 
-## 预期用法
+## 用法
 
 ```tsx
 <ArchiveMetadata

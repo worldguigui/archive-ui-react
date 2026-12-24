@@ -73,3 +73,22 @@
     radial-gradient(ellipse, transparent 45%, rgba(6, 5, 4, 0.21)),
     radial-gradient(ellipse at 30% 12%, rgba(255, 238, 205, 0.06), transparent 65%);
 }
+
+/* 成像表面的文字与胶片边框保持稳定，不随页面主题反色。 */
+:root {
+  --au-film-frame-base: #151310;
+  --au-film-frame-edge: rgba(232, 224, 209, 0.15);
+  --au-film-frame-perforation: rgba(232, 224, 209, 0.16);
+  --au-film-frame-type: rgba(232, 224, 209, 0.72);
+  --au-film-frame-track: 0.5625rem;
+  --au-film-frame-hole: 0.875rem;
+  --au-film-frame-gap: 0.4375rem;
+  --au-cover-text: #f6efe0;
+  --au-cover-scrim: rgba(14, 20, 24, 0.78);
+  --au-cover-gradient: linear-gradient(
+    0deg,
+    var(--au-cover-scrim),
+    rgba(14, 20, 24, 0.62) 62%,
+    transparent 100%
+  );
+}

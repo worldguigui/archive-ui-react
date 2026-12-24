@@ -2,10 +2,10 @@
 
 [组件手册](README.md) · [文档导航](../README.md)
 
-> M1 至 M3 已实现。M4 为档案组件计划。
+> M1 至 M4 已实现，54 个公开条目均可在图录中查看。
 > 原始任务书 56 个候选；Q6 新增 `RadioGroup` 后共 **57 个条目**：
-> **54 个公开或候选** + **3 个不公开条目**（ArchiveLabel 合并、ImageLayer/PaperSheet 内部化）。
-> `FilmFrame` 为公开候选，最终视觉待确认。
+> **54 个公开条目** + **3 个不公开条目**（ArchiveLabel 合并、ImageLayer/PaperSheet 内部化）。
+> `FilmFrame` 可独立使用，也可通过 ArchiveCover 的 frame 属性启用。
 
 ## M1 · 基础组件（10）
 
@@ -82,16 +82,16 @@
 
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
-| ArchiveCard | Archive | 公开草案 | 固定档案字段的记录卡 | [archive-card.md](./archive/archive-card.md) |
-| ArchivePanel | Archive | 公开草案 | 卷宗/章节容器 | [archive-panel.md](./archive/archive-panel.md) |
-| ArchiveHeader | Archive | 公开草案 | 可复用档案头部 | [archive-header.md](./archive/archive-header.md) |
-| ArchiveMetadata | Archive | 公开草案（Q10） | 独立档案字段键值组件；内部可复用 Descriptions | [archive-metadata.md](./archive/archive-metadata.md) |
-| ArchiveStamp | Archive | 公开草案 | 状态印章 | [archive-stamp.md](./archive/archive-stamp.md) |
+| ArchiveCard | Archive | 已实现 | 固定档案字段的记录卡 | [archive-card.md](./archive/archive-card.md) |
+| ArchivePanel | Archive | 已实现 | 卷宗/章节容器 | [archive-panel.md](./archive/archive-panel.md) |
+| ArchiveHeader | Archive | 已实现 | 可复用档案头部 | [archive-header.md](./archive/archive-header.md) |
+| ArchiveMetadata | Archive | 已实现（Q10） | 独立档案字段键值组件；内部可复用 Descriptions | [archive-metadata.md](./archive/archive-metadata.md) |
+| ArchiveStamp | Archive | 已实现 | 状态印章 | [archive-stamp.md](./archive/archive-stamp.md) |
 | ArchiveLabel | Archive | **不公开：并入 Tag** | 能力由 `Tag variant="archive"` 承载 | [archive-label.md](./archive/archive-label.md) |
-| ArchiveCover | Archive | 公开草案 | 封面图 + 标题/印章/遮罩 | [archive-cover.md](./archive/archive-cover.md) |
-| ArchiveIndex | Archive | 公开草案 | 编目索引/目录 | [archive-index.md](./archive/archive-index.md) |
+| ArchiveCover | Archive | 已实现 | 封面图 + 标题/印章/遮罩 | [archive-cover.md](./archive/archive-cover.md) |
+| ArchiveIndex | Archive | 已实现 | 编目索引/目录 | [archive-index.md](./archive/archive-index.md) |
 | ImageLayer | Archive（视觉能力） | **不公开：内部** | 图片处理叠加层 | [image-layer.md](./archive/image-layer.md) |
-| FilmFrame | Archive | **公开候选（视觉待确认）** | 胶片齿孔画框 + children 布局 | [film-frame.md](./archive/film-frame.md) |
+| FilmFrame | Archive | 已实现 | 胶片齿孔画框 + children 布局 | [film-frame.md](./archive/film-frame.md) |
 | PaperSheet | Archive（视觉能力） | **不公开：内部** | paper 纸张表面预设 | [paper-sheet.md](./archive/paper-sheet.md) |
 
 ## 统计
@@ -101,14 +101,13 @@
 | 原始候选 | 56 |
 | Q6 新增 | 1（RadioGroup） |
 | 文档条目总数 | 57 |
-| 公开或候选 | 54（含 FilmFrame 公开候选） |
+| 公开条目 | 54（含 FilmFrame） |
 | 不公开条目 | 3（ArchiveLabel 合并；ImageLayer、PaperSheet 内部化） |
 
 > `ToastProvider` + `useToast` 是 Toast 的公开入口，不额外计为两个组件条目。`RadioGroupItem` 替代原候选 `Radio`，`RadioGroup` 为 Q6 新增。
 
 ## 仍需视觉确认的条目
 
-- FilmFrame：是否正式公开及视觉形态。
 - Tag `variant="archive"`：最终视觉。
 
 状态色已确认，[查看取值与对比度](visual-specs/status-colors.md)。

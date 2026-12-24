@@ -2,7 +2,7 @@
 
 [组件手册](README.md) · [工程决策](decisions-q1-q18.md) · [评审原型](visual-specs/README.md)
 
-M1 已实现，状态色 A1 已确认并写入明暗主题。当前可看 Tag 的档案变体和禁用态。Panel 的 editorial、FilmFrame、图片处理与 ArchiveCard 的交互留待各自里程碑评审。
+M1 至 M4 已实现。当前实现沿用现有视觉方向，Panel 提供出版物式排版，Image 提供两种可选处理，FilmFrame 独立导出。ArchiveCard 的 selected 只表示视觉状态，点击行为由应用提供。下面保留设计阶段的问题与评审依据，实际范围以[组件清单](inventory.md)为准。
 
 <details>
 <summary>已确认的 Q1–Q18 与 A1 状态色评审依据</summary>

@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M4 档案特色组件。
+> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-index)
 
 编目索引/目录：以编号、层级、定位符与引导线组织可定位的条目。它解决的是“档案卷宗需要目录式导航，而普通列表无法表达编号与层级”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：数据表格（用 Table）；普通链接列表（用 List）；时间序列（用 Timeline）；步骤流程（用 Steps）。
 - **区别**：ArchiveIndex 是静态目录/索引；List 无编号/定位语义；Table 是二维数据。
 
-## 预期用法
+## 用法
 
 ```tsx
 <ArchiveIndex

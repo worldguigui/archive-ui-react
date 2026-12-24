@@ -2,7 +2,7 @@
 
 [文档导航](../../README.md)
 
-> 状态：**公开候选 + 视觉候选，待人工确认**。原型未实现为正式组件。
+> M4 已公开 FilmFrame。下方保留尺寸原型，可与[实际画框](http://localhost:5173/#components/film-frame)对照。
 > 截图：[film-frame.png](../assets/visual/film-frame.png)
 
 ![FilmFrame 尺寸与齿孔降级](../assets/visual/film-frame.png)

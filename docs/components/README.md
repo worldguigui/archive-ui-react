@@ -24,18 +24,18 @@
 
 [打开观测记录](http://localhost:5173/#components/form-field) · [Input](form/input.md) · [Textarea](form/textarea.md) · [Checkbox](form/checkbox.md) · [RadioGroup](form/radio.md) · [RadioGroupItem](form/radio.md) · [Switch](form/switch.md) · [Select](form/select.md) · [NumberInput](form/number-input.md) · [Slider](form/slider.md) · [DatePicker](form/date-picker.md) · [FormField](form/form-field.md)
 
-## M3 浮层、导航与数据展示
+## M3 反馈、导航与数据展示 · M4 档案
 
 [打开浮层演示](http://localhost:5173/#components/popover) · [Popover](feedback/popover.md) · [Dialog](feedback/dialog.md) · [AlertDialog](feedback/alert-dialog.md)
 
-[录音目录](http://localhost:5173/#components/table) · [图像样张](http://localhost:5173/#components/card)
+[录音目录](http://localhost:5173/#components/table) · [图像样张](http://localhost:5173/#components/card) · [沿岸观测档案](http://localhost:5173/#components/archive-header)
 
 | 阶段 | 组件与参数 |
 | --- | --- |
 | M3 反馈与浮层 | [DropdownMenu](feedback/dropdown-menu.md) · [ContextMenu](feedback/context-menu.md) · [Toast](feedback/toast.md) · [Alert](feedback/alert.md) · [Progress](feedback/progress.md) · [Accordion](feedback/accordion.md) |
 | M3 导航 | [Tabs](navigation/tabs.md) · [Breadcrumb](navigation/breadcrumb.md) · [Pagination](navigation/pagination.md) · [Menu](navigation/menu.md) · [NavigationMenu](navigation/navigation-menu.md) · [Steps](navigation/steps.md) |
 | M3 数据展示 | [Card](data-display/card.md) · [Panel](data-display/panel.md) · [List](data-display/list.md) · [Table](data-display/table.md) · [Timeline](data-display/timeline.md) · [Empty](data-display/empty.md) · [Descriptions](data-display/descriptions.md) · [Image](data-display/image.md) · [Statistic](data-display/statistic.md) · [Tree](data-display/tree.md) |
-| M4 档案（计划） | [ArchiveCard](archive/archive-card.md) · [ArchivePanel](archive/archive-panel.md) · [ArchiveHeader](archive/archive-header.md) · [ArchiveMetadata](archive/archive-metadata.md) · [ArchiveStamp](archive/archive-stamp.md) · [ArchiveCover](archive/archive-cover.md) · [ArchiveIndex](archive/archive-index.md) · [FilmFrame](archive/film-frame.md) |
+| M4 档案 | [ArchiveCard](archive/archive-card.md) · [ArchivePanel](archive/archive-panel.md) · [ArchiveHeader](archive/archive-header.md) · [ArchiveMetadata](archive/archive-metadata.md) · [ArchiveStamp](archive/archive-stamp.md) · [ArchiveCover](archive/archive-cover.md) · [ArchiveIndex](archive/archive-index.md) · [FilmFrame](archive/film-frame.md) |
 | 合并或内部 | [ArchiveLabel](archive/archive-label.md) 并入 Tag，另有 [ImageLayer](archive/image-layer.md) 和 [PaperSheet](archive/paper-sheet.md) |
 
 ## 组件系统
@@ -80,7 +80,7 @@
 | 合并 | `ArchiveLabel` → `Tag variant="archive"` | 已确认（Q8） |
 | 内部化 | `ImageLayer` | 已确认（Q9） |
 | 内部化 | `PaperSheet` | 已确认（Q9） |
-| 公开候选 | `FilmFrame` | Q9 部分确认；最终视觉待确认 |
+| 公开 | `FilmFrame` | M4 独立画框，也供 ArchiveCover 复用 |
 | 保留独立公开 | `ArchiveMetadata` | 已确认（Q10）；内部可复用 Descriptions |
 | 正式化既有组件 | `Panel` | 删除 `tier`，使用 `variant="default\|editorial"`；默认无 hover（Q4/Q5） |
 
@@ -97,9 +97,8 @@ M1 已实现 Tooltip 所需的定位、Portal、Escape、ref 合并与退出动�
 
 ### 6. 关于“最终 API”
 
-M4 接口为草案。以下内容已确定方向，但仍不能视为视觉/实现已完成：
+M4 已实现。以下视觉细节可以继续评审。
 
-- FilmFrame 的最终视觉形态与正式公开（Q9）。
 - Tag `archive` variant 的最终视觉（Q8）。
 - disabled 文本/背景/边框的对比度（Q3）。
 - 所有“建议实现值”中的尺寸、间距、动画数值。

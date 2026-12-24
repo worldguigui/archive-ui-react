@@ -2,19 +2,18 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：**Q9 已确认：公开候选组件；视觉原型已完成，最终形态待确认。**
+> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/film-frame)
 > 原型见 [visual-specs/film-frame.md](../visual-specs/film-frame.md) 与 [截图](../assets/visual/film-frame.png)。
-> 若视觉评审认为只是 CSS 装饰，可回退为 `ArchiveCover frame="film"` 内部预设。
 
 ## 1. 职责与判断
 
-FilmFrame 在任意内容外绘制胶片齿孔画框与帧号，模拟底片条；同时提供 orientation / inset / frameNo 的布局契约。
+FilmFrame 在任意内容外绘制胶片齿孔画框与帧号，模拟底片条；同时提供 size / inset / frameNo 的布局契约。
 
 Q9 判断依据：
 
 - 它不是单纯的材质效果，而是可包裹任意内容的布局框架；具备独立内容承载能力。
-- 它仍然高度视觉化，最终齿孔样式、留白、帧号排版需要视觉确认。
-- 若只提供 `ArchiveCover frame="film"`，会限制它在海报、档案封面之外的使用；因此保留公开候选。
+- 齿孔、留白和帧号按画框尺寸调整。
+- 若只提供 `ArchiveCover frame="film"`，会限制它在海报、档案封面之外的使用；因此保留独立导出。
 
 ## 2. 使用边界
 
@@ -65,14 +64,14 @@ V1 只做水平齿孔（左右两侧）。`orientation` 与 `tone="gold"` 暂不
 - 不烘焙暗角；暗角属于图片处理层。
 - 不播放胶片抖动动画；仪式性动效另立项。
 
-具体原型参数见 [visual-specs/film-frame.md](../visual-specs/film-frame.md)：画框背景 `#151310`、边框 `1px rgba(232,224,209,.15)`、齿孔 `9×14px`、内缩 `5px`、帧号 `8px`。这些是候选值，不写入 Token。
+具体原型参数见 [visual-specs/film-frame.md](../visual-specs/film-frame.md)：画框背景 `#151310`、边框 `1px rgba(232,224,209,.15)`、齿孔 `9×14px`、内缩 `5px`、帧号 `8px`。原型值仅供参考。正式样式使用材质 Token，帧号使用数字字体和标注字号。
 
 ## 6. 与 ArchiveCover 的关系
 
 - `ArchiveCover frame="film"` 复用 FilmFrame，加载齿孔/画框资产。
 - 两者共享同一视觉实现，避免两套齿孔规则。
 - 资产路径与尺寸由视觉规范控制；调用方只选择 `frame` 预设或直接使用 FilmFrame。
-- 画框与 `treatment="film"` 是正交的：可以只加画框不调色，也可以只调色不加画框；默认组合需视觉确认。
+- 画框与 `treatment="film"` 是正交的：可以只加画框不调色，也可以只调色不加画框；封面默认不开启画框和调色。
 - FilmFrame 不处理图片颜色/颗粒/暗角；不得与 Image Treatment 混为一套参数。
 
 ## 7. 无障碍
@@ -90,8 +89,6 @@ V1 只做水平齿孔（左右两侧）。`orientation` 与 `tone="gold"` 暂不
 - 嵌套 FilmFrame：禁止；会造成双重画框。
 - 打印：装饰资产可能失真；不承诺。
 
-## 9. 结论与待确认
+## 9. 公开范围
 
-- Q9：**公开候选**，进入组件清单；最终视觉待确认后才算正式公开。
-- 需要确认：齿孔形态、画框厚度、内容内缩量、帧号位置、竖版/横版规则、小尺寸降级。
-- 若视觉评审认为它只是皮肤，可回退为 `ArchiveCover frame="film"` 内部预设，并从公开导出删除。
+M4 独立导出 FilmFrame。左右两列齿孔在 lg、md、sm 下分别为每侧 12、9、6 个。sm 隐藏帧号，xs 只保留边框。画框内部宽度不超过 10rem 时收起齿孔和帧号。

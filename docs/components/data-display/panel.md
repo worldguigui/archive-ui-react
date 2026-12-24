@@ -46,7 +46,7 @@
 - 不提供媒体槽、操作区、可点击行为；这些属于 Card。
 - 不自动设置标题层级语义以外的布局；不负责页面网格。
 - 不提供任意材质自定义；只能选择 `plain/paper/film` 预设与强度。
-- Q4 已确认：删除含义模糊的 `tier`；视觉差异使用 `variant`。V1 只保留 `default` / `editorial` 两个变体，editorial 的具体视觉待确认。
+- Q4 已确认：删除含义模糊的 `tier`；视觉差异使用 `variant`。V1 只保留 `default` / `editorial` 两个变体，editorial 使用眉题、标题与元信息行组织内容。
 - `corners` 是装饰 API 前的过渡开关，不是完整装饰系统。
 
 </details>

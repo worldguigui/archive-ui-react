@@ -37,7 +37,7 @@ toast.show({
 - 不内置撤销业务；`action` 只提供按钮，调用方实现撤销。
 - 不阻塞交互、不抢焦点。
 - 不做通知中心/历史记录；Toast 消失即丢失。
-- 状态色依赖 `tokens.md` 的 status Token；状态色已确认，Toast 视觉仍为草案。
+- 状态色依赖 `tokens.md` 的 status Token；Toast 与 Alert 共用明暗主题状态色。
 
 </details>
 

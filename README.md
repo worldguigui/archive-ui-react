@@ -19,7 +19,7 @@ pnpm dev
 
 ## 已实现的组件
 
-M1 至 M3 共 46 个组件条目。[填写观测记录](http://localhost:5173/#components/form-field)可试用全部表单组件。M4 档案组件仍在设计中，API 稳定前请谨慎用于生产。
+M1 至 M4 共 54 个公开组件条目。[填写观测记录](http://localhost:5173/#components/form-field)可试用全部表单组件。[档案合订本](http://localhost:5173/#components/archive-header)展示了封面、卷内目录和底片样张。API 稳定前请谨慎用于生产。
 
 | 类别 | 组件 |
 | --- | --- |
@@ -37,6 +37,8 @@ M1 至 M3 共 46 个组件条目。[填写观测记录](http://localhost:5173/#c
 | [导航](http://localhost:5173/#components/navigation-menu) | NavigationMenu、Tabs、Breadcrumb、Steps、Pagination |
 | [资料与图像](http://localhost:5173/#components/card) | Panel、Card、Image、Descriptions、Statistic、Empty |
 | [目录与数据](http://localhost:5173/#components/table) | List、Table、Tree、Timeline |
+| [档案编目](http://localhost:5173/#components/archive-panel) | ArchiveHeader、ArchiveMetadata、ArchiveIndex、ArchiveStamp |
+| [档案展示](http://localhost:5173/#components/archive-cover) | ArchiveCover、ArchiveCard、ArchivePanel、FilmFrame |
 
 ## 在应用中使用
 
@@ -127,6 +129,11 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.0 2026-12-24 档案组件开发
+
+1. 完成 8 个档案组件，新增卷宗、封面、索引、印章和胶片框等样式。
+2. 在图录中加入沿岸观测档案，可以翻看卷内目录、收藏副本、切换画框和对比底片尺寸。
 
 ### v1.0.0 2026-12-24 浮层、导航与数据展示
 

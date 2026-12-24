@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M4 档案特色组件。
+> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-stamp)
 
 档案状态印章：以印章/戳记的视觉语言表达“已归档 / 机密 / 作废 / 收讫”等状态。它解决的是“档案状态需要一眼可辨、具有仪式感”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：通用标签（用 Tag）；错误提示（用 Alert）；可点击操作（用 Button）；纯装饰纹样（属于装饰资产，不是组件）。
 - **区别**：ArchiveStamp 有状态语义与印章视觉；Tag 是通用/分类标签（档案编号用 `Tag variant="archive"`）。
 
-## 预期用法
+## 用法
 
 ```tsx
 <ArchiveStamp label="已归档" tone="gold" rotate={-4} date="1972-11-03" />

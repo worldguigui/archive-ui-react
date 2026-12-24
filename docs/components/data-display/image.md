@@ -3,9 +3,9 @@
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
 > 状态：M3 已实现。[查看示例](http://localhost:5173/#components/image)
-> **图片嵌入预案**　[外部参数、系列配方与复现规则](../visual-specs/image-recipe.md) 属于待评审的扩展。下方 Props 与类型记录原草案，当前均未导出。
+> **图片嵌入预案**　[外部参数、系列配方与复现规则](../visual-specs/image-recipe.md) 属于待评审的扩展。当前可从组件库根入口导入 Image 和 ImageProps。
 >
-> 图片处理（archival / film）已有视觉原型，见 [visual-specs/image-treatment.md](../visual-specs/image-treatment.md)；正式实现仍待确认。
+> 图片处理（archival / film）已有视觉原型，见 [visual-specs/image-treatment.md](../visual-specs/image-treatment.md)；两种预设均已实现。
 
 带比例、填充方式、档案处理预设与说明文字的图片展示。它解决的是“图片需要统一裁切、可读性遮罩与错误回退”的问题。
 
@@ -105,7 +105,7 @@ export interface ImageProps
 - `treatment="archival"`：轻微降饱和 + 略柔和对比 + 极轻颗粒 + 可选极轻纸张色调；**默认无暗角**；不做统一黄褐滤镜。
 - `treatment="film"`：保留摄影明暗关系 + 轻微色偏 + 细颗粒 + 轻微暗角 + 可选克制高光光晕；不做漏光/划痕/厚遮罩。
 - 两者成像逻辑不同，不可都实现为“降饱和 + 棕色调 + 噪点”。
-- 原型参数（候选）：Archival `saturate(.86) contrast(.95) brightness(1.02) sepia(.06)`，grain .07，无暗角；Film `saturate(1.02) contrast(1.08) brightness(.97)`，grain .16，轻暗角，轻冷暖分层。详见视觉规范。
+- 档案预设保留原图色温，彩度为 0.86、对比度为 0.95、亮度为 1.02，颗粒强度为 0.07。胶片预设对应为 1.02、1.08、0.97 和 0.16，另有轻微暗角与亮光。参数见[材质 Token](../../../src/foundations/tokens/materials.css)。
 - 图片与文字叠加侧必须有遮罩渐变（`--au-color-overlay`），保证对比度。
 - `frame="hairline"` 使用 hairline 结构线；不使用金属厚边框。
 - 图注使用 caption/secondary，左对齐。
@@ -135,7 +135,7 @@ export interface ImageProps
 - ratio 非法：忽略并警告，回退固有比例。
 - 超长图注：换行；不撑破容器。
 - `alt=""` + caption：caption 仍可读，但图片本身被视为装饰。
-- 处理预设未实现：不得静默降级为“无处理”却宣称完成；需在文档/发布说明标注。
+- 显示预设只作用于图像。调色配方、白平衡和离线导出仍是[后续预案](../visual-specs/image-recipe.md)。
 - 在 Canvas/打印中：CSS 叠加层可能不导出；不承诺。
 
 </details>

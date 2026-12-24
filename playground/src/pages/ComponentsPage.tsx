@@ -1,3 +1,4 @@
+import { ArchiveDemo, archiveExamples } from './ArchiveDemo';
 import { CollectionDemo, commands, routes, dataViews } from './CollectionDemo';
 import { OverlayDemo, overlayExamples } from './OverlayDemo';
 import { useState } from 'react';
@@ -34,6 +35,7 @@ const specimens = [
 ];
 
 const groups = [
+  { label: '档案索引', title: 'M4 / 档案', entries: archiveExamples },
   { label: '浮层索引', title: 'M3 / 浮层', entries: overlayExamples },
   { label: '反馈索引', title: 'M3 / 菜单与反馈', entries: commands },
   { label: '导航索引', title: 'M3 / 导航', entries: routes },
@@ -118,6 +120,7 @@ export function ComponentsPage({
         </div>
       </div>
       <div className="pg-specimens__row pg-jump">
+        <a href="#components/archive-header">档案合订本</a>
         <a href="#components/table">录音目录</a>
         <a href="#components/card">图像样张</a>
         <a href="#components/popover">浮层演示</a>
@@ -146,6 +149,7 @@ export function ComponentsPage({
           ))}
         </aside>
         <div className="pg-page pg-specimens__examples">
+          <ArchiveDemo study={study} art={showArt} active={active} />
           <OverlayDemo />
           <CollectionDemo study={study} art={showArt} />
           <FormDemo />

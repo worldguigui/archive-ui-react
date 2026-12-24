@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M4 档案特色组件。
+> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-panel)
 
 档案卷宗/章节容器：在 Panel 的表面能力之上，增加档案编号、标题、分类、日期、印章、操作与页脚等结构。它解决的是“整份卷宗需要稳定的档案头部与容器语义”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：档案网格条目（用 ArchiveCard）；通用区域（用 Panel）；纯封面展示（用 ArchiveCover）。
 - **区别**：ArchivePanel 是卷宗级容器；ArchiveCard 是记录卡片；Panel 是无档案语义的通用区域。
 
-## 预期用法
+## 用法
 
 ```tsx
 <ArchivePanel

@@ -2,8 +2,8 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M4 档案特色组件。
-> `treatment` / `frame="film"` 已有视觉原型，见 [Image Treatment](../visual-specs/image-treatment.md) 与 [FilmFrame](../visual-specs/film-frame.md)；正式实现仍待确认。
+> 状态：M4 已实现。[查看示例](http://localhost:5173/#components/archive-cover)
+> `treatment` / `frame="film"` 已有视觉原型，见 [Image Treatment](../visual-specs/image-treatment.md) 与 [FilmFrame](../visual-specs/film-frame.md)。
 
 档案封面：以图片为主体，叠加标题、副标题、说明、分类/印章与统一的可读性遮罩。它解决的是“封面需要叙事性排版，而普通图片只有 alt”的问题。
 
@@ -11,7 +11,7 @@
 - **不适用**：普通内容图片（用 Image）；头像（用 Avatar）；纯文字标题（用 ArchiveHeader）；可点击灯箱（等待 ImagePreview）。
 - **区别**：ArchiveCover 是封面组合；Image 是图片；ArchiveCard 是记录卡。
 
-## 预期用法
+## 用法
 
 ```tsx
 <ArchiveCover
@@ -45,7 +45,7 @@
 - 不解析/格式化标题与说明；全部 ReactNode。
 - 不提供任意 overlay children；只支持 title/subtitle/caption/label/stamp 槽。
 - 不暴露滤镜参数；treatment/frame 是预设。
-- `frame="film"` 复用 FilmFrame 的公开/候选实现；FilmFrame 自身也作为公开候选存在（Q9，视觉待确认），两者视觉规则必须一致。
+- `frame="film"` 复用 公开组件 FilmFrame。
 
 </details>
 
@@ -77,7 +77,7 @@
 import type { HTMLAttributes, ReactNode, SyntheticEvent } from 'react';
 import type { HeadingLevel } from '../api-conventions';
 
-export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
+export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'onLoad' | 'onError'> {
   src: string;
   alt: string;
   title?: ReactNode;
@@ -155,7 +155,7 @@ export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 - 亮色图片 + 无遮罩：对比度不足；overlay="none" 由调用方承担风险，文档警告。
 - 印章与 label 同时存在：避免右上角拥挤；窄屏可下移。
 - `ratio` 非法：回退 4/3 并警告。
-- `frame="film"` 资产未实现：不得静默降级并标记完成；需标注 pending。
+- 窄屏会自动减少画框装饰。
 - 图片为装饰且无 caption：figure 仍保留；无重复朗读。
 - 在 paper 面板内：封面不继承面板纹理；使用自身 treatment。
 
@@ -164,7 +164,7 @@ export interface ArchiveCoverProps extends Omit<HTMLAttributes<HTMLElement>, 'ti
 <details>
 <summary>依赖与实现注意</summary>
 
-- 依赖 Image（底层）、内部 ImageLayer；`frame="film"` 时复用 FilmFrame（公开候选）。
+- 封面与 Image 共用内部成像层，开启画框时使用 FilmFrame。
 - 不依赖 ArchiveCard；ArchiveCard 通过 ReactNode 注入封面。
 - 不硬编码遮罩色；使用 `--au-color-overlay` / 光影 Token。
 - 齿孔/画框为 L4 构成资产；不得烘焙进图片纹理，也不得占用材质伪元素。

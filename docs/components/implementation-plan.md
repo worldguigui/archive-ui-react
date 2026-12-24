@@ -2,7 +2,7 @@
 
 [组件手册](README.md) · [当前实现](inventory.md) · [待确认项](open-questions.md)
 
-**当前进度**　M1 至 M3 已实现，下一阶段为 M4 档案组件。
+**当前进度**　M1 至 M4 已实现。共 54 个公开条目，另有 3 项合并或保留为内部实现。见[统一图录](http://localhost:5173/#components)。
 
 <details>
 <summary>设计阶段的前置门槛与基础设施清单</summary>
@@ -103,13 +103,13 @@ Panel（正式化：variant default/editorial、interactive 默认 false）→ C
 - Table 依赖 Checkbox/RadioGroup；单选用 RadioGroupItem。
 - Panel 的出版物式题头与 Image 的两种显示预设沿用现有美术方向。完整的白平衡与分层调色仍见[图片预案](visual-specs/image-recipe.md)。
 
-## 6. M4 顺序
+## 6. M4 顺序（已完成）
 
 1. ArchiveHeader、ArchiveMetadata、ArchiveStamp、ArchiveIndex
 2. ArchiveCover（Image + treatment/overlay；frame="film" 复用 FilmFrame）
 3. ArchiveCard（Card + ArchiveMetadata）
 4. ArchivePanel（Panel + ArchiveHeader）
-5. FilmFrame：视觉确认后再决定正式公开；未确认前可先做内部实现供 ArchiveCover 使用。
+5. FilmFrame 独立导出，ArchiveCover 复用同一画框，四种尺寸见[底片样张](http://localhost:5173/#components/film-frame)。
 
 已确认不实现：
 
