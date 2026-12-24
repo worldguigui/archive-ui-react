@@ -54,7 +54,7 @@ test('图像样张随选项卡切换，所有目录都有落点', async ({ page 
   const panel = page.getByRole('tabpanel');
   await expect(panel.locator('canvas')).toBeVisible();
   await expect(panel.locator('img')).toHaveCSS('filter', 'none');
-  await page.getByRole('tab', { name: '档案', exact: true }).click();
+  await page.getByRole('tab', { name: '柔调', exact: true }).click();
   await expect(panel.locator('[data-treatment="archival"] canvas')).toBeVisible();
   await tab.click();
   await expect(panel.locator('canvas')).toHaveCount(0);

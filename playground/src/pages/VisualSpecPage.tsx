@@ -11,7 +11,7 @@ const STATUS: Array<{ key: StatusKey; label: string; glyph: string }> = [
 ];
 
 const IMAGES: Array<{ src: string; alt: string; label: string }> = [
-  { src: '/prototype/portrait.svg', alt: '雨窗前的档案人物肖像原型', label: 'Portrait' },
+  { src: '/prototype/portrait.svg', alt: '雨窗前的人物肖像原型', label: 'Portrait' },
   { src: '/prototype/landscape.svg', alt: '暮色海岸与远处城市的风景原型', label: 'Landscape' },
   { src: '/prototype/illustration.svg', alt: '植物与拱窗的插画原型', label: 'Illustration' },
 ];
@@ -22,7 +22,7 @@ function StatusBlock() {
       {(['dark', 'light'] as const).map((theme) => (
         <div className="pg-vs-theme" data-theme={theme} key={theme}>
           <div className="pg-vs-theme__head">
-            <span className="pg-vs-kicker">{theme === 'dark' ? 'INK ARCHIVAL' : 'PARCHMENT'}</span>
+            <span className="pg-vs-kicker">{theme === 'dark' ? 'DARK' : 'LIGHT'}</span>
             <span className="pg-vs-theme__label">{theme === 'dark' ? '暗色主题' : '亮色主题'}</span>
           </div>
 
@@ -44,10 +44,10 @@ function StatusBlock() {
                 <div className="pg-vs-alert__body">
                   <strong>{s.label}</strong>
                   <span>
-                    {s.key === 'success' && '档案已归档，索引已更新。'}
+                    {s.key === 'success' && '修改已保存，列表已更新。'}
                     {s.key === 'warning' && '纸张酸化，建议安排修复。'}
-                    {s.key === 'danger' && '归档失败，请检查存储连接。'}
-                    {s.key === 'info' && '本卷宗将于明日开放调阅。'}
+                    {s.key === 'danger' && '提交失败，请检查存储连接。'}
+                    {s.key === 'info' && '此报告将于明日开放查看。'}
                   </span>
                 </div>
               </div>
@@ -74,7 +74,7 @@ function StatusBlock() {
           <div className="pg-vs-disabled" aria-label="禁用态对比">
             <span className="pg-vs-kicker">DISABLED</span>
             <button type="button" disabled>
-              已归档
+              已提交
             </button>
             <span className="pg-vs-disabled__field">AR-1972-031</span>
           </div>
@@ -90,14 +90,14 @@ function EditorialPanel() {
       {(['dark', 'light'] as const).map((theme) => (
         <div className="pg-vs-theme" data-theme={theme} key={theme}>
           <div className="pg-vs-theme__head">
-            <span className="pg-vs-kicker">{theme === 'dark' ? 'INK ARCHIVAL' : 'PARCHMENT'}</span>
+            <span className="pg-vs-kicker">{theme === 'dark' ? 'DARK' : 'LIGHT'}</span>
             <span className="pg-vs-theme__label">
               {theme === 'dark' ? 'Default / Editorial · 暗' : 'Default / Editorial · 亮'}
             </span>
           </div>
           <div className="pg-vs-panel-pair">
             <article className="pg-vs-panel pg-vs-panel--default">
-              <h3>馆藏摘要</h3>
+              <h3>资料摘要</h3>
               <p>
                 本卷收录 1972 年入藏的书信、票据与照片，共 31
                 件。内容涉及城市雨夜、私人通信与早期影像记录。
@@ -107,7 +107,7 @@ function EditorialPanel() {
 
             <article className="pg-vs-panel pg-vs-panel--editorial">
               <div className="pg-vs-editorial__eyebrow">
-                <span>ARCHIVE / 1972</span>
+                <span>SAMPLE / 1972</span>
                 <span>VOL. 03</span>
               </div>
               <h3>雨夜来信</h3>

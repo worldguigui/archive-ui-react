@@ -5,8 +5,8 @@ import { Button } from '../../src/components/general/Button';
 
 describe('Button', () => {
   it('渲染文本并应用默认样式 class', () => {
-    render(<Button>归档</Button>);
-    const button = screen.getByRole('button', { name: '归档' });
+    render(<Button>提交</Button>);
+    const button = screen.getByRole('button', { name: '提交' });
     expect(button).toBeInTheDocument();
     expect(button).toHaveClass(
       'au-button',
@@ -66,11 +66,11 @@ describe('Button', () => {
   it('loading 时显示指示器、设置 aria 状态并阻止点击', () => {
     const onClick = vi.fn();
     render(
-      <Button loading loadingText="归档中" onClick={onClick}>
+      <Button loading loadingText="提交中" onClick={onClick}>
         提交
       </Button>,
     );
-    const button = screen.getByRole('button', { name: '归档中' });
+    const button = screen.getByRole('button', { name: '提交中' });
     expect(button).toHaveAttribute('aria-busy', 'true');
     expect(button).toHaveAttribute('aria-disabled', 'true');
     expect(button).not.toBeDisabled();

@@ -9,9 +9,7 @@
  *   3. 响应系数：--au-texture-scale / --au-lighting-scale，语义参数输入
  *      （实验台滑杆或调用方写入），材质类用 calc 把"档位 × 系数"写入入口。
  *
- * 注意：材质基色（--au-material-paper-base / --au-material-film-base）与
- * 随主题切换的 film 纹理图源（--au-texture-film-grain-image）是身份要素，
- * 必须随明暗主题重映射，定义在 theme/default.css，不在本文件。
+ * 所有材质沿用主题表面色。
  *
  * 已实现材质：plain / paper / film；油墨 / 金属 / 木质 / 烟熏玻璃为后续计划。
  */
@@ -32,14 +30,14 @@
   /* —— 档位：各材质的纹理增益基准（scale = 1 时的默认质感） —— */
   /* 哑光与胶片的纹理档位随主题变化，见 theme/default.css。 */
   /* 纸浆和短纤维共用一张透明底图，强度统一在此缩放。 */
-  --au-texture-paper-grain-opacity: 0.55;
+  --au-texture-paper-grain-opacity: 0.24;
 
   /* —— 入口：暗角强度（组件 ::after 消费），默认关闭 —— */
   --au-material-vignette-opacity: 0;
 
   /* —— 档位：各材质的暗角增益基准（paper 是灯光下的纸张渐暗，film 是镜头光学暗角） —— */
-  --au-material-paper-vignette-opacity: 0.38;
-  --au-material-film-vignette-opacity: 0.55;
+  --au-material-paper-vignette-opacity: 0.22;
+  --au-material-film-vignette-opacity: 0.22;
 
   /* —— 响应系数输入：默认无缩放；实验台滑杆写这两个值，不直接写档位/入口 —— */
   --au-texture-scale: 1;

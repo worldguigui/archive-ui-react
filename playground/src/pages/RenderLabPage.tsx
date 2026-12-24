@@ -52,8 +52,7 @@ type BlendMode = (typeof BLEND_MODES)[number];
 
 const BASES = [
   { label: '深底', value: 'var(--au-color-bg-elevated)' },
-  { label: '纸底', value: 'var(--au-material-paper-base)' },
-  { label: '胶片底', value: 'var(--au-material-film-base)' },
+  { label: '表面', value: 'var(--au-color-ground)' },
 ] as const;
 
 const TILE_SIZES = ['128', '256', '512', 'cover'] as const;
@@ -93,7 +92,7 @@ const DIM_MATERIALS = [
 ] as const;
 
 /** 八、构成变体库（L4 草案）——边框 / 角饰 / 分隔线 / 印章的多样性试验。
- *  依据维度 04：一级母题（几何装饰、档案标记、编辑排版）与线条四级规范；
+ *  依据维度 04：一级母题（几何装饰、编号标记、编辑排版）与线条四级规范；
  *  pg-frame 草案类与装饰 span 即转正后的 DOM / class 形态样本。 */
 const FRAME_VARIANTS = [
   { id: 'broken', name: '局部断开边界', note: '边线在四角断开，断口带定位刻度（结构线 + 定位线）' },
@@ -102,7 +101,7 @@ const FRAME_VARIANTS = [
   {
     id: 'caption',
     name: '文字融入边框',
-    note: '上边线在编号牌位断开（档案标记母题 · numeric 字体）',
+    note: '上边线在编号牌位断开（编号标记母题 · numeric 字体）',
   },
   { id: 'emblem', name: '纹章落款', note: '右下签名纹章（Signature 素材，致敬性复用）' },
 ] as const;
@@ -184,7 +183,7 @@ function FrameSpecimen({ spec }: { spec: (typeof FRAME_VARIANTS)[number] }) {
   );
 }
 
-/** 材质样品陈列（正式材质的展示色块；paper 保留中调底色作 C3 对照线） */
+/** 材质样品陈列（正式材质的展示色块） */
 const MATERIAL_SPECIMENS = [
   {
     id: 'plain',
@@ -195,10 +194,10 @@ const MATERIAL_SPECIMENS = [
   },
   {
     id: 'paper',
-    name: 'paper · 书纸（中调羊皮纸对照）',
+    name: 'paper · 书纸',
     asset: 'paper-grain.svg',
-    intent: '中调底色、宽幅侧光、短纤维与轻暗角',
-    confirm: '状态：已验收转正；正式底色为深棕 #332a23（决策 005 · C3），此处保留中调对照',
+    intent: '主题底色、宽幅侧光、短纤维与轻暗角',
+    confirm: '共用主题表面色，使用短纤维纹理',
   },
   {
     id: 'film',
@@ -436,7 +435,7 @@ export function RenderLabPage() {
                 <div
                   className="pg-lab__cell-canvas"
                   style={{
-                    backgroundColor: 'var(--au-material-paper-base)',
+                    backgroundColor: 'var(--au-color-ground)',
                     backgroundImage: `url("${SOURCES[id].url}")`,
                     backgroundBlendMode: mode,
                     // 整幅构图资产（film SVG / 真实底片照片）不可平铺（见资产文件头约束），
@@ -461,11 +460,7 @@ export function RenderLabPage() {
 
       <section className="pg-lab">
         <h3 className="pg-subheading">五、材质样品区（正式材质 · 陈列）</h3>
-        <p className="pg-note">
-          三材质无干扰色块陈列（参数明细见 docs/materials/）。 paper
-          色块保留中调羊皮纸底色，作为正式深棕底（决策 005 · C3）的对照线；
-          其余色块值与正式材质类一致。
-        </p>
+        <p className="pg-note">三种材质使用相同的主题表面色，对照纹理与暗角。</p>
         <div className="pg-lab__specimens">
           {MATERIAL_SPECIMENS.map((specimen) => (
             <figure key={specimen.id} className="pg-lab__specimen">
@@ -579,7 +574,7 @@ export function RenderLabPage() {
         <h3 className="pg-subheading">八、构成变体库（L4 · 草案）</h3>
         <p className="pg-note">
           边框、角饰、分隔线、印章、纹样的多样性试验，回应"当前只有一种极细几何线框"的问题。
-          依据维度 04 的一级母题（几何装饰、档案标记、编辑排版）与线条四级规范， 颜色全部取语义
+          依据维度 04 的一级母题（几何装饰、编号标记、编辑排版）与线条四级规范， 颜色全部取语义
           Token、不透明度取装饰分级 Token。 基座统一为 plain 中性材质（构成先行）；au-panel
           的两个伪元素已被纹理 / 光影槽占用， 构成装饰走真实 span 子元素（与 corners 同一模式）——
           这里的 pg-frame 草案类与 span 结构即转正后的 DOM / class 形态。

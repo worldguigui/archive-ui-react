@@ -1,8 +1,10 @@
 /* 书纸。底色和照明按主题成对，纤维保持固有尺寸。
  * 纹理与暗角独立缩放，关闭暗角时仍保留纸面的环境光。 */
 .au-material--paper {
-  --au-material-base: var(--au-material-paper-base);
-  --au-material-atmosphere-image: var(--au-surface-paper-light);
+  --au-material-grain-blend: luminosity;
+  --au-material-grain-size: auto;
+  --au-material-grain-repeat: repeat;
+  --au-material-grain-position: 0% 0%;
   --au-material-grain-image: var(--au-texture-grain-image);
   --au-material-vignette-image: var(--au-gradient-paper-falloff);
   --au-texture-grain-opacity: calc(var(--au-texture-paper-grain-opacity) * var(--au-texture-scale));

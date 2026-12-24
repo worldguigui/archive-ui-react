@@ -82,7 +82,7 @@ Primitive（原始值）→ Semantic（用途映射）→ Component（组件引�
 ```
 
 - **Primitive**：`src/foundations/tokens/primitives.css` 等 Token 文件。只表达"有哪些值"，组件**禁止直接引用**。
-- **Semantic**：`src/foundations/theme/default.css`。按用途命名（`--au-color-bg-canvas` 等），暗色档案为默认主题，`[data-theme='light']` 提供亮色羊皮纸变体。
+- **Semantic**：`src/foundations/theme/default.css`。按用途命名（`--au-color-bg-canvas` 等），暗色为默认主题，`[data-theme='light']` 提供亮色变体。
 - **Component**：组件样式只引用 Semantic 层变量，不硬编码视觉数值。
 
 TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供脚本场景（Playground 主题编辑器、未来的主题工具）使用。
@@ -97,7 +97,7 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 
 - 整体饱和度受控；
 - 暗部不是纯黑，而是带色相的深色（墨色系）；
-- 高光不是纯白，而是偏暖的灰白（象牙/羊皮纸）；
+- 高光不是纯白，而是偏暖的灰白（象牙与暖灰）；
 - 强调色集中使用，不同时抢夺注意力；
 - 冷暖关系服务于场景（环境光冷暖由光影 Token 承担，而非大面积色块）。
 
@@ -112,7 +112,7 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 | `--au-oxide` | `#A65332` | Oxide | 锈橙强调（油墨/灯光/标记） |
 | `--au-antique-gold` | `#B18A55` | Antique Gold | 古金强调（文字/金属装饰） |
 | `--au-metal-hi` / `--au-metal-lo` | `#C2A06B` / `#6D5237` | 旧金属高/低光 | 金属渐变端点 |
-| `--au-parchment` | `#D5C6A7` | Parchment | 羊皮纸 |
+| `--au-parchment` | `#D5C6A7` | Parchment | 暖灰色值 |
 | `--au-ivory` | `#E8E0D1` | Ivory | 主文本（暗色主题） |
 | `--au-fog-blue` | `#667B89` | Fog Blue | 冷色氛围（雨夜/环境雾） |
 | `--au-moss` | `#58604B` | Moss | 植物园场景 |
@@ -123,7 +123,7 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 
 ### Semantic 映射（已实现）
 
-| 语义 Token | 暗色档案（默认） | 亮色羊皮纸（`data-theme="light"`） | 用途 |
+| 语义 Token | 暗色（默认） | 亮色（`data-theme="light"`） | 用途 |
 |---|---|---|---|
 | `--au-color-bg-canvas` | Ink Black | `#E9E2D2` | 页面画布 |
 | `--au-color-bg-surface` | `#1A2227` | `#F2EBE2` | 一级表面 |

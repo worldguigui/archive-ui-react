@@ -386,7 +386,7 @@ code {
   height: 120px;
   border: var(--au-border-width-hairline) solid var(--au-color-border-subtle);
   border-radius: var(--au-radius-small);
-  background-color: var(--au-material-paper-base);
+  background-color: var(--au-color-ground);
   /* 宽定高随：保持资产固有纵横比，横版资产（如底片整幅）不被压扁 */
   background-size: 160px auto;
   background-repeat: repeat;
@@ -671,12 +671,9 @@ code {
   background-image: url('../../src/assets/textures/Signature-3079.webp');
 }
 
-/* 第五区使用正式材质，仅保留 C3 约定的中调纸面对照。 */
+/* 第五区使用正式材质。 */
 .pg-lab__sample {
   height: 300px;
-}
-.pg-lab__sample.au-material--paper {
-  --au-material-paper-base: #6e5a3c;
 }
 
 /*
@@ -722,7 +719,7 @@ code {
 
 /*
  * 八、构成变体库（RenderLab · L4 草案，pg-frame 命名空间，验收后转正为 au 装饰 API）。
- * 依据 design-system 维度 04：一级母题（几何装饰、档案标记、编辑排版）与线条四级规范；
+ * 依据 design-system 维度 04：一级母题（几何装饰、编号标记、编辑排版）与线条四级规范；
  * 颜色全部取语义 Token，不透明度取装饰分级 Token。
  * 基座 = au-panel + plain 材质（构成先行的中性画布）。
  * 约束：au-panel 的 ::before 与 ::after 已被纹理槽 / 光影槽占用，
@@ -810,7 +807,7 @@ code {
   top: calc(50% - 4px);
 }
 
-/* F4 文字融入边框：上边线在编号牌位断开，牌内嵌编号（档案标记母题，numeric 字体） */
+/* F4 文字融入边框：上边线在编号牌位断开，牌内嵌编号（编号标记母题，numeric 字体） */
 .pg-frame--caption {
   border-top-color: transparent;
 }

@@ -3,7 +3,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/#components/archive-header');
 });
 test('合订本内容跟随参考画稿，画框与成像独立', async ({ page }) => {
-  const archive = page.getByRole('region', { name: '档案组件' });
+  const archive = page.getByRole('region', { name: '图文组件' });
   const cover = archive.locator('.au-cover');
   const image = cover.getByRole('img');
   await image.scrollIntoViewIfNeeded();

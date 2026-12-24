@@ -46,12 +46,12 @@ export function ArchiveDemo({
     ['04', '底片', 'film-frame', '012'],
   ];
   return (
-    <section className="pg-archive" aria-label="档案组件">
+    <section className="pg-archive" aria-label="图文组件">
       <ArchiveHeader
         id="components/archive-header"
         headingLevel={2}
         size="lg"
-        title="沿岸观测档案"
+        title="沿岸观测记录"
         archiveNo="M4 / FIELD ARCHIVES"
         subtitle="海岸电台与盐湖观测站 · 合订本"
         actions={

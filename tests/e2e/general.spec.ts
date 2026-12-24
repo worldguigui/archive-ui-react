@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('键盘操作、焦点环、浮层定位和移除标签', async ({ page }) => {
-  const trigger = page.getByRole('button', { name: '收藏档案' });
+  const trigger = page.getByRole('button', { name: '收藏内容' });
   await page.getByRole('button', { name: '小号书签' }).focus();
   await page.keyboard.press('Tab');
   await expect(trigger).toBeFocused();
@@ -38,7 +38,7 @@ test('明暗主题的状态色、禁用文字和静态加载占位', async ({ pa
     'color',
     'rgb(139, 131, 119)',
   );
-  await page.getByRole('button', { name: '切换到亮色羊皮纸' }).click();
+  await page.getByRole('button', { name: '切换到亮色' }).click();
   await expect(badge).toHaveCSS('color', 'rgb(140, 62, 38)');
   await expect(page.locator('.au-button--danger .au-button__label')).toHaveCSS(
     'color',
@@ -100,7 +100,7 @@ test('实色按钮的纸墨映射随主题反转，静态面板悬停保持原�
   await expect(panel).toHaveCSS('box-shadow', shadow);
   await expect(button).toHaveCSS('background-color', 'rgb(232, 224, 209)');
   await expect(button).toHaveCSS('color', 'rgb(17, 16, 15)');
-  await page.getByRole('button', { name: '切换到亮色羊皮纸' }).click();
+  await page.getByRole('button', { name: '切换到亮色' }).click();
   await expect(button).toHaveCSS('background-color', 'rgb(41, 34, 30)');
   await expect(button).toHaveCSS('color', 'rgb(233, 226, 210)');
 });

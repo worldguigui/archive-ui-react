@@ -27,7 +27,7 @@ export const primitives = {
 
 export type ColorPrimitives = typeof primitives;
 
-/** 暗色档案主题（默认）的语义色。 */
+/** 暗色主题（默认）的语义色。 */
 export const semanticDark = {
   focusRing: '#fd9258',
   statusSuccessText: '#c3cbb4',
@@ -60,7 +60,7 @@ export const semanticDark = {
   shadow: 'rgba(0, 0, 0, 0.45)',
 } as const;
 
-/** 亮色羊皮纸主题（data-theme="light"）的语义色。 */
+/** 亮色主题（data-theme="light"）的语义色。 */
 export const semanticLight = {
   focusRing: '#c25522',
   statusSuccessText: '#4e5b42',

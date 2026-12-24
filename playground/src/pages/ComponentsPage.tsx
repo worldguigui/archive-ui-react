@@ -146,7 +146,7 @@ export function ComponentsPage({
             {showArt ? '收起插画' : '显示插画'}
           </Button>
           <Button size="sm" variant="outline" onClick={changeTheme}>
-            {light ? '切换到暗色档案' : '切换到亮色羊皮纸'}
+            {light ? '切换到暗色' : '切换到亮色'}
           </Button>
         </div>
       </div>
@@ -156,7 +156,7 @@ export function ComponentsPage({
         <a href="#components/input-group">征稿设置</a>
         <a href="#components/image-preview">样张校阅</a>
         <a href="#components/layout">阅读布局</a>
-        <a href="#components/archive-header">档案合订本</a>
+        <a href="#components/archive-header">图文合订本</a>
         <a href="#components/table">录音目录</a>
         <a href="#components/card">图像样张</a>
         <a href="#components/popover">浮层演示</a>
@@ -306,7 +306,7 @@ export function ComponentsPage({
                   <Button tone="danger" disabled>
                     删除
                   </Button>
-                  <Button variant="ghost" loading loadingText="归档中">
+                  <Button variant="ghost" loading loadingText="提交中">
                     提交
                   </Button>
                 </div>
@@ -328,7 +328,7 @@ export function ComponentsPage({
                       placement={i === 1 ? 'top' : 'bottom'}
                       trigger={
                         <IconButton
-                          aria-label={['小号书签', '收藏档案', '圆形书签'][i]}
+                          aria-label={['小号书签', '收藏内容', '圆形书签'][i]}
                           aria-pressed={saved}
                           size={size}
                           variant={i === 0 ? 'ghost' : i === 1 ? 'outline' : 'solid'}
@@ -357,7 +357,7 @@ export function ComponentsPage({
                     arrow={false}
                     trigger={<Button variant="link">查看长提示</Button>}
                   >
-                    每份卷宗都有唯一的馆藏编号。请在申请调阅时注明编号、卷次和所需页码。
+                    每条记录都有唯一编号。提交反馈时，请注明编号、修改日期和相关内容。
                   </Tooltip>
                 </div>
               </div>
@@ -421,7 +421,7 @@ export function ComponentsPage({
                   <Tag disabled onRemove={() => setTag(false)}>
                     原件
                   </Tag>
-                  <Tag style={{ maxWidth: '10em' }}>第七次馆藏文献修订版附录</Tag>
+                  <Tag style={{ maxWidth: '10em' }}>第七次资料文献修订版附录</Tag>
                 </div>
               </div>
             </section>
@@ -433,14 +433,14 @@ export function ComponentsPage({
                 <Spinner size="sm" tone="muted" />
                 <Spinner tone="accent" />
                 <Spinner tone="gold" size="lg" aria-hidden />
-                正在调阅馆藏…
+                正在查看资料…
               </div>
             </section>
             <section id="components/skeleton" className="pg-example">
               <Typography variant="title" as="h2" italic tone="secondary">
                 Skeleton
               </Typography>
-              <div className="pg-specimens__loading" aria-busy="true" aria-label="正在加载档案">
+              <div className="pg-specimens__loading" aria-busy="true" aria-label="正在加载记录">
                 <Skeleton variant="circle" width={40} />
                 <Skeleton lines={3} />
                 <Skeleton variant="rect" height={64} width={64} animation="none" />

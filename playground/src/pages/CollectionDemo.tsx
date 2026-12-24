@@ -146,7 +146,7 @@ function Desk() {
       </div>
       <Breadcrumb
         id="components/breadcrumb"
-        items={[{ label: '馆藏', href: '#components' }, { label: '声音' }, { label: '电台录音' }]}
+        items={[{ label: '资料', href: '#components' }, { label: '声音' }, { label: '电台录音' }]}
       />
       <Typography variant="heading" as="h2">
         观测站录音目录
@@ -156,7 +156,7 @@ function Desk() {
         current={step}
         clickable
         onStepClick={(i) => advance(i)}
-        items={['接收', '核对', '归档'].map((title) => ({ title }))}
+        items={['接收', '核对', '提交'].map((title) => ({ title }))}
       />
       <Progress
         id="components/progress"
@@ -270,13 +270,13 @@ export function CollectionDemo({ study, art }: { study: Study; art: boolean }) {
         variant="editorial"
         eyebrow="FIG. 03 / FIELD NOTES"
         title="沿岸手记"
-        meta="观测档案 · 第三册"
+        meta="观测记录 · 第三册"
         material="paper"
       >
         <div className="pg-plates__body">
           <Tabs id="components/tabs" value={treatment} onValueChange={set}>
             <TabsList aria-label="图像处理">
-              {['原图', '档案', '胶片'].map((label, i) => (
+              {['原图', '柔调', '胶片'].map((label, i) => (
                 <TabsTrigger key={label} value={['none', 'archival', 'film'][i]}>
                   {label}
                 </TabsTrigger>

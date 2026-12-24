@@ -19,7 +19,7 @@
 | 氛围层（L1 子层） | `--au-surface-light`，沿 122° 由亮到暗，日景减轻阴影 | 语义层（主题） |
 | 纹理资产 | `plain-matte.svg`（512 可平铺，双层：纵深斑驳 + gamma 压制微颗粒） | tokens 登记 |
 | 显示形态 | 固有尺寸 · `repeat` | 入口默认 |
-| 纹理档位 | `暗 0.32 / 亮 0.20 × --au-texture-scale` | 主题档位 |
+| 纹理档位 | `暗 0.24 / 亮 0.16 × --au-texture-scale` | 主题档位 |
 | 混合模式 | `normal`（alpha 调制层） | 入口默认 |
 | 暗角 | `0`（无光照响应） | 材质类 |
 
@@ -29,7 +29,7 @@
 --au-material-base              ← 语义层 ground
 --au-material-atmosphere-image  ← 纵深渐变
 --au-material-grain-image       ← --au-texture-plain-grain-image
---au-texture-grain-opacity      ← 暗 0.32 / 亮 0.20 × scale
+--au-texture-grain-opacity      ← 暗 0.24 / 亮 0.16 × scale
 --au-material-vignette-opacity  ← 0
 ```
 

@@ -8,32 +8,32 @@
 ## 视觉目标
 
 真实摄影底片的乳剂表面：multiply 混合下的黑场 + 底色划痕、尘点，
-叠加镜头光学暗角。区别于 paper 的锚点：暗场 + 真实划痕 vs 暖调纸 + 短纤维。
+叠加镜头光学暗角。区别于 paper 的锚点：暗场 + 真实划痕 vs 纸面短纤维。
 
 ## 参数总表
 
 | 参数 | 值 | 权威来源 |
 | --- | --- | --- |
-| 基色 | 暗 `#2e2925` / 亮 `#ddd7c9` | 主题层 |
+| 基色 | 主题表面色 | --au-color-ground |
 | 纹理资产 | 主题成对：`film-emulsion.webp`（暗版，黑场+亮划痕，1285×565，28.7KB）/ `film-emulsion-light.webp`（亮版反转图，浅场+深划痕，25.2KB），均为灰度、无烘焙暗角、已裁除齿孔 | 主题层图源 |
 | 显示形态 | `cover` · `center` · `no-repeat`（裁切边缘划痕断开，不可平铺） | 材质类 |
-| 纹理档位 | `暗 0.68 / 亮 0.38 × --au-texture-scale`（multiply 下强度语义 = 黑场压暗程度，非纹理淡出） | 主题档位 |
+| 纹理档位 | `暗 0.12 / 亮 0.18 × --au-texture-scale`（multiply 下强度语义 = 黑场压暗程度，非纹理淡出） | 主题档位 |
 | 混合模式 | `multiply`（不透明亮度图的必要混合） | 材质类 |
-| 氛围层 | 无（宏观明暗归 L3） | 材质类 |
-| 暗角 | `--au-gradient-vignette-lens`（双拐点镜头曲线）· `0.55 × --au-lighting-scale` | 材质类 |
+| 氛围层 | 主题环境光 | 材质类 |
+| 暗角 | `--au-gradient-vignette-lens`（双拐点镜头曲线）· `0.22 × --au-lighting-scale` | 材质类 |
 
 ## 消费入口
 
 ```
---au-material-base              ← --au-material-film-base（主题层）
+--au-material-base              ← --au-color-ground（主题层）
 --au-material-grain-image       ← --au-texture-film-grain-image（主题层，成对）
 --au-material-grain-size        ← cover
 --au-material-grain-position    ← center
 --au-material-grain-repeat      ← no-repeat
 --au-material-grain-blend       ← multiply
---au-texture-grain-opacity      ← 暗 0.68 / 亮 0.38 × scale
+--au-texture-grain-opacity      ← 暗 0.12 / 亮 0.18 × scale
 --au-material-vignette-image    ← --au-gradient-vignette-lens
---au-material-vignette-opacity  ← 0.55 × lighting-scale
+--au-material-vignette-opacity  ← 0.22 × lighting-scale
 ```
 
 ## 组合与边界

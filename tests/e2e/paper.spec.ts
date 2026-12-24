@@ -34,16 +34,16 @@ test('纸面明暗样张与实际 Panel 档位一致，纹理和暗角独立控�
   const darkSheet = await layers(dark);
   const lightSheet = await layers(light);
   expect(darkSheet).toMatchObject({
-    color: 'rgb(51, 42, 35)',
-    grain: '0.55',
-    vignette: '0.38',
+    color: 'color(srgb 0.133333 0.172549 0.196078)',
+    grain: '0.24',
+    vignette: '0.22',
     repeat: 'repeat',
   });
   expect(lightSheet).toMatchObject({
-    color: 'rgb(236, 225, 198)',
+    color: 'color(srgb 0.980392 0.960784 0.92549)',
     texture: darkSheet.texture,
-    grain: '0.55',
-    vignette: '0.38',
+    grain: '0.24',
+    vignette: '0.22',
   });
   expect(lightSheet.light).not.toBe(darkSheet.light);
   expect(lightSheet.falloff).not.toBe(darkSheet.falloff);
@@ -64,7 +64,7 @@ test('纸面明暗样张与实际 Panel 档位一致，纹理和暗角独立控�
   await page.getByRole('button', { name: 'Components' }).click();
   const real = page.locator('[id="components/panel"] .au-material--paper');
   expect(await layers(real)).toEqual(darkSheet);
-  await page.getByRole('button', { name: '切换到亮色羊皮纸' }).click();
+  await page.getByRole('button', { name: '切换到亮色' }).click();
   expect(await layers(real)).toEqual(lightSheet);
 });
 
@@ -75,8 +75,10 @@ test('窄屏材质切换不串用纸面纹理和照明', async ({ page }) => {
   const initial = await layers(dark);
   await page.getByRole('button', { name: '哑光' }).click();
   expect(await textureFilters(dark)).toContain('m-grain-light');
+  expect((await layers(dark)).color).toBe(initial.color);
   expect((await layers(dark)).vignette).toBe('0');
   await page.getByRole('button', { name: '胶片' }).click();
+  expect((await layers(dark)).color).toBe(initial.color);
   expect((await layers(dark)).texture).toContain('film-emulsion.webp');
   await page.getByRole('button', { name: '书纸' }).click();
   expect(await layers(dark)).toEqual(initial);
@@ -89,13 +91,13 @@ test('哑光和胶片按主题分配纹理强度，样品区复用正式材质',
   const light = page.getByRole('region', { name: '亮色样张' });
   await page.getByRole('button', { name: '哑光' }).click();
   const matte = await layers(dark);
-  expect(matte.grain).toBe('0.32');
-  expect((await layers(light)).grain).toBe('0.2');
+  expect(matte.grain).toBe('0.24');
+  expect((await layers(light)).grain).toBe('0.16');
   await page.getByRole('button', { name: '胶片' }).click();
   const film = await layers(dark);
-  expect(film).toMatchObject({ grain: '0.68', vignette: '0.55', repeat: 'no-repeat' });
+  expect(film).toMatchObject({ grain: '0.12', vignette: '0.22', repeat: 'no-repeat' });
   expect(await layers(light)).toMatchObject({
-    grain: '0.38',
+    grain: '0.18',
     texture: expect.stringContaining('film-emulsion-light.webp'),
   });
   await page.getByRole('slider', { name: '纹理强度' }).press('Home');
@@ -104,4 +106,28 @@ test('哑光和胶片按主题分配纹理强度，样品区复用正式材质',
   await expect(page.locator('.pg-lab__sample')).toHaveCount(3);
   expect(await layers(page.locator('.pg-lab__sample.au-material--plain'))).toEqual(matte);
   expect(await layers(page.locator('.pg-lab__sample.au-material--film'))).toEqual(film);
+});
+
+test('订单后台切换主题时三种材质共用底色，筛选保留状态', async ({ page }) => {
+  await page.goto('/#admin');
+  const panels = page.locator('.au-panel');
+  await expect(panels).toHaveCount(3);
+  await page.getByLabel('搜索订单').fill('耳机');
+  let previous = '';
+  for (const name of ['暗色', '亮色']) {
+    await page.getByRole('radio', { name }).click();
+    const colors = await panels.evaluateAll((items) =>
+      items.map((el) => getComputedStyle(el).backgroundColor),
+    );
+    expect(new Set(colors).size).toBe(1);
+    const lights = await panels.evaluateAll((items) =>
+      items.map((el) => getComputedStyle(el).backgroundImage),
+    );
+    expect(new Set(lights).size).toBe(1);
+    expect(colors[0]).not.toBe(previous);
+    previous = colors[0];
+    await expect(page.locator('tbody tr')).toHaveCount(2);
+  }
+  await page.getByText('重置').click();
+  await expect(page.locator('tbody tr')).toHaveCount(4);
 });

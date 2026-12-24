@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('画稿保留观察方式，局部主题独立于页面主题', async ({ page }) => {
   await page.goto('/#components');
-  await page.getByRole('button', { name: '切换到亮色羊皮纸' }).click();
+  await page.getByRole('button', { name: '切换到亮色' }).click();
   await page.getByRole('button', { name: 'Overview' }).click();
   const study = page.getByRole('region', { name: '画面与排版' });
   const picture = study.getByRole('img');
@@ -25,7 +25,7 @@ test('画稿保留观察方式，局部主题独立于页面主题', async ({ pa
   await expect(picture).toHaveCSS('filter', 'none');
   await expect(picture).not.toHaveCSS('transform', 'none');
   await open.click();
-  await expect(page.getByRole('button', { name: '切换到暗色档案' })).toBeVisible();
+  await expect(page.getByRole('button', { name: '切换到暗色' })).toBeVisible();
 });
 
 test('窄屏能查看三幅完整画稿和大形，主题环境色不改变正文和状态色', async ({ page }) => {

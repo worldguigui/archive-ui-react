@@ -7,13 +7,13 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:5173',
+    baseURL: 'http://127.0.0.1:5278',
     ...devices['Desktop Chrome'],
   },
   webServer: {
-    command: 'pnpm dev',
-    url: 'http://localhost:5173',
-    reuseExistingServer: true,
+    command: 'pnpm dev --host 127.0.0.1 --port 5278 --strictPort',
+    url: 'http://127.0.0.1:5278',
+    reuseExistingServer: false,
     timeout: 60_000,
   },
 });

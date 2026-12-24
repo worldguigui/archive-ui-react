@@ -1,6 +1,6 @@
 /*
  * 语义 Token 层 —— 把 Primitive 值按"用途"映射给组件。
- * 默认主题：暗色档案（Ink Archival，参照游戏内档案/榜单类界面）。
+ * 默认主题：暗色。
  * 组件一律引用本层变量，不得引用 primitives 层，不得硬编码色值。
  */
 :root,
@@ -56,26 +56,17 @@
   --au-color-accent-primary: #a14b37;
   --au-color-accent-gold: #c99a70;
 
-  /* 材质基色：材质身份色调，与语义色同层管理、随主题重映射
-     （paper 羊皮纸调 / film 银盐冷调；透明纹理资产叠加其上构成完整材质） */
-  --au-material-paper-base: #332a23;
-  --au-surface-paper-light: linear-gradient(
-    122deg,
-    rgba(220, 198, 162, 0.095),
-    rgba(175, 185, 192, 0.048) 52%,
-    rgba(22, 28, 34, 0.16)
-  );
+  /* 材质只控制纹理与明暗衰减。 */
   --au-gradient-paper-falloff: radial-gradient(
-    ellipse 94% 115% at 46% 42%,
-    transparent 32%,
-    rgba(23, 16, 12, 0.45)
+    ellipse at center,
+    transparent 35%,
+    rgb(0 0 0 / 32%)
   );
-  --au-material-film-base: #2e2925;
-  --au-texture-plain-grain-opacity: 0.32;
-  --au-texture-film-grain-opacity: 0.68;
+  --au-texture-plain-grain-opacity: 0.24;
+  --au-texture-film-grain-opacity: 0.12;
 
   /* film 纹理图源：真实底片乳剂亮度图按主题成对（同为 multiply 混合）——
-     暗版 = 黑场 + 亮划痕（暗主题：黑场压暗、划痕透出暖褐底色）；
+     暗版 = 黑场 + 亮划痕（暗主题：黑场压暗、划痕透出主题底色）；
      亮版 = 反转亮度图，浅场 + 深划痕（亮主题：类似照片印刷，保证文字对比度） */
   --au-texture-film-grain-image: url('../../assets/textures/film-emulsion.webp');
 
@@ -85,7 +76,7 @@
 }
 
 /*
- * 亮色主题：羊皮纸文档（Parchment Document）。
+ * 亮色主题。
  * 在根节点设置 data-theme="light" 生效；语义名不变，仅重新映射。
  */
 [data-theme='light'] {
@@ -137,28 +128,19 @@
   --au-color-overlay: rgba(41, 34, 30, 0.55);
   --au-color-shadow: rgba(53, 45, 37, 0.2);
 
-  /* 材质基色：亮主题下纸 / 胶片为羊皮纸亮调（纹理资产为透明层，底色决定观感） */
-  --au-material-paper-base: #ece1c6;
-  --au-surface-paper-light: linear-gradient(
-    122deg,
-    rgba(255, 252, 245, 0.53),
-    rgba(251, 247, 244, 0.32) 52%,
-    rgba(203, 210, 219, 0.16)
-  );
+  /* 材质只控制纹理与明暗衰减。 */
   --au-gradient-paper-falloff: radial-gradient(
-    ellipse 94% 115% at 46% 42%,
-    transparent 32%,
-    rgba(101, 83, 65, 0.18)
+    ellipse at center,
+    transparent 35%,
+    rgb(0 0 0 / 12%)
   );
-  --au-material-film-base: #ddd7c9;
-  --au-texture-plain-grain-opacity: 0.2;
-  --au-texture-film-grain-opacity: 0.38;
+  --au-texture-plain-grain-opacity: 0.16;
+  --au-texture-film-grain-opacity: 0.18;
 
   /* film 纹理亮主题换用反转亮度图（multiply 下浅场不变、划痕压深） */
   --au-texture-film-grain-image: url('../../assets/textures/film-emulsion-light.webp');
 
-  /* 暗角亮主题重映射：黑基暗角（tokens/lighting.css 默认值）在浅色纸面上
-     会形成突兀黑角；同形状改暖褐基、低强度，保持"灯光下的纸张渐暗"语义 */
+  /* 亮色主题降低暗角强度。 */
   --au-gradient-vignette: radial-gradient(
     ellipse at center,
     transparent 40%,
@@ -167,8 +149,8 @@
   --au-gradient-vignette-lens: radial-gradient(
     ellipse 120% 100% at 50% 46%,
     transparent 42%,
-    rgba(92, 75, 55, 0.14) 66%,
-    rgba(80, 64, 46, 0.45) 100%
+    rgba(0, 0, 0, 0.08) 66%,
+    rgba(0, 0, 0, 0.25) 100%
   );
 }
 

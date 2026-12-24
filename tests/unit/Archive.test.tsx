@@ -8,7 +8,7 @@ import { createRef } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { it, expect, vi } from 'vitest';
 import { Cover, Stamp, TableOfContents, FilmFrame } from '../../src';
-it('档案题头把编号、日期、标题和操作交给语义化元素', () => {
+it('记录题头把编号、日期、标题和操作交给语义化元素', () => {
   const ref = createRef<HTMLElement>();
   const onClick = vi.fn();
   render(
@@ -27,7 +27,7 @@ it('档案题头把编号、日期、标题和操作交给语义化元素', () =
   fireEvent.click(screen.getByRole('button'));
   expect(onClick).toHaveBeenCalledOnce();
 });
-it('卷宗标题为区域命名，多卷不重复 ID，材质和强度独立', () => {
+it('记录标题为区域命名，多卷不重复 ID，材质和强度独立', () => {
   render(
     <>
       <ArchivePanel
@@ -39,7 +39,7 @@ it('卷宗标题为区域命名，多卷不重复 ID，材质和强度独立', (
       >
         正文
       </ArchivePanel>
-      <ArchivePanel title="归档" archiveNo="002" material="plain" headingLevel={3} />
+      <ArchivePanel title="提交" archiveNo="002" material="plain" headingLevel={3} />
     </>,
   );
   const panel = screen.getByRole('region', { name: '签收' });
@@ -48,12 +48,12 @@ it('卷宗标题为区域命名，多卷不重复 ID，材质和强度独立', (
   expect(panel.style.getPropertyValue('--au-lighting-scale')).toBe('1.5');
   expect(panel).toHaveAttribute('aria-labelledby', screen.getByRole('heading', { level: 2 }).id);
   expect(panel.querySelector('header header')).toBeNull();
-  expect(screen.getByRole('region', { name: '归档' })).toHaveClass('au-material--plain');
+  expect(screen.getByRole('region', { name: '提交' })).toHaveClass('au-material--plain');
   expect(screen.getByRole('heading', { level: 3 }).id).not.toBe(
     screen.getByRole('heading', { level: 2 }).id,
   );
 });
-it('档案字段保留长文本和链接语义，关闭分隔线', () => {
+it('记录字段保留长文本和链接语义，关闭分隔线', () => {
   const ref = createRef<HTMLDListElement>();
   render(
     <ArchiveMetadata
@@ -128,7 +128,7 @@ it('封面复用图片处理，失败回退、更换图源和加载事件', () =
   expect(load).toHaveBeenCalledOnce();
   expect(screen.getByRole('img').parentElement).toHaveAttribute('data-treatment', 'none');
 });
-it('档案卡片以文章呈现，不留空封面，选中不伪造按钮', () => {
+it('记录卡片以文章呈现，不留空封面，选中不伪造按钮', () => {
   const props = { archiveNo: 'A3', title: '补录' };
   const view = render(<ArchiveCard {...props} metadata={[]} selected />);
   const card = screen.getByRole('article');

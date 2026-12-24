@@ -49,7 +49,7 @@ export function ThemeEditorPage() {
       <h2 className="pg-heading">Theme Editor</h2>
       <div className="pg-toolbar">
         <Button onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}>
-          切换到 {mode === 'dark' ? 'light（羊皮纸）' : 'dark（暗色档案）'} 模式
+          切换到 {mode === 'dark' ? '亮色' : '暗色'} 模式
         </Button>
         <Button variant="outline" onClick={resetVars}>
           重置变量
@@ -70,8 +70,8 @@ export function ThemeEditorPage() {
           ))}
         </div>
         <div className="pg-preview">
-          <Panel title="实时预览" material="paper" corners footer="ARCHIVE / 001 · LIVE PREVIEW">
-            <p>当前主题模式：{mode === 'dark' ? '暗色档案（默认）' : '亮色羊皮纸'}</p>
+          <Panel title="实时预览" material="paper" corners footer="SAMPLE / 001 · LIVE PREVIEW">
+            <p>当前主题模式：{mode === 'dark' ? '暗色（默认）' : '亮色'}</p>
             <p>
               组件颜色全部来自语义层 CSS Variables，编辑左侧变量即可实时预览； 语义层的修改不会影响
               Primitive 层的原始色板。
@@ -79,7 +79,7 @@ export function ThemeEditorPage() {
           </Panel>
           <Panel title="衬线与标注混排">
             <p>
-              正文使用编辑衬线角色（editorial），承担档案文本的文学气质；
+              正文使用编辑衬线角色（editorial），承担正文的文学气质；
               编号、时间与统计信息应使用等宽数字角色（numeric）。
             </p>
             <div className="pg-toolbar">

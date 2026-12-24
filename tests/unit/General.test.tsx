@@ -16,8 +16,8 @@ describe('Typography', () => {
         label: 'SPAN',
         numeric: 'SPAN',
       };
-      render(<Typography variant={variant}>卷宗</Typography>);
-      const el = screen.getByText('卷宗');
+      render(<Typography variant={variant}>记录</Typography>);
+      const el = screen.getByText('记录');
       expect(el.tagName).toBe(tags[variant]);
       expect(el).toHaveClass('au-typography', `au-typography--${variant}`);
     },
@@ -197,14 +197,14 @@ describe('Badge', () => {
   it('圆点和子元素各自保留可访问名称，隐藏计数仍保留子元素', () => {
     const { rerender } = render(
       <Badge dot label="在线" tone="success">
-        <button>档案</button>
+        <button>记录</button>
       </Badge>,
     );
     expect(screen.getByRole('img', { name: '在线' })).toBeVisible();
-    const button = screen.getByRole('button', { name: '档案' });
+    const button = screen.getByRole('button', { name: '记录' });
     rerender(
       <Badge count={0}>
-        <button>档案</button>
+        <button>记录</button>
       </Badge>,
     );
     expect(button).toBeVisible();
@@ -259,7 +259,7 @@ describe('Avatar', () => {
     const { rerender } = render(
       <Avatar
         src="one"
-        name="档案馆"
+        name="设计组"
         ref={ref}
         id="avatar"
         className="sample"
@@ -269,16 +269,16 @@ describe('Avatar', () => {
     );
     expect(ref.current).toHaveClass('au-avatar', 'sample', 'au-avatar--square');
     expect(ref.current).toHaveAttribute('id', 'avatar');
-    fireEvent.error(screen.getByAltText('档案馆'));
+    fireEvent.error(screen.getByAltText('设计组'));
     expect(error).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('img', { name: '档案馆' })).toHaveTextContent('档案');
-    rerender(<Avatar src="two" name="档案馆" alt="馆长" fallback="?" />);
+    expect(screen.getByRole('img', { name: '设计组' })).toHaveTextContent('设计');
+    rerender(<Avatar src="two" name="设计组" alt="组长" fallback="?" />);
     expect(screen.getByText('?')).toBeVisible();
-    const image = screen.getByAltText('馆长');
+    const image = screen.getByAltText('组长');
     fireEvent.load(image);
-    expect(screen.getByRole('img', { name: '馆长' })).toBe(image);
+    expect(screen.getByRole('img', { name: '组长' })).toBe(image);
     expect(screen.queryByText('?')).toBeNull();
-    rerender(<Avatar name="档案馆" alt="" />);
+    rerender(<Avatar name="设计组" alt="" />);
     expect(screen.queryByRole('img')).toBeNull();
   });
 });

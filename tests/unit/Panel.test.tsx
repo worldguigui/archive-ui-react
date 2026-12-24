@@ -4,8 +4,8 @@ import { Panel } from '../../src/components/data-display/Panel';
 
 describe('Panel', () => {
   it('渲染标题与内容', () => {
-    render(<Panel title="卷宗">内容文本</Panel>);
-    expect(screen.getByText('卷宗')).toBeInTheDocument();
+    render(<Panel title="记录">内容文本</Panel>);
+    expect(screen.getByText('记录')).toBeInTheDocument();
     expect(screen.getByText('内容文本')).toBeInTheDocument();
   });
 
@@ -38,7 +38,7 @@ describe('Panel', () => {
   });
 
   it('渲染 footer 区域', () => {
-    render(<Panel footer="档案编号 001">内容</Panel>);
-    expect(screen.getByText('档案编号 001')).toBeInTheDocument();
+    render(<Panel footer="记录编号 001">内容</Panel>);
+    expect(screen.getByText('记录编号 001')).toBeInTheDocument();
   });
 });

@@ -8,8 +8,10 @@
  * 因此材质类与组件类之间不存在同特异性覆盖，与样式表顺序无关。
  */
 .au-material--plain {
-  --au-material-base: var(--au-color-ground);
-  --au-material-atmosphere-image: var(--au-surface-light);
+  --au-material-grain-blend: normal;
+  --au-material-grain-size: auto;
+  --au-material-grain-repeat: repeat;
+  --au-material-grain-position: 0% 0%;
   --au-material-grain-image: var(--au-texture-plain-grain-image);
   --au-texture-grain-opacity: calc(var(--au-texture-plain-grain-opacity) * var(--au-texture-scale));
   --au-material-vignette-opacity: 0;

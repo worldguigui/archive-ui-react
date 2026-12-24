@@ -11,7 +11,7 @@ test('从画风研究带入画稿，在图录里可以分开改变主题与画�
   await expect(hero).toHaveAttribute('alt', /盐湖/);
   await expect(title).toContainText('风的刻度');
   await expect(root).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: '切换到暗色档案' }).click();
+  await page.getByRole('button', { name: '切换到暗色' }).click();
   await expect(root).toHaveAttribute('data-theme', 'dark');
   await expect(hero).toHaveAttribute('alt', /盐湖/);
   await page.getByRole('button', { name: '收起插画' }).click();

@@ -1,6 +1,8 @@
 # archive-ui-react
 
-面向 React 的通用组件库。以《重返未来：1999》的美术创作为研究对象，探索怎样用疏密、光色、材质与文字组织观看顺序。默认提供暗色档案和亮色羊皮纸两套主题。
+面向 React 的通用 UI 组件库，提供暗色和亮色两套主题。业务领域、导航、字段和文案由应用需求决定。包名和示例仅用于标识项目与展示组件。
+
+[订单后台示例](http://localhost:5173/#admin) · [组件图录](http://localhost:5173/#components)
 
 [美术方法与画稿对照](docs/art-direction.md) · [文档导航](docs/README.md) · [组件 API](docs/components/README.md) · [设计语言](docs/design-system.md) · [开发指南](docs/development.md)
 
@@ -19,7 +21,7 @@ pnpm dev
 
 ## 已实现的组件
 
-[统一图录](http://localhost:5173/#components)有 100 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互、应用布局和字体作用域。[字体与调色](http://localhost:5173/#components/font-scope)可以整页试用预设、对比画稿并保存[图片配方](docs/components/visual-specs/image-recipe.md)。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
+[统一图录](http://localhost:5173/#components)有 100 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互、应用布局和字体作用域。[字体与调色](http://localhost:5173/#components/font-scope)可以整页试用预设、对比画稿并保存[图片配方](docs/components/visual-specs/image-recipe.md)。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[图文合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
 
 | 类别 | 组件 |
 | --- | --- |
@@ -48,14 +50,14 @@ pnpm dev
 | [展示与导航](http://localhost:5173/#components/carousel) | Link、Icon、Anchor、BackTop、Carousel、Collapse、Drawer |
 | [状态与确认](http://localhost:5173/#components/result) | Loading、Result、Notification、Popconfirm |
 
-**升级提示**　Archive 前缀的组件和类型已从包入口移除。原档案示例仍可查看。新名称、替代组件和字段转换见[迁移指南](docs/components/common.md)。
+**升级提示**　Archive 前缀的组件和类型已从包入口移除。原记录示例仍可查看。新名称、替代组件和字段转换见[迁移指南](docs/components/common.md)。
 
 ## 在应用中使用
 
 使用当前 dev 版本时，在组件库目录执行 `pnpm pack:verify`，然后在另一个 React 项目根目录执行以下命令。路径按组件库所在位置调整。
 
 ```powershell
-pnpm add "D:/CodePackage/archive-ui-react/dist/archive-ui-react-1.0.6.tgz"
+pnpm add "D:/CodePackage/archive-ui-react/dist/archive-ui-react-1.0.7.tgz"
 ```
 
 使用已发布版本时，先安装 React、React DOM（均为 >=18.2.0 且 <20.0.0）与组件包。要试用当前源码构建的版本，请看[本地打包验证](docs/development.md)。
@@ -89,11 +91,11 @@ import { Avatar, Badge, Button, Tag, Tooltip } from 'archive-ui-react';
 export function RecordActions() {
   return (
     <>
-      <Badge count={12} label="未读来信">
+      <Badge count={12} label="未读消息">
         <Avatar name="张岱" />
       </Badge>
-      <Tag variant="archive" tone="gold">AR-1972-031</Tag>
-      <Tooltip trigger={<Button>调阅</Button>}>查看卷宗与附录</Tooltip>
+      <Tag tone="gold">待发货</Tag>
+      <Tooltip trigger={<Button>查看</Button>}>查看订单明细</Tooltip>
     </>
   );
 }
@@ -110,7 +112,7 @@ import { Panel } from 'archive-ui-react';
 
 export default function App() {
   return (
-    <Panel title="卷宗" material="paper" corners footer="档案编号 001">
+    <Panel title="订单详情" material="paper" corners footer="记录编号 001">
       内容区域
     </Panel>
   );
@@ -161,6 +163,12 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.7 2026-12-24 主题与材质
+
+- 暗色和亮色主题下，各种材质共用当前主题的表面色。
+- 更新通用示例，新增订单后台演示。
+
 
 ### v1.0.6 2026-12-24 图片预设与调色配方
 
@@ -247,7 +255,7 @@ archive-ui-react/
 
 1. 确立设计语言「ARCHIVE UI · Retro-Futurist Editorial」，九维度设计规范见 docs/design-system.md。
 2. Token 重构为三层：Primitive（原始色板/字体角色/材质/光影/装饰）→ Semantic（用途映射）→ 组件引用。
-3. 默认主题切换为暗色档案（Ink Archival），新增亮色羊皮纸主题（data-theme="light"）。
+3. 默认主题切换为暗色，新增亮色主题（data-theme="light"）。
 4. 字体体系改为四角色（display / editorial / ui / numeric）；Panel、材质、角饰按新规范重做。
 5. 光影 Token（暗角/环境光/辉光/旧金属渐变）落地；paper 材质增加暗角层与强度 Token 化。
 6. 渲染体系定稿：五层模型（Base/Texture/Lighting/Structure/Interaction）、三槽位合成、纹理混合模式入口（normal / multiply）、氛围层、主题成对图源机制（见 docs/rendering-system.md 与 docs/decisions/）。

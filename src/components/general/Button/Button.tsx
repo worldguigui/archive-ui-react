@@ -32,7 +32,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * Button：档案编辑语气的操作按钮。
+ * Button：通用操作按钮。
  * 不负责异步请求；loading 只表达状态并阻止重复激活。
  */
 export const Button = /* @__PURE__ */ forwardRef<HTMLButtonElement, ButtonProps>(function Button(

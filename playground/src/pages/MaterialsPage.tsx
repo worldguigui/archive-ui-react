@@ -135,21 +135,21 @@ export function MaterialsPage() {
       </p>
       <div className="pg-grid pg-grid--tiers">
         <Panel title="运行日志" material="plain">
-          <p>19:42 · 档案室湿度 61%，一切正常。</p>
+          <p>19:42 · 工作室湿度 61%，一切正常。</p>
           <p>20:15 · 第七排书架的灯管闪烁两次。</p>
         </Panel>
-        <Panel title="档案摘录" material="paper" corners footer="ARCHIVE / 002 · EDITORIAL">
+        <Panel title="记录摘录" material="paper" corners footer="SAMPLE / 002 · EDITORIAL">
           <p>
             风暴过境后的清晨，城市把雨衣遗忘在栏杆上。
             修补匠说，钟表停摆不是因为零件，而是因为没有人记得上一个整点。
           </p>
         </Panel>
         <Panel
-          title="绝密档案"
+          title="项目摘要"
           material="film"
           corners
           className="pg-tier-showcase"
-          footer="ARCHIVE / 000 · CLASSIFIED"
+          footer="SAMPLE / 000 · REPORT"
         >
           <p>
             编号 1999：回收对象为一只停摆的怀表。表盖内侧刻有至今无人认领的姓名。

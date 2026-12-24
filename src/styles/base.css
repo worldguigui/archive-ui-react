@@ -14,3 +14,9 @@
   line-height: var(--au-line-height-normal);
   color: var(--au-color-text-primary);
 }
+
+/* 表面底色与环境光由主题统一提供。 */
+:is(.au-material--plain, .au-material--paper, .au-material--film) {
+  --au-material-base: var(--au-color-ground);
+  --au-material-atmosphere-image: var(--au-surface-light);
+}

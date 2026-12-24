@@ -1,7 +1,7 @@
 import { it, expect, vi } from 'vitest';
 import { act, render, fireEvent, screen } from '@testing-library/react';
 import * as AU from '../../src';
-it('公共入口没有档案业务组件，命名空间导入可用', () => {
+it('公共入口没有记录业务组件，命名空间导入可用', () => {
   expect(Object.keys(AU).filter((key) => key.startsWith('Archive'))).toEqual([]);
   render(
     <AU.Container>

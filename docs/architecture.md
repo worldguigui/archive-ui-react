@@ -6,7 +6,7 @@
 
 ## 项目定位
 
-独立 Git 仓库、单 npm 包的 React UI 组件库，为复古档案、古典出版物、神秘学视觉气质的 Web 应用提供统一设计语言的组件与视觉系统。
+独立 Git 仓库、单 npm 包的通用 React UI 组件库。组件只负责呈现和交互，业务模型与示例文案由应用决定。
 
 技术栈：React + TypeScript + CSS Variables + Vite，pnpm 管理依赖，Vitest 单元测试，Playwright 浏览器测试。
 
@@ -48,7 +48,7 @@ archive-ui-react/
 - 构建时由 esbuild 单独打包为 `dist/style.css`（见下文"构建产物组织方式"）。
 - 样式文件分层：
   - `foundations/tokens/`：Primitive Token 层，六组文件（`primitives.css` 原始色板、`typography.css` 字体角色、`spacing.css` 间距/圆角/边框、`materials.css` 材质强度、`lighting.css` 阴影/辉光/氛围渐变、`decoration.css` 装饰分级）。组件禁止直接引用本层变量。
-  - `foundations/theme/default.css`：Semantic 语义层，把 Primitive 值按用途映射（`--au-color-bg-canvas` 等）。默认主题为暗色档案（Ink Archival），`[data-theme='light']` 提供亮色羊皮纸变体。
+  - `foundations/theme/default.css`：Semantic 语义层，把 Primitive 值按用途映射（`--au-color-bg-canvas` 等）。默认主题为暗色，`[data-theme='light']` 提供亮色变体。
   - `styles/base.css`：作用于 `au-` 前缀 class 的基础规则（box-sizing、editorial 正文排版基线）。
   - `styles/materials/`：材质层（当前实现 `plain.css` 哑光底材、`paper.css` 暗色纸张、`film.css` 底片乳剂，均只写槽位变量）。
   - `styles/components/`：各组件样式。
@@ -65,7 +65,7 @@ archive-ui-react/
 ## 主题机制
 
 - 纯 CSS Variables 驱动，无 React Theme Context。
-- 默认主题（暗色档案）定义在 `:root`；亮色羊皮纸主题通过 `[data-theme='light']` 选择器重新映射语义变量。
+- 默认主题（暗色）定义在 `:root`；亮色主题通过 `[data-theme='light']` 选择器重新映射语义变量。
 - 使用方在任意根节点设置 `data-theme="light"` 即可切换，语义 Token 名保持不变。
 - 组件内不硬编码主题数值，全部引用语义层 `--au-color-*` 等变量。
 

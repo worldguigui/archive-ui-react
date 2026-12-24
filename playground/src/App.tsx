@@ -1,3 +1,4 @@
+import { AdminPage } from './pages/AdminPage';
 import { useEffect, useState } from 'react';
 import { OverviewPage } from './pages/OverviewPage';
 import { ComponentsPage } from './pages/ComponentsPage';
@@ -12,6 +13,7 @@ import type { PageId } from './pages/types';
 const PAGES: Array<{ id: PageId; label: string }> = [
   { id: 'overview', label: 'Overview' },
   { id: 'components', label: 'Components' },
+  { id: 'admin', label: 'Admin' },
   { id: 'materials', label: 'Materials' },
   { id: 'render-lab', label: 'Render Lab' },
   { id: 'theme-editor', label: 'Theme Editor' },
@@ -77,6 +79,7 @@ export default function App() {
         {page === 'components' && (
           <ComponentsPage active={specimen} study={study} onStudyChange={chooseStudy} />
         )}
+        {page === 'admin' && <AdminPage />}
         {page === 'materials' && <MaterialsPage />}
         {page === 'render-lab' && <RenderLabPage />}
         {page === 'theme-editor' && <ThemeEditorPage />}
