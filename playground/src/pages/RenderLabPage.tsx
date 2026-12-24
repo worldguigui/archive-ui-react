@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react';
-import { Panel, Input, Switch, Button } from 'archive-ui-react';
+import { Panel, Input, Switch, Button, Dialog, type Size } from 'archive-ui-react';
 import paperGrain from '../../../src/assets/textures/paper-grain.svg';
 import filmEmulsion from '../../../src/assets/textures/film-emulsion.webp';
 
@@ -484,8 +484,7 @@ export function RenderLabPage() {
       <section className="pg-lab">
         <h3 className="pg-subheading">六、跨组件复用检查</h3>
         <p className="pg-note">
-          保持内容、排版与光照一致，比较三种底材上输入框的焦点边缘、开关位置和按钮文字。Card 与
-          Dialog 留到对应阶段再加入。
+          保持内容、排版与光照一致，比较三种底材上输入框的焦点边缘、开关位置和按钮文字。对话框使用独立的哑光表面。打开样张，检查遮罩下的明暗关系和长文滚动。
         </p>
         <div className="pg-lab__specimens">
           {(['paper', 'film', 'plain'] as const).map((material) => (
@@ -500,6 +499,7 @@ export function RenderLabPage() {
             </Panel>
           ))}
         </div>
+        <DialogSamples />
       </section>
 
       <section className="pg-lab">
@@ -649,6 +649,38 @@ export function RenderLabPage() {
           ))}
         </div>
       </section>
+    </div>
+  );
+}
+
+function DialogSamples() {
+  const [size, setSize] = useState<Size | null>(null);
+  const [long, setLong] = useState(false);
+  return (
+    <div className="pg-lab__controls-row">
+      {(['sm', 'md', 'lg'] as const).map((key) => (
+        <Button variant="outline" key={key} onClick={() => setSize(key)}>
+          对话框 · {key}
+        </Button>
+      ))}
+      <Dialog
+        open={size !== null}
+        onOpenChange={() => setSize(null)}
+        size={size ?? 'md'}
+        title="夜间观测手记"
+        description="海岸电台 · 03:17"
+        footer={<Button onClick={() => setSize(null)}>结束预览</Button>}
+      >
+        <Switch checked={long} onChange={(event) => setLong(event.target.checked)}>
+          长文样张
+        </Switch>
+        {Array.from({ length: long ? 16 : 1 }, (_, i) => (
+          <p key={i}>
+            第 {i + 1} 次记录 · 窗玻璃上的雾气慢慢散去。指针停在 98.6
+            MHz，耳机里仍有一阵断续的潮声。
+          </p>
+        ))}
+      </Dialog>
     </div>
   );
 }

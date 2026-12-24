@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 数据展示。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/statistic)
 
 突出展示单个数值指标，支持标题、前后缀、格式化、趋势与加载占位。它解决的是“关键数字需要被快速扫读”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：多指标比较（用 Table/图表）；进度（用 Progress）；普通正文数字（用 Typography）。
 - **区别**：Statistic 有指标语义与数字排版；Progress 有进度方向；Typography 只负责排版。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Statistic title="馆藏总数" value={12480} />
@@ -52,7 +52,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { AccentTone } from '../api-conventions';
 
-export interface StatisticProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+export interface StatisticProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title' | 'prefix'> {
   title?: ReactNode;
   value: number | string;
   precision?: number;

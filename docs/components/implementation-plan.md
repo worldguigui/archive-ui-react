@@ -2,7 +2,7 @@
 
 [组件手册](README.md) · [当前实现](inventory.md) · [待确认项](open-questions.md)
 
-**当前进度**　M1 基础组件和 M2 表单已实现。下一阶段 M3 覆盖浮层、导航与数据展示，M4 处理档案组件。
+**当前进度**　M1 至 M3 已实现，下一阶段为 M4 档案组件。
 
 <details>
 <summary>设计阶段的前置门槛与基础设施清单</summary>
@@ -81,7 +81,7 @@ M1 完成标准：
 - Table 的单选依赖 RadioGroup/RadioGroupItem，在 M3 验证。
 - Select/DatePicker/Slider 的隐藏 input 与表单 reset 行为需测试。
 
-## 5. M3 顺序
+## 5. M3 顺序（已完成）
 
 ### 5.1 反馈与浮层
 
@@ -101,8 +101,7 @@ Tabs → Pagination → Breadcrumb → Steps → NavigationMenu（本地定位�
 Panel（正式化：variant default/editorial、interactive 默认 false）→ Card → List → Descriptions → Empty → Timeline → Image → Statistic → Table → Tree。
 
 - Table 依赖 Checkbox/RadioGroup；单选用 RadioGroupItem。
-- Panel editorial 必须等 A2 确认，不能先用 padding 代替。
-- Image treatment 等 A6；未确认前只实现基础图片语义。
+- Panel 的出版物式题头与 Image 的两种显示预设沿用现有美术方向。完整的白平衡与分层调色仍见[图片预案](visual-specs/image-recipe.md)。
 
 ## 6. M4 顺序
 
@@ -118,7 +117,7 @@ Panel（正式化：variant default/editorial、interactive 默认 false）→ C
 - ImageLayer 公开组件（内部）
 - PaperSheet 公开组件（内部）
 
-### 后续计划 · 字体预设（暂缓）
+## 后续计划 · 字体预设（暂缓）
 
 保留局部切换字体的需求。预设按「预设 1」至「预设 4」编号，可以与主题搭配使用。应用可按环境或后端配置选择预设，浮层也应跟随所在区域的字体。暂不纳入 M3 交付。
 

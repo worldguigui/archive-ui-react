@@ -6,3 +6,4 @@ export type Align = 'start' | 'center' | 'end';
 type Side = 'top' | 'right' | 'bottom' | 'left';
 export type Placement = Side | `${Side}-${'start' | 'end'}`;
 export type SurfaceMaterial = 'plain' | 'paper' | 'film';
+export type HeadingLevel = 2 | 3 | 4 | 5 | 6;

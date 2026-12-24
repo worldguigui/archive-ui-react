@@ -17,9 +17,9 @@ pnpm dev
 
 图录中可切换三幅参考画稿，单独切换明暗，或点 **收起插画** 检查无图时的组件层次。详见[插画与组件的明暗关系](docs/decisions/008-插画与组件的明暗关系.md)。用 Tab 聚焦书签按钮查看 Tooltip，用 Escape 收起。[其他预览页面](docs/playground.md) 可查看材质、主题变量和视觉原型。
 
-## M1 基础组件与 M2 表单
+## 已实现的组件
 
-10 个基础组件与 11 个表单组件已实现，另有 Panel 验证组件。[填写观测记录](http://localhost:5173/#components/form-field)可试用全部表单组件。M3–M4 的接口仍在设计中，API 稳定前请谨慎用于生产。
+M1 至 M3 共 46 个组件条目。[填写观测记录](http://localhost:5173/#components/form-field)可试用全部表单组件。M4 档案组件仍在设计中，API 稳定前请谨慎用于生产。
 
 | 类别 | 组件 |
 | --- | --- |
@@ -32,6 +32,11 @@ pnpm dev
 | 选择与开关 | Checkbox、RadioGroup、RadioGroupItem、Switch、Select |
 | 日期与滑动调节 | DatePicker、Slider |
 | 表单字段 | FormField |
+| [浮层与菜单](http://localhost:5173/#components/popover) | Popover、Dialog、AlertDialog、DropdownMenu、ContextMenu、Menu |
+| [反馈](http://localhost:5173/#components/alert) | Alert、ToastProvider 与 useToast、Progress、Accordion |
+| [导航](http://localhost:5173/#components/navigation-menu) | NavigationMenu、Tabs、Breadcrumb、Steps、Pagination |
+| [资料与图像](http://localhost:5173/#components/card) | Panel、Card、Image、Descriptions、Statistic、Empty |
+| [目录与数据](http://localhost:5173/#components/table) | List、Table、Tree、Timeline |
 
 ## 在应用中使用
 
@@ -122,6 +127,12 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.0 2026-12-24 浮层、导航与数据展示
+
+1. 完成 M3 的 25 个组件，补齐了菜单、弹窗、通知、导航和数据展示。
+2. 图录新增录音目录，可以筛选台站、排列录音、翻页和保存选单。
+3. 新增图像样张，可以对比同一幅插画的原图、档案和胶片效果。
 
 ### v1.0.0 2026-12-24 表单组件开发
 

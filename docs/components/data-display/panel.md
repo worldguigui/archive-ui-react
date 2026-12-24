@@ -2,8 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md) / [本地预览](http://localhost:5173/#components/panel)
 
-> 状态：接口草案，待评审。M3 数据展示 / 表面容器。
-> [现有验证组件](../../../src/components/data-display/Panel/Panel.tsx) 支持 title、footer、material、corners、children 和原生 section 属性。下方为 M3 正式版草案，差异见[一致性审查](../consistency-review.md)。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/panel)
 
 ```tsx
 <Panel title="卷宗" material="paper" corners footer="档案编号 001">内容区域</Panel>
@@ -15,7 +14,7 @@
 - **不适用**：带媒体/操作的内容卡片（用 Card）；档案记录（用 ArchivePanel/ArchiveCard）；浮层（用 Dialog/Popover）；纯布局网格（用普通 div）。
 - **区别**：Panel 是区域容器；Card 是内容卡片；ArchivePanel 是档案卷宗容器。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Panel title="馆藏摘要" footer="AR-1972-031">
@@ -63,7 +62,7 @@
 | `header` | `ReactNode` | — | 完全自定义头部；提供时忽略 title/subtitle/eyebrow/meta |
 | `footer` | `ReactNode` | — | 底部区域 |
 | `children` | `ReactNode` | — | 内容 |
-| `variant` | `'default' \| 'editorial'` | `'default'` | 视觉结构变体；editorial 视觉细节待确认 |
+| `variant` | `'default' \| 'editorial'` | `'default'` | 视觉结构变体；editorial 沿用出版物式题头 |
 | `material` | `SurfaceMaterial` | `'plain'` | 材质预设 |
 | `padding` | `'none' \| 'sm' \| 'md' \| 'lg'` | `'md'` | 内容区留白 |
 | `bordered` | `boolean` | `true` | hairline 边框 |

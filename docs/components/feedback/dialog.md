@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 反馈与浮层。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/dialog)
 
 模态对话框：在遮罩之上呈现需要集中注意力的内容，阻止背景交互，管理焦点与关闭。适合表单、详情、确认之外的通用弹层。
 
@@ -10,7 +10,7 @@
 - **不适用**：必须二选一的危险确认（用 AlertDialog）；轻量提示（用 Tooltip/Popover）；短消息（用 Toast/Alert）；整页导航（用路由页面）。
 - **区别**：Dialog 通用且可关闭；AlertDialog 有明确动作且默认不随意关闭。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Dialog
@@ -20,7 +20,7 @@
   description="编号 AR-1972-031"
   footer={<><Button variant="ghost" onClick={() => setOpen(false)}>关闭</Button><Button>编辑</Button></>}
 >
-  <ArchiveMetadata items={metadata} />
+  <Typography>本次记录来自海岸电台。</Typography>
 </Dialog>
 ```
 

@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 导航组件。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/navigation-menu)
 
 站点级横向导航，支持顶层入口与悬停/聚焦打开的浮层面板。它解决的是“主导航需要分层入口，但不想把二级内容常驻页面”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：命令操作（用 Menu/DropdownMenu）；表单选择（用 Select）；页面内视图切换（用 Tabs）；Breadcrumb（层级路径）。
 - **区别**：NavigationMenu 是 `<nav>` 地标，非 role=menu；Menu 是常驻命令列表；DropdownMenu 是浮层命令菜单。
 
-## 预期用法
+## 用法
 
 ```tsx
 <NavigationMenu
@@ -61,7 +61,7 @@ export interface NavigationMenuItem {
   content?: ReactNode;
 }
 
-export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, 'onSelect'> {
+export interface NavigationMenuProps extends Omit<HTMLAttributes<HTMLElement>, 'onSelect' | 'defaultValue'> {
   items: NavigationMenuItem[];
   value?: string | null;
   defaultValue?: string | null;

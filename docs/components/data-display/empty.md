@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 数据展示。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/empty)
 
 在数据为空时提供明确的空状态：标题、说明、插图/装饰与操作。它解决的是“空白页面让用户不知道发生了什么”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：加载中（用 Skeleton）；错误（用 Alert/Error 状态）；短暂操作反馈（用 Toast）。
 - **区别**：Empty 是稳定的无数据状态；Skeleton 是加载占位；Alert 是提示/警告。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Empty
@@ -56,7 +56,7 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { Size } from '../api-conventions';
 
-export interface EmptyProps extends HTMLAttributes<HTMLDivElement> {
+export interface EmptyProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   title?: ReactNode;
   description?: ReactNode;
   image?: ReactNode;

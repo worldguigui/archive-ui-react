@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 导航组件。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/breadcrumb)
 
 显示当前页面在信息层级中的位置，并提供回到上级的链接。它解决的是“深层结构中用户迷路”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：流程进度（用 Steps）；同级视图切换（用 Tabs）；站点主导航（用 NavigationMenu）。
 - **区别**：Breadcrumb 表达空间层级；Steps 表达流程阶段。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Breadcrumb

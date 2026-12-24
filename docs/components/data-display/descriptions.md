@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 数据展示。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/descriptions)
 
 以“标签—值”对展示一组属性。它解决的是“实体详情需要结构化阅读，但不适合表格”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：行列比较（用 Table）；层级数据（用 Tree）；长正文（用 Typography/Panel）。
 - **区别**：Descriptions 是一组键值对；Table 是多行多列数据；List 是一维内容。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Descriptions

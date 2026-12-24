@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 导航组件。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/pagination)
 
 在大数据集的分页视图中切换页码。它解决的是“数据量超过一屏，需要分段浏览”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：步骤流程（用 Steps）；标签视图（用 Tabs）；单页内容锚点导航（用目录/ArchiveIndex）。
 - **区别**：Pagination 操作数据集页；Steps 表达流程；Breadcrumb 表达层级。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Pagination total={1240} pageSize={20} defaultPage={1} onPageChange={setPage} />

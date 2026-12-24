@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 数据展示。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/card)
 
 内容卡片：媒体、标题、描述、操作与页脚的组织容器。它解决的是“一组相关内容需要作为一个视觉单元呈现”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：页面分区（用 Panel）；档案记录（用 ArchiveCard）；可点击整行列表（用 List/Table）；纯图片（用 Image）。
 - **区别**：Card 面向内容卡片；Panel 面向区域；ArchiveCard 固定档案信息结构。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Card

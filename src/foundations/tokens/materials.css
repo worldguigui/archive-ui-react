@@ -63,3 +63,13 @@
   /* —— 遮罩 —— */
   --au-material-overlay: rgba(17, 16, 15, 0.82);
 }
+
+:root {
+  --au-image-archival-filter: saturate(0.86) contrast(0.95) brightness(1.02);
+  --au-image-film-filter: saturate(1.02) contrast(1.08) brightness(0.97);
+  --au-image-archival-grain: 0.07;
+  --au-image-film-grain: 0.16;
+  --au-image-film-light:
+    radial-gradient(ellipse, transparent 45%, rgba(6, 5, 4, 0.21)),
+    radial-gradient(ellipse at 30% 12%, rgba(255, 238, 205, 0.06), transparent 65%);
+}

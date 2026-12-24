@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 反馈与浮层。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/progress)
 
 展示确定或不确定的任务进度。它解决的是“用户需要知道任务完成到什么程度”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：短时按钮 loading（用 Spinner）；内容占位（用 Skeleton）；流程导航（用 Steps）。
 - **区别**：Progress 是只读进度；Spinner 是不确定等待；Steps 是流程阶段。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Progress value={42} label="归档进度" showValue />

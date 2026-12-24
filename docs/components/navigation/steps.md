@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 导航组件。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/steps)
 
 展示流程的阶段与当前进度。它解决的是“多步骤流程中用户需要知道自己在哪、还剩几步”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：同级视图切换（用 Tabs）；时间事件序列（用 Timeline）；数据分页（用 Pagination）。
 - **区别**：Steps 是流程进度；Timeline 是事件历史；Tabs 是互斥内容。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Steps
@@ -94,7 +94,7 @@ export interface StepsProps extends Omit<HTMLAttributes<HTMLOListElement>, 'onCh
 - 默认：`index < current` → complete；`index === current` → active；`index > current` → pending。
 - `item.status` 显式提供时覆盖派生值；`current` 索引项可被覆盖为 error（表示当前步失败）。
 - `current` 超出范围：视觉钳制到最近合法索引并警告；不自动回调。
-- 完成步骤显示 check/编号；当前步骤高亮；错误步骤使用 `--au-color-status-danger-*`（色值待确认）。`status` 是结构状态，不改成 `tone` 的唯一轴（Q18）。
+- 完成步骤显示 check/编号；当前步骤高亮；错误步骤使用 `--au-color-status-danger-*`（颜色沿用明暗主题）。`status` 是结构状态，不改成 `tone` 的唯一轴（Q18）。
 - 步骤状态变化不自动播报；需要时由调用方在内容区提供 live 文本。
 
 ## 事件与状态

@@ -7,7 +7,7 @@
 | 我想做什么 | 从这里开始 | 继续查阅 |
 | --- | --- | --- |
 | 提炼画风、准备创作 | [美术方法与短简报](art-direction.md) | [画稿对照](http://localhost:5173/#overview) · [007 从画面到界面](decisions/007-从画面到界面.md) |
-| 看样式、试交互 | [启动与页面说明](playground.md) | [M1 与 M2 示例与参数](components/README.md) |
+| 看样式、试交互 | [启动与页面说明](playground.md) | [已实现组件的示例与参数](components/README.md) |
 | 在项目中接入 | [安装与使用](../README.md) | [主题和 Token](components/tokens.md) · [包结构](architecture.md) |
 | 调整颜色、字体和版面 | [设计语言](design-system.md) | [视觉评审与截图](components/visual-specs/README.md) |
 | 规划图片嵌入 | [外部调色配方与复现](components/visual-specs/image-recipe.md) | [Image 草案](components/data-display/image.md) · [已有预设原型](components/visual-specs/image-treatment.md) |

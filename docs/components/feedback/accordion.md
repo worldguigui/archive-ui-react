@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 反馈与浮层。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/accordion)
 
 把内容分成可展开/收起的区块，减少页面纵向长度。它解决的是“多项内容共享空间，用户按需阅读”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：同级视图切换（用 Tabs）；流程进度（用 Steps）；导航菜单（用 Menu/NavigationMenu）。
 - **区别**：Accordion 可多个同时展开（multiple），内容在同一页面纵向展开；Tabs 互斥且横向切换。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Accordion type="single" collapsible defaultValue="origin">

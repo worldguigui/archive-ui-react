@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 导航组件。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/tabs)
 
 在同一页面内切换互斥的内容视图。它解决的是“多组同级内容共享空间，用户按需查看一组”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：跨页面导航（用链接/NavigationMenu）；可同时展开的内容（用 Accordion）；流程进度（用 Steps）。
 - **区别**：Tabs 互斥切换、不改变 URL；Accordion 可多开；NavigationMenu 是站点导航。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Tabs defaultValue="overview" onValueChange={setTab}>

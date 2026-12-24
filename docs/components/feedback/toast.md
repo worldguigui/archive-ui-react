@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：草案（阶段一）· Q7 已确认：新增 `ToastProvider` + `useToast`。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/toast) Q7 已确认：新增 `ToastProvider` + `useToast`。
 > M3 反馈与浮层。Toast 展示项自身不作为独立公开组件。
 
 在不打断当前操作的情况下，短暂提示操作结果或状态。它解决的是“操作成功/失败需要反馈，但不值得对话框”的问题。
@@ -11,7 +11,7 @@
 - **不适用**：必须确认的决策（用 AlertDialog）；需要持续展示的页面级警告（用 Alert）；表单字段错误（用 FormField）；不可错过的关键错误（需持久 Alert/页面提示）。
 - **区别**：Toast 是瞬时、叠加、可自动消失的；Alert 是内联持久的；Dialog 是模态的。
 
-## 预期用法
+## 用法
 
 ```tsx
 const toast = useToast();

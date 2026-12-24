@@ -1,6 +1,7 @@
-export { Panel, type PanelProps } from './components/data-display/Panel';
+export * from './components/data-display';
 export * from './components/general';
 export type {
+  HeadingLevel,
   Size,
   AccentTone,
   FeedbackTone,
@@ -14,3 +15,5 @@ export { semanticDark, semanticLight, type SemanticColors } from './foundations/
 export { typography, type TypographyTokens } from './foundations/tokens/typography';
 export { spacing, type SpacingTokens } from './foundations/tokens/spacing';
 export * from './components/form';
+export * from './components/feedback';
+export * from './components/navigation';

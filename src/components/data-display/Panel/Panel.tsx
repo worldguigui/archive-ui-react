@@ -1,46 +1,71 @@
-import type { HTMLAttributes, ReactNode } from 'react';
+import { forwardRef, type CSSProperties } from 'react';
 import { cn } from '../../../foundations/utilities/cn';
-
-import type { SurfaceMaterial } from '../../../foundations/types';
-
-export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
-  /** 面板标题，显示在头部区域。 */
-  title?: ReactNode;
-  /** 面板底部区域内容。 */
-  footer?: ReactNode;
-  /**
-   * 表面材质。plain 为纯色表面（轻微颗粒、无暗角）；
-   * paper 叠加纸张纹理（纸浆/短纤维/细颗粒）与轻暗角；
-   * film 叠加胶片颗粒簇与镜头暗角（展示型卡片用）。
-   */
-  material?: SurfaceMaterial;
-  /** 是否显示四角装饰。 */
-  corners?: boolean;
+import type { PanelProps } from '../contracts';
+export type { PanelProps } from '../contracts';
+function intensity(value: number) {
+  return Number.isFinite(value) ? Math.min(2, Math.max(0, value)) : 1;
 }
-
-/**
- * Panel：复古档案风格的面板容器，本组件主要用于验证
- * 组件库的完整工程链路（Props 类型、CSS 加载、材质、资源打包），
- * 不代表最终确定的组件 API 与视觉规范。
- */
-export function Panel({
-  title,
-  footer,
-  material = 'plain',
-  corners = false,
-  className,
-  children,
-  ...rest
-}: PanelProps) {
+export const Panel = forwardRef<HTMLElement, PanelProps>(function Panel(
+  {
+    as: tag = 'section',
+    variant = 'default',
+    material = 'plain',
+    title,
+    subtitle,
+    eyebrow,
+    meta,
+    header,
+    footer,
+    corners = false,
+    interactive = false,
+    headingLevel = 3,
+    textureIntensity,
+    lightingIntensity,
+    padding = 'md',
+    bordered = true,
+    elevation = 'soft',
+    style,
+    className,
+    children,
+    ...rest
+  },
+  ref,
+) {
+  const Root = tag as 'section';
+  const Heading = ('h' + headingLevel) as 'h3';
+  const editorial = variant === 'editorial';
+  const scales: CSSProperties = {
+    ...(textureIntensity != null && { '--au-texture-scale': intensity(textureIntensity) }),
+    ...(lightingIntensity != null && { '--au-lighting-scale': intensity(lightingIntensity) }),
+    ...style,
+  };
+  const heading =
+    header !== undefined ? (
+      header
+    ) : title != null || subtitle != null || (editorial && (eyebrow != null || meta != null)) ? (
+      <>
+        {editorial && eyebrow != null && <div className="au-panel__eyebrow">{eyebrow}</div>}
+        {title != null && <Heading className="au-panel__title">{title}</Heading>}
+        {subtitle != null && <div className="au-panel__subtitle">{subtitle}</div>}
+        {editorial && meta != null && <div className="au-panel__meta">{meta}</div>}
+      </>
+    ) : null;
   return (
-    <section
+    <Root
+      {...rest}
+      ref={ref}
       className={cn(
         'au-panel',
-        `au-material--${material}`,
+        'au-panel--' + variant,
+        'au-material--' + material,
         corners && 'au-panel--corners',
         className,
       )}
-      {...rest}
+      style={scales}
+      data-interactive={interactive || undefined}
+      data-padding={padding}
+      data-bordered={bordered}
+      data-elevation={elevation}
     >
       {corners && (
         <>
@@ -50,13 +75,9 @@ export function Panel({
           <span className="au-panel__corner au-panel__corner--bottom-right" aria-hidden="true" />
         </>
       )}
-      {title !== undefined && (
-        <header className="au-panel__header">
-          <h3 className="au-panel__title">{title}</h3>
-        </header>
-      )}
+      {heading != null && <header className="au-panel__header">{heading}</header>}
       <div className="au-panel__content">{children}</div>
-      {footer !== undefined && <footer className="au-panel__footer">{footer}</footer>}
-    </section>
+      {footer != null && <footer className="au-panel__footer">{footer}</footer>}
+    </Root>
   );
-}
+});

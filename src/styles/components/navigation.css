@@ -1,0 +1,159 @@
+.au-steps,
+.au-navigation-menu > ul,
+.au-breadcrumb > ol,
+.au-tabs__list,
+.au-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: var(--au-space-xs);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+.au-navigation-menu,
+.au-breadcrumb {
+  font-family: var(--au-font-family-ui);
+}
+.au-navigation-menu > ul > li {
+  position: relative;
+}
+.au-navigation-menu > ul > li > a,
+.au-navigation-menu > ul > li > button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--au-control-height-md);
+  padding-inline: var(--au-space-sm);
+}
+:is(.au-navigation-menu, .au-list, .au-breadcrumb) a {
+  color: var(--au-color-text-secondary);
+  text-decoration: none;
+}
+:is(.au-navigation-menu, .au-list, .au-breadcrumb) a:hover {
+  color: var(--au-color-text-gold);
+  text-decoration: underline;
+}
+.au-navigation-menu__panel {
+  position: absolute;
+  top: 100%;
+  z-index: var(--au-z-dropdown);
+  min-width: min(12rem, 80vw);
+  max-width: 85vw;
+  background: var(--au-color-ground);
+  box-shadow: var(--au-shadow-deep);
+  border: var(--au-border-width-hairline) solid var(--au-color-keyline);
+  padding: var(--au-space-md);
+  overflow-wrap: anywhere;
+}
+.au-navigation-menu[data-align='center'] .au-navigation-menu__panel {
+  left: 50%;
+  translate: -50%;
+}
+.au-navigation-menu[data-align='end'] .au-navigation-menu__panel {
+  right: 0;
+}
+.au-navigation-menu[data-axis='vertical'] > ul,
+.au-steps[data-axis='vertical'],
+.au-tabs__list[aria-orientation='vertical'] {
+  align-items: stretch;
+  flex-direction: column;
+}
+.au-navigation-menu[data-axis='vertical'] .au-navigation-menu__panel {
+  position: static;
+  translate: none;
+}
+.au-navigation-menu [aria-expanded='true'],
+.au-navigation-menu [aria-current='page'],
+.au-breadcrumb [aria-current='page'] {
+  color: var(--au-color-text-gold);
+}
+.au-breadcrumb li {
+  display: flex;
+  gap: var(--au-space-sm);
+}
+.au-breadcrumb [aria-hidden] {
+  color: var(--au-color-rule);
+}
+.au-tabs__list {
+  border-bottom: var(--au-border-width-hairline) solid var(--au-color-keyline);
+}
+.au-tabs__trigger {
+  color: var(--au-color-text-secondary);
+  padding-inline: var(--au-unit);
+  min-height: var(--au-hit);
+  border-bottom: var(--au-border-width-emphasis) solid transparent;
+}
+.au-tabs__trigger[aria-selected='true'] {
+  color: var(--au-color-text-gold);
+  border-color: currentColor;
+}
+.au-tabs--enclosed .au-tabs__trigger[aria-selected='true'] {
+  background: var(--au-color-ground);
+  border: var(--au-border-width-hairline) solid var(--au-color-keyline);
+}
+.au-tabs[data-axis='vertical'] {
+  display: flex;
+  gap: var(--au-space-md);
+}
+.au-tabs__content {
+  min-width: 0;
+  flex: 1;
+  padding-block: var(--au-space-md);
+}
+.au-steps {
+  align-items: stretch;
+  gap: var(--au-unit);
+}
+.au-steps li {
+  flex: 1;
+  min-width: min(100%, 6rem);
+  border-top: var(--au-border-width-hairline) solid var(--au-color-keyline);
+  color: var(--au-color-text-secondary);
+  padding-top: var(--au-space-sm);
+}
+.au-steps li[aria-current] {
+  border-color: var(--au-color-text-gold);
+  color: var(--au-color-text-primary);
+}
+.au-steps li[data-status='error'] {
+  color: var(--au-color-status-danger-text);
+}
+.au-steps small,
+.au-list small,
+.au-timeline small {
+  display: block;
+  color: var(--au-color-text-secondary);
+}
+.au-steps [aria-hidden] {
+  color: var(--au-color-text-gold);
+  font-family: var(--au-font-family-numeric);
+  margin-right: var(--au-space-sm);
+}
+.au-steps__status,
+.au-timeline__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.au-pagination button:not(.au-button) {
+  font-family: var(--au-font-family-numeric);
+  min-width: var(--au-hit);
+  min-height: var(--au-hit);
+  text-align: center;
+}
+.au-pagination button[aria-current] {
+  box-shadow: inset 0 calc(-1 * var(--au-border-width-emphasis)) var(--au-color-text-gold);
+  color: var(--au-color-text-gold);
+}
+.au-pagination span {
+  font-size: var(--au-font-size-caption);
+  color: var(--au-color-text-secondary);
+}
+@media (max-width: 600px) {
+  .au-navigation-menu__panel {
+    position: static;
+    translate: none !important;
+  }
+}

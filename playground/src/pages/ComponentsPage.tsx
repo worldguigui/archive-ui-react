@@ -1,3 +1,5 @@
+import { CollectionDemo, commands, routes, dataViews } from './CollectionDemo';
+import { OverlayDemo, overlayExamples } from './OverlayDemo';
 import { useState } from 'react';
 import {
   Avatar,
@@ -29,6 +31,15 @@ const specimens = [
   ['spinner', 'Spinner'],
   ['skeleton', 'Skeleton'],
   ['panel', 'Panel'],
+];
+
+const groups = [
+  { label: '浮层索引', title: 'M3 / 浮层', entries: overlayExamples },
+  { label: '反馈索引', title: 'M3 / 菜单与反馈', entries: commands },
+  { label: '导航索引', title: 'M3 / 导航', entries: routes },
+  { label: '数据索引', title: 'M3 / 数据展示', entries: dataViews },
+  { label: '表单索引', title: 'M2 / 表单', entries: formExamples },
+  { label: '组件索引', title: 'M1 / 基础', entries: specimens },
 ];
 
 function Bookmark({ filled = false }: { filled?: boolean }) {
@@ -107,44 +118,36 @@ export function ComponentsPage({
         </div>
       </div>
       <div className="pg-specimens__row pg-jump">
+        <a href="#components/table">录音目录</a>
+        <a href="#components/card">图像样张</a>
+        <a href="#components/popover">浮层演示</a>
         <a href="#components/form-field">表单演示</a>
         <a href="#components/typography">基础组件</a>
         <a href="#components/panel">材质对照</a>
       </div>
       <div className="pg-specimens__layout">
         <aside className="pg-catalogue-index">
-          <nav className="pg-index" aria-label="表单索引">
-            <Typography variant="label" tone="secondary">
-              M2 / 表单
-            </Typography>
-            {formExamples.map(([slug, name], i) => (
-              <a
-                key={slug}
-                href={'#components/' + slug}
-                aria-current={active === slug ? 'location' : undefined}
-              >
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                {name}
-              </a>
-            ))}
-          </nav>
-          <nav className="pg-index" aria-label="组件索引">
-            <Typography variant="label" tone="secondary">
-              M1 / 基础
-            </Typography>
-            {specimens.map(([slug, name], i) => (
-              <a
-                key={slug}
-                href={'#components/' + slug}
-                aria-current={active === slug ? 'location' : undefined}
-              >
-                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-                {name}
-              </a>
-            ))}
-          </nav>
+          {groups.map(({ label, title, entries }) => (
+            <nav key={label} className="pg-index" aria-label={label}>
+              <Typography variant="label" tone="secondary">
+                {title}
+              </Typography>
+              {entries.map(([slug, name], i) => (
+                <a
+                  key={slug}
+                  href={'#components/' + slug}
+                  aria-current={active === slug ? 'location' : undefined}
+                >
+                  <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  {name}
+                </a>
+              ))}
+            </nav>
+          ))}
         </aside>
         <div className="pg-page pg-specimens__examples">
+          <OverlayDemo />
+          <CollectionDemo study={study} art={showArt} />
           <FormDemo />
           <Divider label="M1 · 基础组件" />
           <div className="pg-specimens__grid">

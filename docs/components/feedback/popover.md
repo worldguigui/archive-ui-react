@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 反馈与浮层。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/popover)
 
 在触发元素旁显示任意内容的非模态浮层。它解决的是“需要比 Tooltip 更丰富的内容，但不值得打开对话框”的问题。
 
@@ -10,14 +10,14 @@
 - **不适用**：纯文本提示（用 Tooltip）；命令菜单（用 DropdownMenu）；必须阻断背景的操作（用 Dialog）；表单完整流程（用 Dialog）。
 - **区别**：Popover 可交互、可聚焦；Tooltip 不可交互且不移动焦点；DropdownMenu 有菜单键盘语义。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Popover trigger={<Button variant="outline">筛选</Button>}>
-  <Stack gap="sm">
+  <div>
     <Checkbox defaultChecked>仅看未归档</Checkbox>
     <Checkbox>仅看机密</Checkbox>
-  </Stack>
+  </div>
 </Popover>
 
 <Popover
@@ -25,7 +25,7 @@
   placement="right"
   matchTriggerWidth={false}
 >
-  <Typography variant="body">...</Typography>
+  <Typography variant="body">夜班电台</Typography>
 </Popover>
 ```
 

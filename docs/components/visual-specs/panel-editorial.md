@@ -2,7 +2,7 @@
 
 [文档导航](../../README.md)
 
-> 状态：**候选方案，待人工确认**。原型参数未写入正式组件。
+> M3 已实现。[查看图录](http://localhost:5173/#components/card)。下方保留原型参数作为对照。
 > 截图：[panel-editorial.png](../assets/visual/panel-editorial.png)
 
 ![Default 与 Editorial 对比](../assets/visual/panel-editorial.png)

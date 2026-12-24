@@ -12,6 +12,8 @@ import {
   shift,
   size as fit,
   useFloating,
+  useFloatingNodeId,
+  useFloatingParentNodeId,
   useDismiss,
   useInteractions,
   useMergeRefs,
@@ -67,10 +69,13 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
   },
   ref,
 ) {
+  const nodeId = useFloatingNodeId();
+  const parent = useFloatingParentNodeId();
   const list = kind === 'select';
   const show = open && !disabled;
   const uid = useId();
   const { refs, floatingStyles, context } = useFloating({
+    nodeId,
     open: show,
     onOpenChange,
     placement,
@@ -92,6 +97,7 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
   });
   const merged = useMergeRefs([ref, refs.setReference]);
   const dismiss = useDismiss(context, {
+    bubbles: false,
     escapeKey: closeOnEscape,
     outsidePress: closeOnOutsideClick,
   });
@@ -108,6 +114,7 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
       style={floatingStyles}
       {...getFloatingProps()}
       className="au-picker__popup"
+      data-nested={parent != null || undefined}
       role={list ? 'listbox' : 'dialog'}
       id={popupId}
       aria-labelledby={

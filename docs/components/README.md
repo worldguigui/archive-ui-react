@@ -18,22 +18,24 @@
 | [Skeleton](general/skeleton.md) | 加载占位骨架 | [预览](http://localhost:5173/#components/skeleton) |
 | [Avatar](general/avatar.md) | 图片/首字母/错误回退的身份头像 | [预览](http://localhost:5173/#components/avatar) |
 | [Tooltip](general/tooltip.md) | hover/focus 的补充文本浮层 | [预览](http://localhost:5173/#components/tooltip) |
-| [Panel 验证版](data-display/panel.md) | 标题、材质、内容与页脚。正式 API 计划在 M3 实现 | [预览](http://localhost:5173/#components/panel) |
+| [Panel](data-display/panel.md) | 普通面板与出版物式面板 | [预览](http://localhost:5173/#components/panel) |
 
 ## M2 表单
 
 [打开观测记录](http://localhost:5173/#components/form-field) · [Input](form/input.md) · [Textarea](form/textarea.md) · [Checkbox](form/checkbox.md) · [RadioGroup](form/radio.md) · [RadioGroupItem](form/radio.md) · [Switch](form/switch.md) · [Select](form/select.md) · [NumberInput](form/number-input.md) · [Slider](form/slider.md) · [DatePicker](form/date-picker.md) · [FormField](form/form-field.md)
 
-## 后续组件
+## M3 浮层、导航与数据展示
 
-以下链接指向设计稿。按 Q6 将 RadioGroup 和 RadioGroupItem 分列后，条目从 56 个增至 57 个，54 个公开或候选，3 个合并或内部使用。FilmFrame 是否公开待定。
+[打开浮层演示](http://localhost:5173/#components/popover) · [Popover](feedback/popover.md) · [Dialog](feedback/dialog.md) · [AlertDialog](feedback/alert-dialog.md)
 
-| 里程碑 | 接口草案 |
+[录音目录](http://localhost:5173/#components/table) · [图像样张](http://localhost:5173/#components/card)
+
+| 阶段 | 组件与参数 |
 | --- | --- |
-| M3 反馈与浮层 | [Dialog](feedback/dialog.md) · [AlertDialog](feedback/alert-dialog.md) · [Popover](feedback/popover.md) · [DropdownMenu](feedback/dropdown-menu.md) · [ContextMenu](feedback/context-menu.md) · [Toast](feedback/toast.md) · [Alert](feedback/alert.md) · [Progress](feedback/progress.md) · [Accordion](feedback/accordion.md) |
+| M3 反馈与浮层 | [DropdownMenu](feedback/dropdown-menu.md) · [ContextMenu](feedback/context-menu.md) · [Toast](feedback/toast.md) · [Alert](feedback/alert.md) · [Progress](feedback/progress.md) · [Accordion](feedback/accordion.md) |
 | M3 导航 | [Tabs](navigation/tabs.md) · [Breadcrumb](navigation/breadcrumb.md) · [Pagination](navigation/pagination.md) · [Menu](navigation/menu.md) · [NavigationMenu](navigation/navigation-menu.md) · [Steps](navigation/steps.md) |
 | M3 数据展示 | [Card](data-display/card.md) · [Panel](data-display/panel.md) · [List](data-display/list.md) · [Table](data-display/table.md) · [Timeline](data-display/timeline.md) · [Empty](data-display/empty.md) · [Descriptions](data-display/descriptions.md) · [Image](data-display/image.md) · [Statistic](data-display/statistic.md) · [Tree](data-display/tree.md) |
-| M4 档案 | [ArchiveCard](archive/archive-card.md) · [ArchivePanel](archive/archive-panel.md) · [ArchiveHeader](archive/archive-header.md) · [ArchiveMetadata](archive/archive-metadata.md) · [ArchiveStamp](archive/archive-stamp.md) · [ArchiveCover](archive/archive-cover.md) · [ArchiveIndex](archive/archive-index.md) · [FilmFrame](archive/film-frame.md) |
+| M4 档案（计划） | [ArchiveCard](archive/archive-card.md) · [ArchivePanel](archive/archive-panel.md) · [ArchiveHeader](archive/archive-header.md) · [ArchiveMetadata](archive/archive-metadata.md) · [ArchiveStamp](archive/archive-stamp.md) · [ArchiveCover](archive/archive-cover.md) · [ArchiveIndex](archive/archive-index.md) · [FilmFrame](archive/film-frame.md) |
 | 合并或内部 | [ArchiveLabel](archive/archive-label.md) 并入 Tag，另有 [ImageLayer](archive/image-layer.md) 和 [PaperSheet](archive/paper-sheet.md) |
 
 ## 组件系统
@@ -95,9 +97,8 @@ M1 已实现 Tooltip 所需的定位、Portal、Escape、ref 合并与退出动�
 
 ### 6. 关于“最终 API”
 
-M3–M4 接口为草案。以下内容已确定方向，但仍不能视为视觉/实现已完成：
+M4 接口为草案。以下内容已确定方向，但仍不能视为视觉/实现已完成：
 
-- Panel `editorial` 的具体视觉（Q4）。
 - FilmFrame 的最终视觉形态与正式公开（Q9）。
 - Tag `archive` variant 的最终视觉（Q8）。
 - disabled 文本/背景/边框的对比度（Q3）。

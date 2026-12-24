@@ -2,7 +2,7 @@
 
 [组件手册](README.md) · [文档导航](../README.md)
 
-> M1 与 M2 已实现。M3–M4 为设计范围，Panel 另有验证版。
+> M1 至 M3 已实现。M4 为档案组件计划。
 > 原始任务书 56 个候选；Q6 新增 `RadioGroup` 后共 **57 个条目**：
 > **54 个公开或候选** + **3 个不公开条目**（ArchiveLabel 合并、ImageLayer/PaperSheet 内部化）。
 > `FilmFrame` 为公开候选，最终视觉待确认。
@@ -42,41 +42,41 @@
 
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
-| Dialog | Composite | 公开草案 | 通用模态对话框 | [dialog.md](./feedback/dialog.md) |
-| AlertDialog | Composite | 公开草案 | 必须明确确认/取消的模态 | [alert-dialog.md](./feedback/alert-dialog.md) |
-| Popover | Composite | 公开草案 | 非模态任意内容浮层 | [popover.md](./feedback/popover.md) |
-| DropdownMenu | Composite | 公开草案 | trigger 打开的菜单浮层 | [dropdown-menu.md](./feedback/dropdown-menu.md) |
-| ContextMenu | Composite | 公开草案 | 指针位置打开的菜单 | [context-menu.md](./feedback/context-menu.md) |
-| Toast | Composite/System | 公开草案（Q7） | `ToastProvider` + `useToast` 通知队列 | [toast.md](./feedback/toast.md) |
-| Alert | Composite | 公开草案 | 内联持久的提示/警告/错误 | [alert.md](./feedback/alert.md) |
-| Progress | Primitive | 公开草案 | 确定/不确定进度 | [progress.md](./feedback/progress.md) |
-| Accordion | Composite | 公开草案 | 可展开/收起的内容区块 | [accordion.md](./feedback/accordion.md) |
+| Dialog | Composite | 已实现 | 通用模态对话框 | [dialog.md](./feedback/dialog.md) |
+| AlertDialog | Composite | 已实现 | 必须明确确认/取消的模态 | [alert-dialog.md](./feedback/alert-dialog.md) |
+| Popover | Composite | 已实现 | 非模态任意内容浮层 | [popover.md](./feedback/popover.md) |
+| DropdownMenu | Composite | 已实现 | trigger 打开的菜单浮层 | [dropdown-menu.md](./feedback/dropdown-menu.md) |
+| ContextMenu | Composite | 已实现 | 指针位置打开的菜单 | [context-menu.md](./feedback/context-menu.md) |
+| Toast | Composite/System | 已实现（Q7） | `ToastProvider` + `useToast` 通知队列 | [toast.md](./feedback/toast.md) |
+| Alert | Composite | 已实现 | 内联持久的提示/警告/错误 | [alert.md](./feedback/alert.md) |
+| Progress | Primitive | 已实现 | 确定/不确定进度 | [progress.md](./feedback/progress.md) |
+| Accordion | Composite | 已实现 | 可展开/收起的内容区块 | [accordion.md](./feedback/accordion.md) |
 
 ## M3 · 导航（6）
 
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
-| Tabs | Composite | 公开草案 | 同页互斥视图切换 | [tabs.md](./navigation/tabs.md) |
-| Breadcrumb | Composite | 公开草案 | 层级路径导航 | [breadcrumb.md](./navigation/breadcrumb.md) |
-| Pagination | Composite | 公开草案 | 数据集分页 | [pagination.md](./navigation/pagination.md) |
-| Menu | Composite | 公开草案 | 常驻命令菜单 | [menu.md](./navigation/menu.md) |
-| NavigationMenu | Composite | 公开草案 | 站点级导航 + 浮层面板 | [navigation-menu.md](./navigation/navigation-menu.md) |
-| Steps | Composite | 公开草案 | 流程阶段与当前进度 | [steps.md](./navigation/steps.md) |
+| Tabs | Composite | 已实现 | 同页互斥视图切换 | [tabs.md](./navigation/tabs.md) |
+| Breadcrumb | Composite | 已实现 | 层级路径导航 | [breadcrumb.md](./navigation/breadcrumb.md) |
+| Pagination | Composite | 已实现 | 数据集分页 | [pagination.md](./navigation/pagination.md) |
+| Menu | Composite | 已实现 | 常驻命令菜单 | [menu.md](./navigation/menu.md) |
+| NavigationMenu | Composite | 已实现 | 站点级导航 + 浮层面板 | [navigation-menu.md](./navigation/navigation-menu.md) |
+| Steps | Composite | 已实现 | 流程阶段与当前进度 | [steps.md](./navigation/steps.md) |
 
 ## M3 · 数据展示（10）
 
 | 组件 | 类型 | 公开状态 | 核心职责 | 文档 |
 | --- | --- | --- | --- | --- |
-| Card | Composite | 公开草案 | 媒体/标题/描述/操作的内容卡片 | [card.md](./data-display/card.md) |
-| Panel | Composite | 验证版可用，正式版为草案 | 带材质/标题/页脚的区域表面 | [panel.md](./data-display/panel.md) |
-| List | Composite | 公开草案 | 一维同构内容/链接列表 | [list.md](./data-display/list.md) |
-| Table | Composite | 公开草案 | 二维数据、列定义、选择/排序状态 | [table.md](./data-display/table.md) |
-| Timeline | Composite | 公开草案 | 时间序列事件 | [timeline.md](./data-display/timeline.md) |
-| Empty | Primitive | 公开草案 | 无数据状态 | [empty.md](./data-display/empty.md) |
-| Descriptions | Composite | 公开草案 | 标签—值对 | [descriptions.md](./data-display/descriptions.md) |
-| Image | Primitive | 公开草案 | 比例/处理/图注/回退图片 | [image.md](./data-display/image.md) |
-| Statistic | Composite | 公开草案 | 单值指标 + 格式化/趋势 | [statistic.md](./data-display/statistic.md) |
-| Tree | Composite | 公开草案 | 层级展开/单选 | [tree.md](./data-display/tree.md) |
+| Card | Composite | 已实现 | 媒体/标题/描述/操作的内容卡片 | [card.md](./data-display/card.md) |
+| Panel | Composite | 已实现 | 带材质/标题/页脚的区域表面 | [panel.md](./data-display/panel.md) |
+| List | Composite | 已实现 | 一维同构内容/链接列表 | [list.md](./data-display/list.md) |
+| Table | Composite | 已实现 | 二维数据、列定义、选择/排序状态 | [table.md](./data-display/table.md) |
+| Timeline | Composite | 已实现 | 时间序列事件 | [timeline.md](./data-display/timeline.md) |
+| Empty | Primitive | 已实现 | 无数据状态 | [empty.md](./data-display/empty.md) |
+| Descriptions | Composite | 已实现 | 标签—值对 | [descriptions.md](./data-display/descriptions.md) |
+| Image | Primitive | 已实现 | 比例/处理/图注/回退图片 | [image.md](./data-display/image.md) |
+| Statistic | Composite | 已实现 | 单值指标 + 格式化/趋势 | [statistic.md](./data-display/statistic.md) |
+| Tree | Composite | 已实现 | 层级展开/单选 | [tree.md](./data-display/tree.md) |
 
 ## M4 · 档案特色（11）
 
@@ -110,6 +110,5 @@
 
 - FilmFrame：是否正式公开及视觉形态。
 - Tag `variant="archive"`：最终视觉。
-- Panel `variant="editorial"`：最终视觉。
 
 状态色已确认，[查看取值与对比度](visual-specs/status-colors.md)。

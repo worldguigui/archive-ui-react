@@ -2,6 +2,9 @@
  * 间距 / 圆角 / 边框宽度 Token。
  */
 :root {
+  --au-dialog-width-sm: 25rem;
+  --au-dialog-width-md: 35rem;
+  --au-dialog-width-lg: 45rem;
   --au-space-xs: 0.25rem;
   --au-space-sm: 0.5rem;
   --au-space-md: 1rem;

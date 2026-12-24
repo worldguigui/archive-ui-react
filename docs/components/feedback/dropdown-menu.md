@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 反馈与浮层。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/dropdown-menu)
 
 由触发元素打开的浮层命令菜单，提供菜单项、分隔符、分组标签、复选项与单选项。它解决的是“在一组动作中快速选择”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：站点导航（用 NavigationMenu）；常驻命令列表（用 Menu）；选择表单值（用 Select）；纯说明（用 Tooltip/Popover）。
 - **区别**：DropdownMenu 是 role=menu 的浮层；Select 是表单 listbox；Popover 没有菜单语义。
 
-## 预期用法
+## 用法
 
 ```tsx
 <DropdownMenu
@@ -181,6 +181,6 @@ export interface DropdownMenuProps {
 - 依赖 OverlayPortal、Positioner、DismissableLayer、RovingFocus、Typeahead、Icons。
 - 与 ContextMenu、Menu 共享菜单条目类型与键盘核心；不共享触发器语义。
 - 子菜单 V1 不做；如果未来加入，需要递归层级与独立焦点模型，不能直接塞进当前 DOM。
-- 不硬编码颜色；danger/warning 使用 status Token（色值待确认）。
+- 不硬编码颜色；danger/warning 使用 status Token（颜色沿用明暗主题）。
 
 </details>

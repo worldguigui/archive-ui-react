@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 数据展示。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/image)
 > **图片嵌入预案**　[外部参数、系列配方与复现规则](../visual-specs/image-recipe.md) 属于待评审的扩展。下方 Props 与类型记录原草案，当前均未导出。
 >
 > 图片处理（archival / film）已有视觉原型，见 [visual-specs/image-treatment.md](../visual-specs/image-treatment.md)；正式实现仍待确认。
@@ -13,7 +13,7 @@
 - **不适用**：头像（用 Avatar）；带完整档案封面结构的图片（用 ArchiveCover）；装饰纹理（属于资产/材质）。
 - **区别**：Image 是通用图片语义；ArchiveCover 是封面叙事组合；Avatar 是身份回退。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Image src="/archive/letter.webp" alt="带有水渍的未署名信件" ratio="4/3" treatment="archival" />

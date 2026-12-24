@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 数据展示。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/timeline)
 
 按时间顺序展示事件序列。它解决的是“历史记录、变更轨迹、叙事节点需要按时间阅读”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：流程当前进度（用 Steps）；表格数据（用 Table）；纯列表（用 List）。
 - **区别**：Timeline 是已发生/计划事件的序列；Steps 是流程阶段；List 无时间语义。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Timeline
@@ -78,7 +78,7 @@ export interface TimelineProps extends Omit<HTMLAttributes<HTMLOListElement>, 'c
 - 状态：Default、Complete、Current、Error、Pending。
   - `current` 使用 gold/oxide 标记；
   - `complete` 可使用 check；
-  - `error` 使用 `--au-color-status-danger-*`（色值待确认）；
+  - `error` 使用 `--au-color-status-danger-*`（颜色沿用明暗主题）；
   - `pending` 降低对比度。
 - 状态不是交互，用户不能点击切换。
 - `dateTime` 存在且 `timestamp` 为文本时，用 `<time dateTime>` 包装。
@@ -127,7 +127,7 @@ export interface TimelineProps extends Omit<HTMLAttributes<HTMLOListElement>, 'c
 
 - 依赖内部图标（check/error）但不强制；无组件依赖。
 - 连接线用 CSS 伪元素或装饰 span；不得占用材质槽（Timeline 无材质）。
-- 不硬编码颜色；error/complete 使用 status Token（色值待确认）。`status` 是结构状态，不改成 `tone` 的唯一轴（Q18）。
+- 不硬编码颜色；error/complete 使用 status Token（颜色沿用明暗主题）。`status` 是结构状态，不改成 `tone` 的唯一轴（Q18）。
 - 不自动格式化时间；不引入日期库。
 
 </details>

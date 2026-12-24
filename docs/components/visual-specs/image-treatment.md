@@ -2,7 +2,7 @@
 
 [文档导航](../../README.md)
 
-> 状态：**候选方案，待人工确认**。原型使用 CSS 叠加，尚未进入正式实现。
+> M3 已实现。[查看图录](http://localhost:5173/#components/card)。下方保留原型参数作为对照。
 > 全图：[image-treatment.png](../assets/visual/image-treatment.png)
 > 2x 细节：[image-treatment-detail.png](../assets/visual/image-treatment-detail.png)
 

@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 数据展示。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/tree)
 
 展示层级数据，支持展开/收起与单选。它解决的是“目录、分类或嵌套档案需要逐级浏览”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：扁平列表（用 List）；二维数据（用 Table）；菜单命令（用 Menu）；导航链接（用 NavigationMenu）。
 - **区别**：Tree 有层级与 treeview 键盘模型；List 无层级；Menu 有菜单语义。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Tree

@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 反馈与浮层。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/context-menu)
 
 在用户右键（或键盘菜单键 / 长按）位置打开的菜单，提供与当前区域相关的命令。它解决的是“不占用常驻界面、按对象上下文提供操作”的问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：主要操作入口（用按钮/菜单）；站点导航（用 NavigationMenu）；表单选择（用 Select）。
 - **区别**：ContextMenu 由指针位置触发，无固定 trigger；DropdownMenu 由触发元素打开。
 
-## 预期用法
+## 用法
 
 ```tsx
 <ContextMenu

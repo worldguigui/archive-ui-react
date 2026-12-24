@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 反馈与浮层。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/alert)
 
 在页面内持续展示提示、警告或错误，可带标题、图标、操作与关闭。它解决的是“用户需要看到并可能回看的上下文反馈”问题。
 
@@ -10,7 +10,7 @@
 - **不适用**：瞬时操作结果（用 Toast）；必须确认的操作（用 AlertDialog）；字段级错误（用 FormField）；纯状态标记（用 Badge）。
 - **区别**：Alert 内联、持久；Toast 浮动、短暂；AlertDialog 模态、必须选择。
 
-## 预期用法
+## 用法
 
 ```tsx
 <Alert tone="danger" title="无法保存档案" role="alert">

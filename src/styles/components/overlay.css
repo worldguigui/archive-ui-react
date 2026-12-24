@@ -1,0 +1,161 @@
+.au-dialog__overlay,
+.au-popover__overlay {
+  z-index: var(--au-z-modal);
+  background: var(--au-color-overlay);
+  overscroll-behavior: contain;
+}
+.au-dialog__overlay {
+  display: grid;
+  place-items: center;
+  padding: var(--au-space-md);
+  grid-template-columns: minmax(0, 1fr);
+}
+.au-dialog,
+.au-popover {
+  position: relative;
+  isolation: isolate;
+  border: var(--au-border-width-hairline) solid var(--au-color-contour);
+  background-color: var(--au-material-base);
+  background-image: var(--au-material-atmosphere-image, none);
+  box-shadow: var(--au-shadow-deep);
+  overflow-wrap: anywhere;
+}
+.au-dialog::before,
+.au-popover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--au-material-grain-image);
+  background-size: var(--au-material-grain-size, auto);
+  mix-blend-mode: var(--au-material-grain-blend, normal);
+  opacity: var(--au-texture-grain-opacity);
+}
+.au-dialog {
+  width: 100%;
+  max-width: var(--au-dialog-width-md);
+  max-height: min(90vh, calc(100dvh - 2 * var(--au-space-md)));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--au-space-lg);
+}
+.au-dialog--sm {
+  max-width: var(--au-dialog-width-sm);
+}
+.au-dialog--lg {
+  max-width: var(--au-dialog-width-lg);
+}
+.au-dialog__header,
+.au-dialog__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--au-space-sm);
+}
+.au-dialog__header {
+  justify-content: space-between;
+}
+.au-dialog__header > .au-icon-button {
+  flex: none;
+}
+.au-dialog__title {
+  font-size: var(--au-font-size-title);
+  font-weight: var(--au-font-weight-medium);
+  line-height: var(--au-line-height-tight);
+  letter-spacing: var(--au-letter-spacing-heading);
+}
+.au-dialog__description {
+  color: var(--au-color-text-secondary);
+  margin-top: var(--au-space-sm);
+}
+.au-dialog__body {
+  margin-top: var(--au-space-lg);
+}
+.au-dialog__footer {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: var(--au-space-lg);
+  padding-top: var(--au-space-md);
+  border-top: var(--au-border-width-hairline) solid var(--au-color-rule);
+}
+.au-alert-dialog--warning .au-dialog__title {
+  color: var(--au-color-status-warning-text);
+}
+.au-alert-dialog--danger .au-dialog__title {
+  color: var(--au-color-status-danger-text);
+}
+.au-popover {
+  z-index: var(--au-z-dropdown);
+  max-width: calc(100vw - var(--au-space-md));
+}
+.au-popover[data-nested],
+.au-picker__popup[data-nested],
+.au-popover[aria-modal='true'] {
+  z-index: var(--au-z-modal);
+}
+.au-popover__body {
+  padding: var(--au-space-md);
+  max-height: calc(var(--au-popover-available, 90vh) - 2 * var(--au-border-width-hairline));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.au-popover__arrow {
+  position: absolute;
+  width: var(--au-tooltip-arrow-size);
+  height: var(--au-tooltip-arrow-size);
+  pointer-events: none;
+  background-color: inherit;
+  border: inherit;
+  transform: rotate(45deg);
+  --au-arrow-inset: calc(var(--au-tooltip-arrow-size) / -2 - var(--au-border-width-hairline));
+}
+.au-popover[data-side='bottom'] .au-popover__arrow {
+  top: var(--au-arrow-inset);
+  border-bottom: 0;
+  border-right: 0;
+}
+.au-popover[data-side='top'] .au-popover__arrow {
+  bottom: var(--au-arrow-inset);
+  border-top: 0;
+  border-left: 0;
+}
+.au-popover[data-side='left'] .au-popover__arrow {
+  right: var(--au-arrow-inset);
+  border-bottom: 0;
+  border-left: 0;
+}
+.au-popover[data-side='right'] .au-popover__arrow {
+  left: var(--au-arrow-inset);
+  border-top: 0;
+  border-right: 0;
+}
+:is(.au-popover, .au-dialog, .au-dialog__overlay, .au-popover__overlay)[data-state='closed'] {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes au-layer-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--au-space-xs);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes au-layer-exit {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.au-dialog, .au-popover)[data-state='open'] {
+    animation: au-layer-enter var(--au-duration-base) var(--au-ease-out);
+  }
+  :is(.au-dialog, .au-popover, .au-dialog__overlay, .au-popover__overlay)[data-state='closed'] {
+    animation: au-layer-exit var(--au-duration-fast) var(--au-ease-standard);
+  }
+}

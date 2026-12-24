@@ -12,6 +12,10 @@ Playground 是组件库的开发预览应用（独立 Vite 应用，`pnpm dev` �
 4. 用图录顶部的按钮切换主题，试试悬停、Tab、空格、Escape 和移除标签。用 **Theme Editor** 调试颜色。
 5. 保持终端运行。按 `Ctrl+C` 停止。端口被占用时，把上面链接中的 5173 换成 Local 显示的端口。
 
+在[浮层演示](http://localhost:5173/#components/popover)里，点「查看台站」可查看频率。点「编辑记录」，改名后按 Escape 可选择继续编辑或放弃修改。「恢复原稿」只影响这条示例记录。Render Lab 第六区提供三种尺寸的对话框和长文样张。
+
+在[录音目录](http://localhost:5173/#components/table)中选择台站和录音。聚焦右键操作按钮后按 Shift+F10 可打开菜单。保存选单只在本页提示结果。点[图像样张](http://localhost:5173/#components/card)切换三种成像效果。
+
 在[观测记录](http://localhost:5173/#components/form-field)里，空标题提交会定位到错误。填写后点击「预览提交」可查看浏览器收集的字段，数据只在本页显示。示例用 React 的 key 重建表单以恢复全部默认值。接入业务表单时，请同步重置自定义控件的受控值。
 
 [按组件查参数](components/README.md) · [开发与测试](development.md) · [文档导航](README.md)
@@ -45,7 +49,7 @@ Playground 是组件库的开发预览应用（独立 Vite 应用，`pnpm dev` �
 | 页面 | 性质 | 职责 |
 | --- | --- | --- |
 | Overview | 正式展示 | 原创画稿对照、局部明暗主题、组件图录入口 |
-| Components | 正式展示 | M1 基础组件与 M2 观测记录表单、主题切换、键盘交互和 Panel 验证样例 |
+| Components | 正式展示 | M1 基础组件、M2 观测记录表单和 M3 浮层、菜单、导航、录音目录及图像样张 |
 | Materials | 校准台 | 材质/光影参数校准：滑杆只写两个语义响应系数（`--au-texture-scale` / `--au-lighting-scale`），不覆盖材质专属配置 |
 | Theme Editor | 校准台 | 主题变量验证：直接编辑语义层 CSS Variables + 明暗切换 |
 | Render Lab | 实验区 | 美术资源研发与渲染验证（允许写入口变量与内联图层） |

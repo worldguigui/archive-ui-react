@@ -2,7 +2,7 @@
 
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
-> 状态：接口草案，待评审。M3 反馈与浮层。
+> 状态：M3 已实现。[查看示例](http://localhost:5173/#components/alert-dialog)
 
 要求用户明确确认或取消的模态对话框，用于删除、作废、不可逆操作等场景。与 Dialog 的核心差别是：**没有随手关闭路径**，用户必须做出选择。
 
@@ -10,7 +10,7 @@
 - **不适用**：普通信息展示（用 Dialog）；短消息（用 Toast/Alert）；可撤销操作（可考虑 Alert + 撤销）。
 - **区别**：AlertDialog 默认不响应 Escape/外部点击，无右上角关闭按钮；必须确认或取消。
 
-## 预期用法
+## 用法
 
 ```tsx
 <AlertDialog
@@ -153,7 +153,7 @@ export interface AlertDialogProps
 
 - 依赖 Dialog 的内部结构或共享模态基础设施；不重复实现焦点陷阱。
 - 使用 Button 与 Spinner；图标为内部资源。
-- `tone="danger"` 使用 `--au-color-status-danger-*`（色值待确认）；不得用 accent 冒充“危险”并标记完成。
+- `tone="danger"` 使用 `--au-color-status-danger-*`；不得用 accent 冒充“危险”并标记完成。
 - 不把确认逻辑放进组件；组件不执行删除/请求。
 
 </details>
