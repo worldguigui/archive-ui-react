@@ -92,7 +92,7 @@ export interface TooltipProps {
 
 ## 视觉
 
-- 小尺寸反差表面（暗主题浅纸底、亮主题深墨底），hairline 边框，caption/UI 字体；最大宽度建议 240px。
+- 浮层使用所在主题的哑光底和主文字色，靠阴影与细亮边区分前后。使用 caption/UI 字体，最大宽度建议 240px。
 - 多行文本左对齐；不使用 paper/film 纹理。
 - 箭头为装饰性小三角，`aria-hidden`。
 - 进入/退出使用淡入淡出，尊重 reduced motion。

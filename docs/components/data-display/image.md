@@ -3,6 +3,8 @@
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
 > 状态：接口草案，待评审。M3 数据展示。
+> **图片嵌入预案**　[外部参数、系列配方与复现规则](../visual-specs/image-recipe.md) 属于待评审的扩展。下方 Props 与类型记录原草案，当前均未导出。
+>
 > 图片处理（archival / film）已有视觉原型，见 [visual-specs/image-treatment.md](../visual-specs/image-treatment.md)；正式实现仍待确认。
 
 带比例、填充方式、档案处理预设与说明文字的图片展示。它解决的是“图片需要统一裁切、可读性遮罩与错误回退”的问题。
@@ -36,7 +38,7 @@
 
 - 不做灯箱/预览/缩放；需要时另立 ImagePreview。
 - 不做上传/裁剪。
-- 不暴露任意滤镜参数；`treatment` 是预设。
+- 原草案只支持命名预设。扩展方案允许有明确单位和边界的配方，拒绝任意 CSS 滤镜字符串。
 - `frame="film"` 不在本组件开放：胶片齿孔属于 ArchiveCover 的 L4 构成资产。
 - 不在运行时对图片挂大面积 CSS 滤镜；处理优先资产化或轻量叠加层。
 

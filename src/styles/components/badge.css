@@ -2,8 +2,8 @@
   --au-mark-size: var(--au-icon-size-lg);
   --au-dot-size: var(--au-space-sm);
   --au-mark-color: var(--au-color-text-primary);
-  --au-mark-bg: var(--au-color-bg-elevated);
-  --au-mark-border: var(--au-color-border-metal);
+  --au-mark-bg: var(--au-color-ground);
+  --au-mark-border: var(--au-color-rule);
   display: inline-flex;
   vertical-align: middle;
 }

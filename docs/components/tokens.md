@@ -40,7 +40,8 @@
 
 - [文字角色](../../src/foundations/tokens/typography.css) 决定标题、标签的字距和行高。
 - [主题](../../src/foundations/theme/default.css) 通过 `--au-color-action-bg` 与 `--au-color-action-text` 反转纸墨明度，通过 `--au-color-action-accent`、`--au-color-action-on-accent` 和 `--au-color-action-gold` 定义强调按钮。
-- `--au-color-rule` 表示结构线，`--au-color-keyline` 表示次级细线，`--au-color-selected` 表示选中底色，`--au-control-inset` 定义印刷内框距离。混色由 CSS 依据主题变量计算。
+- `--au-color-rule` 表示结构线，`--au-color-keyline` 表示次级细线，`--au-color-selected` 表示选中底色，`--au-control-inset` 定义选中下沿的粗细。混色由 CSS 依据主题变量计算。
+- [插画与组件的明暗关系](../decisions/008-插画与组件的明暗关系.md) 规定了哑光底、边线和交互的分工。表面用 `--au-color-ground` 与 `--au-surface-light`，外围细线用 `--au-color-contour`，辅助线用 `--au-color-guide`，悬停时使用 `--au-color-hover` 与 `--au-light-edge`。
 
 ## 2. 状态色（Q2）
 

@@ -5,25 +5,13 @@
  * 但只引用组件库的语义 Token。
  */
 
-/* 画布：暗色档案底色 + 暖/冷双环境光（固定视口，不随滚动移动） */
+/* 画布：画布底色与主题光照（固定视口，不随滚动移动） */
 body {
   margin: 0;
   background-color: var(--au-color-bg-canvas);
-  background-image: var(--au-gradient-atmosphere-warm), var(--au-gradient-atmosphere-cool);
+  background-image: var(--au-gradient-canvas);
   background-attachment: fixed;
   color: var(--au-color-text-primary);
-}
-
-/* 尘埃层：覆盖全视口的悬浮颗粒，模拟胶片放映室里的空气质感 */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url('../../src/assets/textures/paper-grain.svg');
-  background-repeat: repeat;
-  opacity: var(--au-texture-dust-opacity);
-  pointer-events: none;
-  z-index: 999;
 }
 
 .pg-app {
@@ -56,9 +44,6 @@ body::after {
   text-decoration: none;
   letter-spacing: var(--au-letter-spacing-display);
 }
-.pg-nav__brand svg {
-  color: var(--au-color-text-gold);
-}
 .pg-nav__list {
   flex-wrap: wrap;
   list-style: none;
@@ -89,36 +74,6 @@ body::after {
   outline-offset: var(--au-focus-ring-offset);
 }
 
-.pg-cover {
-  position: relative;
-}
-.pg-cover .au-panel__content {
-  padding: 0;
-}
-.pg-cover__copy {
-  position: relative;
-  display: grid;
-  justify-items: start;
-  gap: var(--au-space-xs);
-  padding: var(--au-space-xl) clamp(1.5rem, 4vw, 4rem);
-}
-.pg-cover__copy .au-typography--title {
-  color: var(--au-color-text-gold);
-}
-.pg-cover__copy .au-button {
-  margin-top: var(--au-space-md);
-}
-.pg-cover__dial {
-  position: absolute;
-  top: 50%;
-  right: 4%;
-  width: min(49%, 32rem);
-  transform: translateY(-45%) rotate(-12deg);
-  color: var(--au-color-text-gold);
-  font-family: var(--au-font-family-display);
-  opacity: 0.69;
-  pointer-events: none;
-}
 @media (max-width: 760px) {
   .pg-app {
     padding-inline: var(--au-space-md);
@@ -126,21 +81,8 @@ body::after {
   .pg-nav__item {
     padding: var(--au-space-sm);
   }
-  .pg-cover__copy .au-typography--display {
-    font-size: var(--au-font-size-heading);
-  }
-  .pg-cover__dial {
-    right: -25%;
-    width: 75%;
-    opacity: 0.32;
-  }
 }
 @media (max-width: 480px) {
-  .pg-cover__dial {
-    right: -40%;
-    opacity: 0.24;
-    width: 87%;
-  }
   .pg-nav__item {
     font-size: var(--au-font-size-caption);
   }
@@ -205,7 +147,7 @@ body::after {
 
 /* 三级对照：三列等宽，窄屏自动换行 */
 .pg-grid--tiers {
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
   align-items: start;
 }
 
@@ -255,62 +197,70 @@ body::after {
   box-shadow: var(--au-glow-gold);
 }
 
-/* 材质实验台：控制台与实时预览并排 */
-.pg-studio {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 20px;
-  align-items: stretch;
-}
-
+/* 材质校准台以同一组参数并排观察两个局部主题。 */
+.pg-studio,
+.pg-studio__row,
+.pg-studio__controls,
 .pg-studio__preview {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.pg-studio__controls {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.pg-studio__row {
   display: grid;
-  grid-template-columns: 80px 1fr 48px;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--au-font-family-ui);
-  font-size: var(--au-font-size-caption);
+  gap: var(--au-space-md);
+  min-width: 0;
 }
-
-/* 材质切换行：按钮组用流式布局，不套用滑杆行的三列网格 */
-.pg-studio__row--materials {
+.pg-studio__heading,
+.pg-studio__choices {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: var(--au-space-xs);
 }
-
-.pg-studio__row--materials .pg-btn {
-  padding: 6px 10px;
+.pg-studio__heading {
+  justify-content: space-between;
+  gap: var(--au-space-md);
 }
-
-.pg-studio__label {
-  color: var(--au-color-text-secondary);
-  letter-spacing: var(--au-letter-spacing-label);
+.pg-studio__controls {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: center;
+  border-block: var(--au-border-width-hairline) solid var(--au-color-keyline);
+  padding-block: var(--au-space-md);
 }
-
-.pg-studio__value {
-  font-family: var(--au-font-family-numeric);
-  color: var(--au-color-accent-gold);
-  text-align: right;
+.pg-studio__row {
+  grid-template-columns: auto minmax(0, 1fr) 4ch;
+  align-items: center;
+  font: var(--au-font-size-body) var(--au-font-family-ui);
 }
-
-.pg-studio input[type='range'] {
+.pg-studio__row input {
   width: 100%;
+  margin: 0;
   accent-color: var(--au-color-accent-gold);
   cursor: pointer;
+}
+.pg-studio__row code {
+  color: var(--au-color-text-gold);
+  font: var(--au-font-size-caption) var(--au-font-family-numeric);
+}
+.pg-studio__preview {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--au-space-lg);
+}
+.pg-studio__letter {
+  display: grid;
+  gap: var(--au-space-md);
+  margin: var(--au-space-lg) clamp(0rem, 2vw, var(--au-space-xl));
+}
+.pg-studio__letter .au-typography--body {
+  max-width: 32em;
+}
+@media (max-width: 760px) {
+  .pg-studio__controls,
+  .pg-studio__preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-studio__controls .au-button {
+    justify-self: end;
+  }
+  .pg-studio__letter {
+    margin: var(--au-space-sm) 0;
+  }
 }
 
 .pg-editor {
@@ -659,21 +609,24 @@ code {
 .pg-pattern--stepped {
   width: 96px;
   height: 64px;
-  -webkit-mask: url('../../src/assets/ornaments/draft-pattern-stepped.svg') center / contain no-repeat;
+  -webkit-mask: url('../../src/assets/ornaments/draft-pattern-stepped.svg') center / contain
+    no-repeat;
   mask: url('../../src/assets/ornaments/draft-pattern-stepped.svg') center / contain no-repeat;
 }
 
 .pg-pattern--nodes {
   width: 24px;
   height: 96px;
-  -webkit-mask: url('../../src/assets/ornaments/draft-pattern-nodes-v.svg') center / contain no-repeat;
+  -webkit-mask: url('../../src/assets/ornaments/draft-pattern-nodes-v.svg') center / contain
+    no-repeat;
   mask: url('../../src/assets/ornaments/draft-pattern-nodes-v.svg') center / contain no-repeat;
 }
 
 .pg-pattern--resonance {
   width: 72px;
   height: 72px;
-  -webkit-mask: url('../../src/assets/ornaments/draft-pattern-resonance.svg') center / contain no-repeat;
+  -webkit-mask: url('../../src/assets/ornaments/draft-pattern-resonance.svg') center / contain
+    no-repeat;
   mask: url('../../src/assets/ornaments/draft-pattern-resonance.svg') center / contain no-repeat;
 }
 
@@ -709,82 +662,12 @@ code {
   background-image: url('../../src/assets/textures/Signature-3079.webp');
 }
 
-/*
- * 材质样品陈列色块（第五区）。
- * 三材质已转正（正式类 src/styles/materials/）；本组以 pg- 命名空间
- * 独立绘制同构色块用于陈列对照，paper 保留中调羊皮纸底色
- * 作为正式深棕（基线冻结决议 C3）的对照线。
- */
-.pg-draft__swatch {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
+/* 第五区使用正式材质，仅保留 C3 约定的中调纸面对照。 */
+.pg-lab__sample {
   height: 300px;
-  border-radius: var(--au-radius-medium);
-  background-color: var(--pg-draft-base);
-  background-image: var(--pg-draft-atmosphere);
-  /* 隔离层叠上下文：::before 的混合模式只与本色块底色合成 */
-  isolation: isolate;
 }
-
-.pg-draft__swatch::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--pg-draft-grain-image);
-  background-repeat: var(--pg-draft-grain-repeat, repeat);
-  background-size: var(--pg-draft-grain-size, auto);
-  background-position: var(--pg-draft-grain-position, 0% 0%);
-  mix-blend-mode: var(--pg-draft-grain-blend, normal);
-  opacity: var(--pg-draft-grain-opacity);
-  pointer-events: none;
-}
-
-.pg-draft__swatch::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--pg-draft-vignette-image, var(--au-gradient-vignette));
-  opacity: var(--pg-draft-vignette-opacity, 0);
-  pointer-events: none;
-}
-
-/* plain：哑光底材。近中性深暖灰 + 微颗粒纵深层，无方向条纹 */
-.pg-draft--plain {
-  --pg-draft-base: #29221e;
-  --pg-draft-atmosphere: linear-gradient(175deg, rgba(255, 244, 214, 0.045), rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.22));
-  --pg-draft-grain-image: url('../../src/assets/textures/plain-matte.svg');
-  --pg-draft-grain-opacity: 0.4;
-  --pg-draft-vignette-opacity: 0;
-}
-
-/* paper：旧纸（羊皮纸调）。色调多层承载：羊皮纸中调底色 +
-   灯光氛围渐变（左上暖光、右下暗部、整体冷暖过渡）+
-   维护者重绘的氧化斑纹理 + 轻暗角 */
-.pg-draft--paper {
-  --pg-draft-base: #6e5a3c;
-  --pg-draft-atmosphere:
-    radial-gradient(120% 90% at 18% 8%, rgba(245, 234, 216, 0.3), rgba(245, 234, 216, 0) 55%),
-    radial-gradient(140% 110% at 82% 100%, rgba(43, 28, 14, 0.42), rgba(43, 28, 14, 0) 60%),
-    linear-gradient(180deg, rgba(255, 244, 214, 0.1), rgba(31, 20, 10, 0.16));
-  --pg-draft-grain-image: url('../../src/assets/textures/paper-grain.svg');
-  --pg-draft-grain-opacity: 1;
-  --pg-draft-vignette-opacity: 0.28;
-}
-
-/* film：底片。真实底片乳剂亮度图（与正式 film 材质同源），
-   multiply 混合：黑场压暗、划痕透出底色；单幅 cover 居中、禁止平铺；
-   暗角由光影槽承担（本亮度图无烘焙暗角），此处草案色块关闭 */
-.pg-draft--film {
-  --pg-draft-base: #221a12;
-  --pg-draft-atmosphere: none;
-  --pg-draft-grain-image: url('../../src/assets/textures/film-emulsion.webp');
-  --pg-draft-grain-repeat: no-repeat;
-  --pg-draft-grain-size: cover;
-  --pg-draft-grain-position: center;
-  --pg-draft-grain-blend: multiply;
-  --pg-draft-grain-opacity: 1;
-  --pg-draft-vignette-opacity: 0;
+.pg-lab__sample.au-material--paper {
+  --au-material-paper-base: #6e5a3c;
 }
 
 /*
@@ -864,11 +747,13 @@ code {
     linear-gradient(var(--pg-line), var(--pg-line)) 20px 0 / 1px 6px no-repeat,
     linear-gradient(var(--pg-line), var(--pg-line)) calc(100% - 20px) 0 / 1px 6px no-repeat,
     linear-gradient(var(--pg-line), var(--pg-line)) 20px calc(100% - 6px) / 1px 6px no-repeat,
-    linear-gradient(var(--pg-line), var(--pg-line)) calc(100% - 20px) calc(100% - 6px) / 1px 6px no-repeat,
+    linear-gradient(var(--pg-line), var(--pg-line)) calc(100% - 20px) calc(100% - 6px) / 1px 6px
+      no-repeat,
     linear-gradient(var(--pg-line), var(--pg-line)) 0 20px / 6px 1px no-repeat,
     linear-gradient(var(--pg-line), var(--pg-line)) 0 calc(100% - 20px) / 6px 1px no-repeat,
     linear-gradient(var(--pg-line), var(--pg-line)) calc(100% - 6px) 20px / 6px 1px no-repeat,
-    linear-gradient(var(--pg-line), var(--pg-line)) calc(100% - 6px) calc(100% - 20px) / 6px 1px no-repeat;
+    linear-gradient(var(--pg-line), var(--pg-line)) calc(100% - 6px) calc(100% - 20px) / 6px 1px
+      no-repeat;
 }
 
 /* F2 不完整矩形轮廓：对角完整 L + 对角短刻度暗示轮廓（编辑式留白） */
@@ -899,10 +784,22 @@ code {
   transform: rotate(45deg);
 }
 
-.pg-orn--sym-t { top: 0; left: calc(50% - 4px); }
-.pg-orn--sym-b { bottom: 0; left: calc(50% - 4px); }
-.pg-orn--sym-l { left: 0; top: calc(50% - 4px); }
-.pg-orn--sym-r { right: 0; top: calc(50% - 4px); }
+.pg-orn--sym-t {
+  top: 0;
+  left: calc(50% - 4px);
+}
+.pg-orn--sym-b {
+  bottom: 0;
+  left: calc(50% - 4px);
+}
+.pg-orn--sym-l {
+  left: 0;
+  top: calc(50% - 4px);
+}
+.pg-orn--sym-r {
+  right: 0;
+  top: calc(50% - 4px);
+}
 
 /* F4 文字融入边框：上边线在编号牌位断开，牌内嵌编号（档案标记母题，numeric 字体） */
 .pg-frame--caption {
@@ -983,7 +880,8 @@ code {
 }
 
 .pg-corn--notched {
-  -webkit-mask: url('../../src/assets/ornaments/draft-corner-notched.svg') center / contain no-repeat;
+  -webkit-mask: url('../../src/assets/ornaments/draft-corner-notched.svg') center / contain
+    no-repeat;
   mask: url('../../src/assets/ornaments/draft-corner-notched.svg') center / contain no-repeat;
 }
 
@@ -993,14 +891,30 @@ code {
 }
 
 .pg-corn--registration {
-  -webkit-mask: url('../../src/assets/ornaments/draft-corner-registration.svg') center / contain no-repeat;
+  -webkit-mask: url('../../src/assets/ornaments/draft-corner-registration.svg') center / contain
+    no-repeat;
   mask: url('../../src/assets/ornaments/draft-corner-registration.svg') center / contain no-repeat;
 }
 
-.pg-corn--tl { top: 6px; left: 6px; }
-.pg-corn--tr { top: 6px; right: 6px; transform: scaleX(-1); }
-.pg-corn--bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-.pg-corn--br { bottom: 6px; right: 6px; transform: scale(-1); }
+.pg-corn--tl {
+  top: 6px;
+  left: 6px;
+}
+.pg-corn--tr {
+  top: 6px;
+  right: 6px;
+  transform: scaleX(-1);
+}
+.pg-corn--bl {
+  bottom: 6px;
+  left: 6px;
+  transform: scaleY(-1);
+}
+.pg-corn--br {
+  bottom: 6px;
+  right: 6px;
+  transform: scale(-1);
+}
 
 /* 分隔线对照（基线 + 四个草案；装饰线允许金属 / 强调色，参考维度 04 线条节奏） */
 .pg-divider-gallery {
@@ -1036,8 +950,10 @@ code {
 .pg-divider--double {
   height: 4px;
   background:
-    linear-gradient(var(--au-color-border-subtle), var(--au-color-border-subtle)) 0 0 / 100% 1px no-repeat,
-    linear-gradient(var(--au-color-border-metal), var(--au-color-border-metal)) 0 100% / 100% 1px no-repeat;
+    linear-gradient(var(--au-color-border-subtle), var(--au-color-border-subtle)) 0 0 / 100% 1px
+      no-repeat,
+    linear-gradient(var(--au-color-border-metal), var(--au-color-border-metal)) 0 100% / 100% 1px
+      no-repeat;
 }
 
 .pg-divider--dotted {
@@ -1053,8 +969,10 @@ code {
 .pg-divider--asymmetric {
   height: 4px;
   background:
-    linear-gradient(var(--au-color-border-subtle), var(--au-color-border-subtle)) 0 0 / 100% 1px no-repeat,
-    linear-gradient(var(--au-color-border-metal), var(--au-color-border-metal)) right 3px top 3px / 64px 1px no-repeat;
+    linear-gradient(var(--au-color-border-subtle), var(--au-color-border-subtle)) 0 0 / 100% 1px
+      no-repeat,
+    linear-gradient(var(--au-color-border-metal), var(--au-color-border-metal)) right 3px top 3px /
+      64px 1px no-repeat;
 }
 
 /* 印章尺寸 / 不透明度分级对照 */

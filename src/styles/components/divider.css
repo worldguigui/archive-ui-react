@@ -1,5 +1,5 @@
 .au-divider {
-  --au-rule: var(--au-color-border-subtle);
+  --au-rule: var(--au-color-edge);
   --au-stroke: var(--au-border-width-hairline);
   --au-line-style: solid;
   display: flex;
@@ -67,5 +67,4 @@
   font: var(--au-font-size-caption)/var(--au-line-height-normal) var(--au-font-family-editorial);
   letter-spacing: var(--au-letter-spacing-label);
   color: var(--au-color-text-secondary);
-  font-style: italic;
 }

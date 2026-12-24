@@ -30,14 +30,9 @@
   --au-material-atmosphere-image: none;
 
   /* —— 档位：各材质的纹理增益基准（scale = 1 时的默认质感） —— */
-  /* plain 用各向同性哑光微颗粒（plain-matte），中等档位承载纵深 */
-  --au-texture-plain-grain-opacity: 0.4;
-  /* paper 资产为低频软特征（斑驳/纤维），感知灵敏度低于高频硬簇，
-     需要更高的有效强度才能达到同等肉眼存在感，故档位较高 */
+  /* 哑光与胶片的纹理档位随主题变化，见 theme/default.css。 */
+  /* 纸浆和短纤维共用一张透明底图，强度统一在此缩放。 */
   --au-texture-paper-grain-opacity: 0.55;
-  /* film 乳剂亮度图走 multiply：半透明会稀释划痕对比，需全强度；
-     强度调节语义为"黑场压暗程度"而非"纹理淡出" */
-  --au-texture-film-grain-opacity: 1;
 
   /* —— 入口：暗角强度（组件 ::after 消费），默认关闭 —— */
   --au-material-vignette-opacity: 0;

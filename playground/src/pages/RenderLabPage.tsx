@@ -18,10 +18,10 @@ import filmEmulsion from '../../../src/assets/textures/film-emulsion.webp';
 const SOURCES = {
   paper: {
     short: 'paper-grain.svg',
-    label: 'paper-grain.svg · 旧纸（v2，维护者重绘）',
+    label: 'paper-grain.svg · 细纤维书纸',
     url: paperGrain,
-    meta: '512 可平铺 · 氧化斑（age 渐变椭圆，含环绕副本）+ 明暗尘粒 · 消费槽位：Texture',
-    status: '状态：v2 已入库 · paper 材质正式纹理',
+    meta: '512 可平铺 · 纸浆起伏、短纤维与细颗粒 · 消费槽位：Texture',
+    status: '纸面正式纹理 · 固定种子的透明 SVG',
     /** false = 可平铺（repeat + 宽定高随）；true = 整幅构图（cover 单幅居中，禁平铺） */
     integral: false,
   },
@@ -40,7 +40,14 @@ const SOURCES = {
 type SourceId = keyof typeof SOURCES;
 type LayerSource = SourceId | 'none';
 
-const BLEND_MODES = ['normal', 'multiply', 'screen', 'overlay', 'soft-light', 'luminosity'] as const;
+const BLEND_MODES = [
+  'normal',
+  'multiply',
+  'screen',
+  'overlay',
+  'soft-light',
+  'luminosity',
+] as const;
 type BlendMode = (typeof BLEND_MODES)[number];
 
 const BASES = [
@@ -92,7 +99,11 @@ const FRAME_VARIANTS = [
   { id: 'broken', name: '局部断开边界', note: '边线在四角断开，断口带定位刻度（结构线 + 定位线）' },
   { id: 'open', name: '不完整矩形轮廓', note: '对角完整 L，另两角短刻度暗示轮廓（编辑式留白）' },
   { id: 'symbol', name: '细线 + 边缘符号', note: '发丝线框 + 四边中点金属色菱形（装饰线分级）' },
-  { id: 'caption', name: '文字融入边框', note: '上边线在编号牌位断开（档案标记母题 · numeric 字体）' },
+  {
+    id: 'caption',
+    name: '文字融入边框',
+    note: '上边线在编号牌位断开（档案标记母题 · numeric 字体）',
+  },
   { id: 'emblem', name: '纹章落款', note: '右下签名纹章（Signature 素材，致敬性复用）' },
 ] as const;
 
@@ -109,7 +120,12 @@ const EMBLEM_SPECS = [
   { id: 'hex', name: '徽记 · 六边编结', kind: 'image', cls: 'pg-sig pg-sig--hex' },
   { id: 'star', name: '徽记 · 三角星芒', kind: 'image', cls: 'pg-sig pg-sig--star' },
   { id: 'sonetto', name: '纹章 · 签名 Sonetto', kind: 'image', cls: 'pg-sig pg-sig--sonetto' },
-  { id: 'narkissos', name: '纹章 · 签名 Narkissos', kind: 'image', cls: 'pg-sig pg-sig--narkissos' },
+  {
+    id: 'narkissos',
+    name: '纹章 · 签名 Narkissos',
+    kind: 'image',
+    cls: 'pg-sig pg-sig--narkissos',
+  },
 ] as const;
 
 const CORNER_DESIGNS = [
@@ -133,7 +149,9 @@ function FrameSpecimen({ spec }: { spec: (typeof FRAME_VARIANTS)[number] }) {
   return (
     <figure className="pg-lab__specimen">
       <section className={`au-panel au-material--plain pg-frame--${spec.id}`}>
-        {spec.id === 'broken' && <span className="pg-orn pg-orn--lines-broken" aria-hidden="true" />}
+        {spec.id === 'broken' && (
+          <span className="pg-orn pg-orn--lines-broken" aria-hidden="true" />
+        )}
         {spec.id === 'open' && <span className="pg-orn pg-orn--lines-open" aria-hidden="true" />}
         {spec.id === 'symbol' && (
           <>
@@ -167,19 +185,19 @@ function FrameSpecimen({ spec }: { spec: (typeof FRAME_VARIANTS)[number] }) {
 }
 
 /** 材质样品陈列（正式材质的展示色块；paper 保留中调底色作 C3 对照线） */
-const DRAFT_SPECIMENS = [
+const MATERIAL_SPECIMENS = [
   {
     id: 'plain',
     name: 'plain · 哑光底材',
     asset: 'plain-matte.svg',
-    intent: '各向同性微颗粒 + 低频纵深，无方向条纹；底色近中性深暖灰',
+    intent: '青灰暗面与暖白亮面，微颗粒不带方向性',
     confirm: '状态：已验收转正（决策 005 · C4）',
   },
   {
     id: 'paper',
-    name: 'paper · 旧纸（对照线为中调羊皮纸）',
+    name: 'paper · 书纸（中调羊皮纸对照）',
     asset: 'paper-grain.svg',
-    intent: '色调多层承载：底色 + 灯光氛围 + 氧化斑纹理 + 轻暗角',
+    intent: '中调底色、宽幅侧光、短纤维与轻暗角',
     confirm: '状态：已验收转正；正式底色为深棕 #332a23（决策 005 · C3），此处保留中调对照',
   },
   {
@@ -255,16 +273,16 @@ export function RenderLabPage() {
     <div className="pg-page">
       <h2 className="pg-heading">Render Lab</h2>
       <p className="pg-note">
-        渲染实验室：美术资源研发与渲染验证的长期工具（见 docs/rendering-system.md）。
-        分工 —— RenderLab 造资产、验渲染；Materials 校参数。
-        当前阶段：background 基础美术风格的样品在本页试制，经确认后进入正式组件实现。
+        渲染实验室：美术资源研发与渲染验证的长期工具（见 docs/rendering-system.md）。 分工 ——
+        RenderLab 造资产、验渲染；Materials 校参数。 当前阶段：background
+        基础美术风格的样品在本页试制，经确认后进入正式组件实现。
       </p>
 
       <section className="pg-lab">
         <h3 className="pg-subheading">一、资产目录</h3>
         <p className="pg-note">
-          现有程序化纹理资产（美术资源层 · textures）。目录规划中尚有
-          lighting / masks / ornaments / effects 四类，随 P3–P5 逐批建立。
+          现有程序化纹理资产（美术资源层 · textures）。目录规划中尚有 lighting / masks / ornaments /
+          effects 四类，随 P3–P5 逐批建立。
         </p>
         <div className="pg-lab__assets">
           {(Object.keys(SOURCES) as SourceId[]).map((id) => (
@@ -275,7 +293,9 @@ export function RenderLabPage() {
               />
               <code className="pg-lab__asset-name">{SOURCES[id].label}</code>
               <span className="pg-lab__asset-meta">{SOURCES[id].meta}</span>
-              <span className="pg-lab__asset-meta pg-lab__asset-meta--status">{SOURCES[id].status}</span>
+              <span className="pg-lab__asset-meta pg-lab__asset-meta--status">
+                {SOURCES[id].status}
+              </span>
             </div>
           ))}
         </div>
@@ -284,10 +304,10 @@ export function RenderLabPage() {
       <section className="pg-lab">
         <h3 className="pg-subheading">二、槽位解构</h3>
         <p className="pg-note">
-          Base / Texture / Lighting 三槽位逐层隔离观察。两个消费者并排：
-          Panel 组件（正式槽位实现）与裸元素复刻（pg-lab__swatch，逐字复刻槽位消费规则）——
-          验证"材质类只写变量，任何元素都能成为绘制方"的可移植性。
-          切换通过语义响应系数（缩放置 0）实现，与 Materials 校准台同一通道。
+          Base / Texture / Lighting 三槽位逐层隔离观察。两个消费者并排： Panel
+          组件（正式槽位实现）与裸元素复刻（pg-lab__swatch，逐字复刻槽位消费规则）——
+          验证"材质类只写变量，任何元素都能成为绘制方"的可移植性。 切换通过语义响应系数（缩放置
+          0）实现，与 Materials 校准台同一通道。
         </p>
         <div className="pg-lab__controls-row">
           {SLOT_MODES.map((mode) => (
@@ -317,8 +337,8 @@ export function RenderLabPage() {
       <section className="pg-lab">
         <h3 className="pg-subheading">三、图层堆叠沙盘</h3>
         <p className="pg-note">
-          P1"CSS 多图层叠加"的验证沙盘：每层可换图源 / 混合模式 / 透明度 / 平铺尺寸，
-          独立子元素 + mix-blend-mode 实时合成（容器已建立隔离层叠上下文，混合不外泄）。
+          P1"CSS 多图层叠加"的验证沙盘：每层可换图源 / 混合模式 / 透明度 / 平铺尺寸， 独立子元素 +
+          mix-blend-mode 实时合成（容器已建立隔离层叠上下文，混合不外泄）。
         </p>
         <div className="pg-lab__controls-row">
           <span className="pg-lab__label">底色</span>
@@ -442,14 +462,14 @@ export function RenderLabPage() {
       <section className="pg-lab">
         <h3 className="pg-subheading">五、材质样品区（正式材质 · 陈列）</h3>
         <p className="pg-note">
-          三材质无干扰色块陈列（参数明细见 docs/materials/）。
-          paper 色块保留中调羊皮纸底色，作为正式深棕底（决策 005 · C3）的对照线；
+          三材质无干扰色块陈列（参数明细见 docs/materials/）。 paper
+          色块保留中调羊皮纸底色，作为正式深棕底（决策 005 · C3）的对照线；
           其余色块值与正式材质类一致。
         </p>
         <div className="pg-lab__specimens">
-          {DRAFT_SPECIMENS.map((specimen) => (
+          {MATERIAL_SPECIMENS.map((specimen) => (
             <figure key={specimen.id} className="pg-lab__specimen">
-              <div className={`pg-draft__swatch pg-draft--${specimen.id}`} />
+              <Panel className="pg-lab__sample" material={specimen.id} />
               <figcaption className="pg-lab__caption">
                 <strong>{specimen.name}</strong>
                 <span>{specimen.asset}</span>
@@ -464,20 +484,20 @@ export function RenderLabPage() {
       <section className="pg-lab">
         <h3 className="pg-subheading">六、跨组件复用检查</h3>
         <p className="pg-note">
-          验收同一贴图跨组件复用（Panel / Card / Dialog 同光照贴图对照）。
-          Card、Dialog 组件落地后启用本区。
+          验收同一贴图跨组件复用（Panel / Card / Dialog 同光照贴图对照）。 Card、Dialog
+          组件落地后启用本区。
         </p>
       </section>
 
       <section className="pg-lab">
         <h3 className="pg-subheading">七、维度隔离归因</h3>
         <p className="pg-note">
-          五层渲染模型逐层启停，回答"不好看是哪一维的问题"：
-          L1 Base（底色 / 氛围）是基底，不可关闭；L2 材质纹理与 L3 光影经响应系数置零
-          （与槽位解构同一通道）；L4 构成装饰由实验区 CSS 规则隐藏（header 表面色随构成
+          五层渲染模型逐层启停，回答"不好看是哪一维的问题"： L1 Base（底色 /
+          氛围）是基底，不可关闭；L2 材质纹理与 L3 光影经响应系数置零 （与槽位解构同一通道）；L4
+          构成装饰由实验区 CSS 规则隐藏（header 表面色随构成
           一并关闭——它是封脊构图的一部分，且会遮住 L2 纹理顶部）；
-          色彩与排版是贯穿性规范，不设独立开关，用主题切换与灰度对照归因；
-          L5 交互态按需出现，不设开关。L4 / L3 的分组规则见 playground.css 实验区注释。
+          色彩与排版是贯穿性规范，不设独立开关，用主题切换与灰度对照归因； L5
+          交互态按需出现，不设开关。L4 / L3 的分组规则见 playground.css 实验区注释。
         </p>
         <div className="pg-lab__controls-row">
           {DIM_CONTROLS.map(({ id, label, note }) => (
@@ -546,13 +566,12 @@ export function RenderLabPage() {
         <h3 className="pg-subheading">八、构成变体库（L4 · 草案）</h3>
         <p className="pg-note">
           边框、角饰、分隔线、印章、纹样的多样性试验，回应"当前只有一种极细几何线框"的问题。
-          依据维度 04 的一级母题（几何装饰、档案标记、编辑排版）与线条四级规范，
-          颜色全部取语义 Token、不透明度取装饰分级 Token。
-          基座统一为 plain 中性材质（构成先行）；au-panel 的两个伪元素已被纹理 / 光影槽占用，
-          构成装饰走真实 span 子元素（与 corners 同一模式）——
+          依据维度 04 的一级母题（几何装饰、档案标记、编辑排版）与线条四级规范， 颜色全部取语义
+          Token、不透明度取装饰分级 Token。 基座统一为 plain 中性材质（构成先行）；au-panel
+          的两个伪元素已被纹理 / 光影槽占用， 构成装饰走真实 span 子元素（与 corners 同一模式）——
           这里的 pg-frame 草案类与 span 结构即转正后的 DOM / class 形态。
-          纹样母题参考谐振几何语言（阶梯折线 / 节点 / 不完整闭合框）自绘为草案资产；
-          Signature 素材（角色签名与徽记）作为纹章样式之一并入纹章体系直引展示，授权待定。
+          纹样母题参考谐振几何语言（阶梯折线 / 节点 / 不完整闭合框）自绘为草案资产； Signature
+          素材（角色签名与徽记）作为纹章样式之一并入纹章体系直引展示，授权待定。
         </p>
         <div className="pg-frame-gallery">
           {FRAME_VARIANTS.map((spec) => (
@@ -583,7 +602,9 @@ export function RenderLabPage() {
             </div>
           ))}
         </div>
-        <p className="pg-lab__label">纹章样式对照（印章 / 徽记 / 签名 · 签名为纹章样式之一，不单列）</p>
+        <p className="pg-lab__label">
+          纹章样式对照（印章 / 徽记 / 签名 · 签名为纹章样式之一，不单列）
+        </p>
         <div className="pg-seal-row">
           {EMBLEM_SPECS.map((emblem) => (
             <span key={emblem.id} className="pg-seal-chip" title={emblem.name}>
@@ -591,7 +612,9 @@ export function RenderLabPage() {
             </span>
           ))}
         </div>
-        <p className="pg-lab__label">纹章尺寸与不透明度分级（以自绘环形印章为例 · lg / md = normal · sm = subtle）</p>
+        <p className="pg-lab__label">
+          纹章尺寸与不透明度分级（以自绘环形印章为例 · lg / md = normal · sm = subtle）
+        </p>
         <div className="pg-seal-row">
           <span className="pg-seal-chip">
             <span className="pg-seal pg-seal--lg" aria-hidden="true" />

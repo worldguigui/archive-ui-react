@@ -7,12 +7,10 @@
 .au-typography--heading,
 .au-typography--title {
   font-family: var(--au-font-family-display);
-  font-weight: var(--au-font-weight-bold);
   line-height: var(--au-line-height-tight);
   letter-spacing: var(--au-letter-spacing-heading);
 }
 .au-typography--display {
-  font-weight: var(--au-font-weight-regular);
   font-size: var(--au-font-size-display);
   letter-spacing: var(--au-letter-spacing-display);
 }
@@ -24,6 +22,7 @@
 }
 .au-typography--body {
   line-height: var(--au-line-height-editorial);
+  text-wrap: pretty;
 }
 .au-typography--caption,
 .au-typography--label {

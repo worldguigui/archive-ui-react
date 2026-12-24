@@ -1,8 +1,8 @@
 # archive-ui-react
 
-面向 React 的复古档案风格组件库。参考《重返未来：1999》的时代错位感，用印刷版式、纸张与胶片纹理、蚀刻线和角饰组织界面。默认使用暗色档案主题，设置 `data-theme="light"` 切换到亮色羊皮纸。
+面向 React 的叙事界面组件库。以《重返未来：1999》的美术创作为研究对象，探索怎样用疏密、光色、材质与文字组织观看顺序。默认提供暗色档案和亮色羊皮纸两套主题。
 
-[文档导航](docs/README.md) · [组件 API](docs/components/README.md) · [设计语言](docs/design-system.md) · [开发指南](docs/development.md)
+[美术方法与画稿对照](docs/art-direction.md) · [文档导航](docs/README.md) · [组件 API](docs/components/README.md) · [设计语言](docs/design-system.md) · [开发指南](docs/development.md)
 
 ## 本地看效果
 
@@ -13,9 +13,9 @@ pnpm install
 pnpm dev
 ```
 
-依赖已装好时只运行第二行。保持终端开启，浏览器打开 [组件图录](http://localhost:5173/#components)。也可打开首页，点顶部 **Components**。端口若变动，使用终端打印的 Local 地址。按 `Ctrl+C` 停止。
+依赖已装好时只运行第二行。保持终端开启，浏览器打开 [组件图录](http://localhost:5173/#components)。打开[画风研究](http://localhost:5173/#overview)可对照两幅电台画稿与盐湖日景，点顶部 **Components** 返回图录。端口若变动，使用终端打印的 Local 地址。按 `Ctrl+C` 停止。
 
-图录上方有组件索引和主题开关。用 Tab 聚焦书签按钮查看 Tooltip，用 Escape 收起。[其他预览页面](docs/playground.md) 可查看材质、主题变量和视觉原型。
+图录中可切换三幅参考画稿，单独切换明暗，或点 **收起插画** 检查无图时的组件层次。详见[插画与组件的明暗关系](docs/decisions/008-插画与组件的明暗关系.md)。用 Tab 聚焦书签按钮查看 Tooltip，用 Escape 收起。[其他预览页面](docs/playground.md) 可查看材质、主题变量和视觉原型。
 
 ## M1 基础组件
 
@@ -119,6 +119,12 @@ archive-ui-react/
 
 ## 版本变更
 
+### v1.0.0 2026-12-24 基础组件样式修改
+
+1. 对项目组件样式进行微调
+2. 修改材质文件：纸张和哑光材质
+3. 预览页面加入三张插画
+   
 ### v1.0.0 2026-12-23 基础组件开发
 
 1. 完成 10 个基础组件和明暗状态色，Button 与 IconButton 共用 Spinner。

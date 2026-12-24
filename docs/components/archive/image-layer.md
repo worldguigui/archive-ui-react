@@ -13,6 +13,8 @@ ImageLayer 只是“图片 + 档案处理叠加层（暗角/颗粒/色调/遮罩
 - 对外能力：`Image treatment="archival" | "film"`、`ArchiveCover treatment` / `overlay`。
 - 不因为材质系统而暴露内部图层。
 
+[可复现调色配方](../visual-specs/image-recipe.md) 探索通过 Image 接收参数，内部图层仍不对外暴露。
+
 ## 2. 内部职责
 
 - 承载图片与处理层，供 Image / ArchiveCover 复用。

@@ -39,7 +39,7 @@
 | `as` | 元素联合 | 按 variant 映射 | 语义标签；覆盖默认 |
 | `tone` | `'primary' \| 'secondary' \| 'accent' \| 'gold'` | `'primary'` | 文本颜色 |
 | `align` | `'start' \| 'center' \| 'end' \| 'justify'` | `'start'` | 文本对齐 |
-| `weight` | `'regular' \| 'bold'` | 按 variant | 字重 |
+| `weight` | `'regular' \| 'bold'` | `regular` | 需要额外强调时显式用 `bold` |
 | `italic` | `boolean` | `false` | 斜体 |
 | `truncate` | `boolean \| number` | `false` | `true` 单行省略；数字为多行 clamp |
 | `children` | `ReactNode` | — | 文本内容 |

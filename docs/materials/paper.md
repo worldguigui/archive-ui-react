@@ -1,40 +1,33 @@
-# paper 材质规范
+# 纸面 · 细纤维书纸
 
-[文档导航](../README.md)
+[文档导航](../README.md) · [设计依据](../decisions/009-纸面纤维与照明.md) · [在线校准](http://localhost:5173/#materials) · [样张截图](../components/assets/visual/paper.png)
 
-> 旧纸（深棕档案调）· 强度等级 2 · 档案卡、编辑卡、信件用。
-> 类定义：`src/styles/materials/paper.css`
+用于有连续正文的信件、手记与编辑卡片。标题和首段应比纸纹更先进入视线。密集操作区优先用 [plain](plain.md)，胶片影像另见 [film](film.md)。
 
-## 视觉目标
+```tsx
+<Panel material="paper" title="海岸台的夜班记录">
+  我走到窗边，海面只剩一盏灯。
+</Panel>
+```
 
-暗色灯光下的旧纸张：深棕底 + 左上暖光/右下暗部的进深 + 暖象牙纤维颗粒、
-氧化斑驳、明暗尘粒 + 均匀椭圆轻暗角。色调多层承载——身份色调由
-基色与氛围层共同承担，稀疏纹理层只负责质感细节。
+## 纸面怎样形成
 
-## 参数总表
-
-| 参数 | 值 | 权威来源 |
+| 层次 | 实际配置 | 来源 |
 | --- | --- | --- |
-| 基色 | 暗 `#332a23` / 亮 `#ece1c6`（羊皮纸亮调） | 主题层 |
-| 氛围层（L1 子层） | 三层渐变：`radial-gradient(120% 90% at 18% 8%, rgba(245,234,216,.3), …0 55%)`（左上暖光）+ `radial-gradient(140% 110% at 82% 100%, rgba(43,28,14,.42), …0 60%)`（右下暗部）+ `linear-gradient(180deg, rgba(255,244,214,.1), rgba(31,20,10,.16))`（冷暖过渡） | 材质类 |
-| 纹理资产 | `paper-grain.svg`（512 可平铺：age 渐变氧化斑含环绕副本 + 双极色纤维丝 + 明暗尘粒） | tokens 登记 |
-| 显示形态 | 固有尺寸 · `repeat` | 入口默认 |
-| 纹理档位 | `0.55 × --au-texture-scale`（低频软特征，需高于高频材质） | tokens 档位 |
-| 混合模式 | `normal`（稀疏 alpha 调制层） | 入口默认 |
-| 暗角 | `--au-gradient-vignette`（均匀椭圆）· `0.38 × --au-lighting-scale` | 材质类 |
+| L1 基色 | 暗色 `#332a23`，亮色 `#ece1c6` | 主题的 `--au-material-paper-base` |
+| L1 环境光 | 122° 宽幅侧光。暗纸偏暖，过渡到冷灰。亮纸保留暖白，边缘略冷 | 主题的 `--au-surface-paper-light` |
+| L2 纸纹 | [paper-grain.svg](../../src/assets/textures/paper-grain.svg)，512 × 512，透明、固有尺寸、repeat、normal | `--au-texture-grain-image` |
+| L2 强度 | `--au-texture-paper-grain-opacity` × `--au-texture-scale`，默认 0.55 × 1 | 材质档位与响应系数 |
+| L3 边缘衰减 | 椭圆中心位于 46% 42%，暗纸与亮纸分别使用不同深度的外缘色 | 主题的 `--au-gradient-paper-falloff` |
+| L3 强度 | `--au-material-paper-vignette-opacity` × `--au-lighting-scale`，默认 0.38 × 1 | 材质档位与响应系数 |
+| L4 文字与角饰 | 文字保持清晰，传入 `corners` 可选配角饰 | Panel |
 
-## 消费入口
+[主题](../../src/foundations/theme/default.css) 决定色温和光照。[纸面材质类](../../src/styles/materials/paper.css) 只映射变量。Panel 使用 `::before` 绘制透明纸纹、`::after` 绘制边缘衰减。纹理与暗角归零后仍有底色和环境光。
 
-```
---au-material-base              ← --au-material-paper-base（主题层）
---au-material-atmosphere-image  ← 三层灯光氛围渐变
---au-texture-grain-opacity      ← 0.55 × scale
---au-material-vignette-image    ← --au-gradient-vignette
---au-material-vignette-opacity  ← 0.38 × lighting-scale
-```
+## 纹理与复查
 
-## 组合与边界
+纹理由三组可平铺的 SVG 噪声合成。纸浆给出缓慢起伏，短纤维略有方向，细颗粒打散规则横纹。每一组从同一噪声场分别取亮部与暗部，固定种子 13、37、73。相同的透明纹理可铺在两种纸色上，无需对文字或整张卡片施加滤镜。
 
-- 编辑类内容（档案摘录、故事文本）默认材质；适合配角饰、纹章、蚀刻线；
-- 亮主题下氛围层保持同构（暖光/暗部），底色切换为羊皮纸亮调；
-- 中调羊皮纸 `#6e5a3c` 为落选对照线（决策 005 · C3），仅存于样品区陈列。
+1. 运行 `pnpm dev`，进入 **Materials → 书纸**。两张样张共用同一段文字，默认强度与 `Panel` 相同。
+2. 依次将纹理、暗角归零，检查正文、页脚和角落。点 **恢复默认强度** 后对照 [组件图录的 Panel](http://localhost:5173/#components/panel)。
+3. 在 Render Lab 的槽位解构区查看无字色块。样品区的中调羊皮纸 `#6e5a3c` 仅作 [005 · C3](../decisions/005-视觉基线冻结决议.md) 对照。

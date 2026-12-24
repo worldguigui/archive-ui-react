@@ -23,12 +23,13 @@ export const typography = {
   },
   fontWeight: {
     regular: 400,
+    medium: 500,
     bold: 700,
   },
   letterSpacing: {
     display: '0.035em',
-    heading: '0.055em',
-    label: '0.12em',
+    heading: '0.045em',
+    label: '0.1em',
   },
   lineHeight: {
     tight: 1.35,

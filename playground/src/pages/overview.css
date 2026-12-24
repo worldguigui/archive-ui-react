@@ -1,0 +1,193 @@
+.pg-studies,
+.pg-study-tools,
+.pg-study-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--au-space-sm);
+}
+.pg-studies {
+  justify-content: space-between;
+}
+.pg-study-options {
+  gap: var(--au-space-xs);
+}
+.pg-study {
+  --au-color-ambient: var(--au-color-air-cool);
+  --pg-sky: color-mix(in srgb, var(--au-color-bg-canvas) 81%, var(--au-color-ambient));
+  display: grid;
+  grid-template-columns: 29% minmax(0, 1fr);
+  background: linear-gradient(
+    115deg,
+    var(--au-color-bg-canvas),
+    var(--pg-sky) 26%,
+    var(--pg-sky) 45%,
+    var(--au-color-ground)
+  );
+}
+.pg-study[data-study='salt'] {
+  --au-color-ambient: var(--au-color-air-warm);
+  --pg-sky: var(--au-color-bg-elevated);
+}
+.pg-study__copy {
+  padding: clamp(var(--au-space-lg), 3.2vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--au-space-lg);
+}
+.pg-study__copy .au-typography--numeric {
+  font-size: var(--au-font-size-caption);
+  letter-spacing: var(--au-letter-spacing-label);
+  display: flex;
+  align-items: center;
+  gap: var(--au-space-md);
+}
+.pg-study__copy .au-typography--numeric::before {
+  content: '';
+  width: var(--au-space-xl);
+  border-top: var(--au-border-width-hairline) solid var(--au-color-text-gold);
+}
+.pg-study__copy h1 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: var(--au-space-xs);
+}
+.pg-study__copy .au-typography--body {
+  max-width: 15em;
+  text-wrap: balance;
+}
+.pg-study__copy .au-button {
+  margin-top: var(--au-space-md);
+}
+.pg-study__frame {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 16/9;
+  min-height: 100%;
+  width: 100%;
+}
+.pg-study__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 只在彩色全图的接缝过渡，保留诊断视图的实际明度。 */
+@media (min-width: 741px) {
+  .pg-study__frame[data-view='color'] {
+    mask-image: linear-gradient(to right, transparent, black 9%);
+  }
+}
+.pg-study__frame[data-view='value'] img {
+  filter: grayscale(1);
+}
+.pg-study__frame[data-view='mass'] img {
+  transform: scale(1.08);
+  filter: grayscale(1) blur(clamp(4px, 1vw, 14px));
+}
+.pg-study__frame[data-view='detail'] img {
+  transform: scale(2.6);
+  transform-origin: 82% 35%;
+}
+.pg-study[data-study='salt'] .pg-study__frame[data-view='detail'] img {
+  transform-origin: 74% 17%;
+}
+.pg-study-tools {
+  gap: var(--au-space-md) var(--au-space-xl);
+  padding-bottom: var(--au-space-md);
+}
+.pg-study-tools p {
+  flex: 1 1 22rem;
+}
+.pg-study-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--au-space-xl);
+}
+.pg-study-notes h2 {
+  margin-block: var(--au-space-sm);
+}
+.pg-study-notes p {
+  max-width: 32em;
+}
+.pg-overview a {
+  color: var(--au-color-text-gold);
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 980px) {
+  .pg-study__copy {
+    gap: var(--au-space-sm);
+    padding: var(--au-space-md);
+  }
+  .pg-study__copy .au-typography--title {
+    font-size: var(--au-font-size-body);
+  }
+}
+@media (max-width: 740px) {
+  .pg-study {
+    grid-template-columns: 100%;
+  }
+  .pg-study__frame {
+    grid-row: 1;
+  }
+  .pg-study {
+    background: linear-gradient(165deg, var(--pg-sky) 45%, var(--au-color-bg-canvas));
+  }
+  .pg-study__copy .au-typography--body {
+    max-width: none;
+  }
+  .pg-study__copy .au-button {
+    margin-top: var(--au-space-sm);
+  }
+  .pg-study-notes {
+    grid-template-columns: 100%;
+    gap: var(--au-space-sm);
+  }
+}
+
+.pg-study__frame[data-view='type'] {
+  display: grid;
+  overflow: visible;
+  min-height: min-content;
+  align-self: center;
+}
+.pg-reading {
+  display: grid;
+  align-content: space-between;
+  gap: var(--au-space-lg);
+  margin: var(--au-space-lg);
+  padding: clamp(var(--au-space-md), 3vw, var(--au-space-xl));
+  border-inline-start: var(--au-border-width-hairline) solid var(--au-color-rule);
+}
+.pg-reading__excerpt {
+  display: grid;
+  gap: var(--au-space-sm);
+  margin-inline: 8%;
+}
+.pg-reading__excerpt blockquote {
+  font-size: clamp(1.125rem, 2.5vw, 2.125rem);
+  text-wrap: balance;
+}
+.pg-reading__controls {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: var(--au-space-md);
+}
+@media (max-width: 980px) {
+  .pg-reading {
+    margin: 0;
+  }
+}
+@media (max-width: 740px) {
+  .pg-study__frame[data-view='type'] {
+    aspect-ratio: auto;
+    grid-row: auto;
+  }
+  .pg-reading {
+    border-inline-start: none;
+    border-top: var(--au-border-width-hairline) solid var(--au-color-rule);
+  }
+}

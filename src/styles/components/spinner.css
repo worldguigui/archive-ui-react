@@ -8,8 +8,9 @@
   height: var(--au-diameter);
   color: inherit;
   pointer-events: none;
-  border: var(--au-border-width-emphasis) solid color-mix(in srgb, currentColor 24%, transparent);
+  border: var(--au-border-width-emphasis) solid color-mix(in srgb, currentColor 16%, transparent);
   border-top-color: currentColor;
+  border-inline-end-color: color-mix(in srgb, currentColor 56%, transparent);
   border-radius: 50%;
 }
 .au-spinner--sm {

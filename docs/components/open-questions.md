@@ -63,7 +63,7 @@ M1 已实现，状态色 A1 已确认并写入明暗主题。当前可看 Tag �
 
 ### A4 Tag `archive` variant 的视觉
 
-- 现状：已在 Tag 中提供细双线与等宽编号，可在 [组件图录](http://localhost:5173/#components/tag) 查看。
+- 现状：已在 Tag 中提供单侧强调线与等宽编号，可在 [组件图录](http://localhost:5173/#components/tag) 查看。
 - 需要确认：细线/下划线、背景、等宽编号、与普通 outline 的区分度；是否需要单独的“编号”排版。
 - 影响：Tag、ArchiveCard/Header/Cover 的编号与分类。
 - 未确认前：不得让 archive variant 只是换一个颜色。

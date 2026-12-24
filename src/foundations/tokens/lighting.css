@@ -24,7 +24,10 @@
     rgba(102, 123, 137, 0.2),
     transparent 70%
   );
+}
 
+:root,
+[data-theme='dark'] {
   /* 暗角 */
   --au-gradient-vignette: radial-gradient(
     ellipse at center,
@@ -40,7 +43,9 @@
     rgba(8, 7, 6, 0.3) 66%,
     rgba(6, 5, 4, 0.88) 100%
   );
+}
 
+:root {
   /* 旧金属渐变（徽章 / 编号 / 金属边框用） */
   --au-gradient-antique-gold: linear-gradient(135deg, #6d5237, #c2a06b 48%, #795b3d);
 

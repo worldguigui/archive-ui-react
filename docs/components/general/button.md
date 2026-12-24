@@ -82,8 +82,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 ## 视觉
 
-- `solid`：纸墨反差底色、细边与内侧压线，悬停时提亮轮廓并叠加克制暖光。
-- `outline`：透明底 + 边框；`ghost`：无边框，hover 显示表面色；`link`：无背景，以下划线/字重表达。
+- `solid`：明暗反差决定主次，平时保留整块底色，悬停只提亮受光边。
+- `outline`：透明底 + 边框；`ghost`：无边框，hover 显示表面色；`link`：无背景，以细下划线表达。
 - tone 调整文字、边框与实色按钮的底色，不使用大面积填充渐变；`danger` 使用 `--au-color-status-danger-*`。
 - 字号使用 UI 字体；标签字距略增（label 角色），数字/编号用 numeric 由内容决定。
 - 尺寸为建议值：sm 32 / md 40 / lg 48；触屏场景通过外层内边距补足命中区。
@@ -120,6 +120,6 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 - 依赖内部 `cn`；不依赖 Tooltip / IconButton。
 - `danger` 使用 `--au-color-status-danger-*`。
 - Spinner 必须 `aria-hidden` 或由 Button 统一声明 `aria-busy`，避免重复播报。
-- 不硬编码颜色；hover 光效使用 `--au-glow-gold`，禁止彩色渐变。
+- 不硬编码颜色；hover 提亮使用 `--au-light-edge`，禁止彩色渐变。
 
 </details>

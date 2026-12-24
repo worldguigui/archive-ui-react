@@ -1,17 +1,16 @@
 /*
  * Button —— 档案编辑语气的操作按钮。
- * 不使用彩色渐变；强调依靠文字、边框与克制的辉光。
+ * 悬停时只提亮受光边，外圈留给键盘焦点。
  */
 .au-button {
   --au-button-height: var(--au-control-height-md);
   --au-button-padding-x: var(--au-space-md);
   --au-button-font-size: var(--au-font-size-body);
-  --au-button-bg: var(--au-color-bg-elevated);
+  --au-button-bg: var(--au-color-ground);
   --au-button-fg: var(--au-color-text-primary);
   --au-button-border: var(--au-color-rule);
-  --au-button-hover-bg: var(--au-color-bg-surface);
+  --au-button-hover-bg: var(--au-color-hover);
   --au-button-hover-border: var(--au-color-border-metal);
-  --au-button-hover-glow: var(--au-glow-gold);
 
   display: inline-flex;
   align-items: center;
@@ -26,9 +25,9 @@
   color: var(--au-button-fg);
   font-family: var(--au-font-family-ui);
   font-size: var(--au-button-font-size);
-  font-weight: var(--au-font-weight-bold);
+  font-weight: var(--au-font-weight-medium);
   line-height: 1;
-  letter-spacing: var(--au-letter-spacing-label);
+  letter-spacing: var(--au-letter-spacing-heading);
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
@@ -91,18 +90,12 @@
 
 /* ---------- variants ---------- */
 
-/* 内嵌细线让实色按钮保留印刷边缘，外圈留给键盘焦点。 */
+/* 实色面以明暗承担主次，悬停时才出现高光。 */
 .au-button--solid {
   --au-button-bg: var(--au-color-action-bg);
   --au-button-fg: var(--au-color-action-text);
   --au-button-border: var(--au-button-bg);
   --au-button-hover-bg: color-mix(in srgb, var(--au-button-bg) 90%, var(--au-button-fg));
-}
-.au-button--solid:enabled {
-  box-shadow:
-    inset 0 0 0 var(--au-control-inset) var(--au-button-bg),
-    inset 0 0 0 calc(var(--au-control-inset) + var(--au-border-width-hairline))
-      color-mix(in srgb, currentColor 34%, transparent);
 }
 .au-button--solid.au-button--accent {
   --au-button-bg: var(--au-color-action-accent);
@@ -112,6 +105,7 @@
 }
 .au-button--solid.au-button--gold {
   --au-button-bg: var(--au-color-action-gold);
+  --au-button-hover-bg: color-mix(in srgb, var(--au-button-bg) 93%, var(--au-button-fg));
   --au-button-fg: var(--au-color-action-text);
   --au-button-border: var(--au-button-bg);
 }
@@ -141,8 +135,9 @@
   background-color: transparent;
   color: var(--au-button-fg);
   text-decoration: underline;
+  text-decoration-color: var(--au-color-guide);
   text-decoration-thickness: var(--au-border-width-normal);
-  text-underline-offset: 0.2em;
+  text-underline-offset: 0.3em;
 }
 
 /* ---------- tones ---------- */
@@ -155,7 +150,6 @@
     var(--au-color-border-subtle)
   );
   --au-button-hover-border: var(--au-color-accent-primary);
-  --au-button-hover-glow: var(--au-glow-oxide);
 }
 
 .au-button--gold {
@@ -166,14 +160,12 @@
     var(--au-color-border-subtle)
   );
   --au-button-hover-border: var(--au-color-accent-gold);
-  --au-button-hover-glow: var(--au-glow-gold);
 }
 
 .au-button--danger {
   --au-button-fg: var(--au-color-status-danger-text);
   --au-button-border: var(--au-color-status-danger-border);
   --au-button-hover-border: var(--au-color-status-danger-text);
-  --au-button-hover-glow: var(--au-glow-oxide);
 }
 
 /* ---------- interaction states ---------- */
@@ -181,12 +173,7 @@
 .au-button:not(:disabled):not(.au-button--loading):hover {
   border-color: var(--au-button-hover-border);
   background-color: var(--au-button-hover-bg);
-  box-shadow: var(--au-button-hover-glow);
-}
-
-.au-button--ghost:not(:disabled):not(.au-button--loading):hover,
-.au-button--outline:not(:disabled):not(.au-button--loading):hover {
-  background-color: color-mix(in srgb, var(--au-color-bg-surface) 78%, transparent);
+  box-shadow: var(--au-light-edge);
 }
 
 .au-button--link:not(:disabled):not(.au-button--loading):hover {
@@ -194,6 +181,7 @@
   border-color: transparent;
   box-shadow: none;
   color: var(--au-color-text-gold);
+  text-decoration-color: currentColor;
 }
 
 .au-button:not(:disabled):not(.au-button--loading):active {
@@ -210,7 +198,7 @@
 .au-button:focus-visible {
   outline: var(--au-focus-ring-width) solid var(--au-color-focus-ring);
   outline-offset: var(--au-focus-ring-offset);
-  box-shadow: var(--au-glow-gold);
+  box-shadow: none;
 }
 
 .au-button--link:focus-visible {
@@ -221,7 +209,12 @@
   color: var(--au-color-text-gold);
   border-color: var(--au-color-accent-gold);
   background-color: var(--au-color-selected);
-  box-shadow: inset 0 calc(-1 * var(--au-border-width-emphasis)) var(--au-color-accent-gold);
+  box-shadow: inset 0 calc(-1 * var(--au-control-inset)) var(--au-color-accent-gold);
+}
+
+.au-button--ghost[aria-pressed='true']:enabled:not(.au-button--loading) {
+  border-color: transparent;
+  background-color: transparent;
 }
 
 /* ---------- disabled / loading ---------- */

@@ -8,13 +8,11 @@
   overflow: hidden;
   width: var(--au-avatar-size);
   height: var(--au-avatar-size);
-  background: var(--au-color-selected);
-  outline: var(--au-border-width-hairline) solid var(--au-color-keyline);
-  outline-offset: var(--au-border-width-emphasis);
-  border: var(--au-border-width-hairline) solid var(--au-color-border-metal);
+  background: var(--au-color-hover);
+  border: var(--au-border-width-hairline) solid var(--au-color-guide);
   border-radius: var(--au-radius-small);
   font: var(--au-font-weight-regular) var(--au-font-size-body)/1 var(--au-font-family-display);
-  color: var(--au-color-text-gold);
+  color: var(--au-color-text-primary);
 }
 .au-avatar--sm {
   --au-avatar-size: var(--au-avatar-size-sm);

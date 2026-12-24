@@ -74,7 +74,7 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
 - 回退底色使用低强度的古金表面，居中显示衬线缩写。
 - initials：拉丁名取前两个词首字母大写；中文名取前两个字符；单字名取一字。
 - 不在头像上叠加强纹理；film/paper 材质不适用于头像。
-- 边框和外侧细线均为 hairline；不使用发光。
+- 保留单道 hairline 边界，外侧为徽标和留白让出空间。
 
 ## 组合与扩展
 

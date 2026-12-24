@@ -1,5 +1,5 @@
 .au-tag {
-  --au-tag-border: var(--au-color-rule);
+  --au-tag-border: var(--au-color-guide);
   --au-tag-padding: var(--au-space-sm);
   display: inline-flex;
   align-items: center;
@@ -12,7 +12,7 @@
   border: var(--au-border-width-hairline) solid var(--au-tag-border);
   border-radius: var(--au-radius-small);
   font: var(--au-font-size-caption)/var(--au-line-height-normal) var(--au-font-family-ui);
-  letter-spacing: var(--au-letter-spacing-label);
+  letter-spacing: var(--au-letter-spacing-heading);
 }
 .au-tag--sm {
   min-height: var(--au-space-lg);
@@ -27,21 +27,19 @@
   color: var(--au-color-text-gold);
 }
 .au-tag--solid {
-  background: color-mix(in srgb, var(--au-tag-border) 14%, var(--au-color-bg-elevated));
+  border-color: transparent;
+  background: color-mix(in srgb, var(--au-tag-border) 14%, var(--au-color-ground));
 }
 .au-tag--ghost {
   border-color: transparent;
 }
 .au-tag--archive {
   border-radius: 0;
-  background-color: var(--au-color-bg-surface);
-  border-inline-start-width: var(--au-border-width-emphasis);
+  border-color: transparent;
+  border-inline-start: var(--au-border-width-emphasis) solid var(--au-tag-border);
   font-family: var(--au-font-family-numeric);
   letter-spacing: var(--au-letter-spacing-label);
-  box-shadow:
-    inset var(--au-space-xs) 0 var(--au-color-bg-surface),
-    inset calc(var(--au-space-xs) + var(--au-border-width-hairline)) 0 var(--au-tag-border);
-  padding-inline-start: calc(var(--au-tag-padding) + var(--au-space-xs));
+  background-color: var(--au-color-bg-surface);
 }
 .au-tag__label,
 .au-tag__icon,

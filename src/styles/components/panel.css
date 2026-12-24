@@ -18,9 +18,9 @@
   background-image: var(--au-material-atmosphere-image, none);
   /* 隔离层叠上下文：::before 的混合模式只与面板自身底色合成，不外泄页面背景 */
   isolation: isolate;
-  border: var(--au-border-width-hairline) solid var(--au-color-border-subtle);
+  border: var(--au-border-width-hairline) solid var(--au-color-contour);
   border-radius: var(--au-radius-small);
-  box-shadow: var(--au-shadow-soft);
+  box-shadow: var(--au-shadow-surface);
   overflow: hidden;
 }
 
@@ -59,17 +59,14 @@
   position: relative;
   z-index: 1;
   margin-inline: var(--au-space-lg);
-  padding-block: var(--au-space-md) var(--au-space-sm);
-  border-bottom: var(--au-border-width-hairline) solid var(--au-color-keyline);
+  padding-block-start: var(--au-space-lg);
 }
 .au-panel__title {
-  border-inline-start: var(--au-border-width-emphasis) solid var(--au-color-accent-gold);
-  padding-inline-start: var(--au-space-sm);
   font-family: var(--au-font-family-display);
   font-size: var(--au-font-size-title);
   font-weight: var(--au-font-weight-regular);
   line-height: var(--au-line-height-tight);
-  letter-spacing: var(--au-letter-spacing-heading);
+  letter-spacing: var(--au-letter-spacing-display);
   color: var(--au-color-text-primary);
 }
 
@@ -87,10 +84,10 @@
   position: relative;
   z-index: 1;
   padding: var(--au-space-sm) var(--au-space-lg);
-  border-top: var(--au-border-width-hairline) solid var(--au-color-border-subtle);
+  border-top: var(--au-border-width-hairline) solid var(--au-color-contour);
   font-family: var(--au-font-family-ui);
   font-size: var(--au-font-size-caption);
-  letter-spacing: var(--au-letter-spacing-label);
+  letter-spacing: var(--au-letter-spacing-heading);
   color: var(--au-color-text-secondary);
 }
 

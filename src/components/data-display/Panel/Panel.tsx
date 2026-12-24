@@ -10,7 +10,7 @@ export interface PanelProps extends Omit<HTMLAttributes<HTMLElement>, 'title'> {
   footer?: ReactNode;
   /**
    * 表面材质。plain 为纯色表面（轻微颗粒、无暗角）；
-   * paper 叠加纸张纹理（纤维/颗粒/斑驳）与轻暗角；
+   * paper 叠加纸张纹理（纸浆/短纤维/细颗粒）与轻暗角；
    * film 叠加胶片颗粒簇与镜头暗角（展示型卡片用）。
    */
   material?: SurfaceMaterial;

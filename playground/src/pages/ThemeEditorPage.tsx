@@ -1,26 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Panel, semanticDark, semanticLight } from 'archive-ui-react';
+import { Button, Panel, Tag, Typography, semanticDark, semanticLight } from 'archive-ui-react';
 
-interface ThemeVar {
-  cssVar: string;
-  label: string;
-}
-
-const EDITABLE_VARS: ThemeVar[] = [
-  { cssVar: '--au-color-bg-canvas', label: 'bg-canvas' },
-  { cssVar: '--au-color-bg-surface', label: 'bg-surface' },
-  { cssVar: '--au-color-bg-elevated', label: 'bg-elevated' },
-  { cssVar: '--au-color-text-primary', label: 'text-primary' },
-  { cssVar: '--au-color-text-secondary', label: 'text-secondary' },
-  { cssVar: '--au-color-border-subtle', label: 'border-subtle' },
-  { cssVar: '--au-color-border-metal', label: 'border-metal' },
-  { cssVar: '--au-color-border-lit', label: 'border-lit' },
-  { cssVar: '--au-color-accent-primary', label: 'accent-primary' },
-  { cssVar: '--au-color-accent-gold', label: 'accent-gold' },
-];
-
-type ThemeMode = 'dark' | 'light';
-
+import { applyTheme, EDITABLE_VARS, SEMANTIC_VAR_MAP, type ThemeMode } from './theme';
 function toHexString(value: string | null, fallback: string): string {
   return value && /^#[0-9a-fA-F]{6}$/.test(value) ? value : fallback;
 }
@@ -28,19 +9,6 @@ function toHexString(value: string | null, fallback: string): string {
 function semanticOf(mode: ThemeMode) {
   return mode === 'light' ? semanticLight : semanticDark;
 }
-
-const SEMANTIC_VAR_MAP: Record<string, keyof typeof semanticDark> = {
-  '--au-color-bg-canvas': 'bgCanvas',
-  '--au-color-bg-surface': 'bgSurface',
-  '--au-color-bg-elevated': 'bgElevated',
-  '--au-color-text-primary': 'textPrimary',
-  '--au-color-text-secondary': 'textSecondary',
-  '--au-color-border-subtle': 'borderSubtle',
-  '--au-color-border-metal': 'borderMetal',
-  '--au-color-border-lit': 'borderLit',
-  '--au-color-accent-primary': 'accentPrimary',
-  '--au-color-accent-gold': 'accentGold',
-};
 
 function defaultsFor(mode: ThemeMode): Record<string, string> {
   const semantic = semanticOf(mode);
@@ -62,9 +30,7 @@ export function ThemeEditorPage() {
 
   // 切换明暗模式：重置内联变量并切换 data-theme 属性。
   useEffect(() => {
-    const rootEl = document.documentElement;
-    EDITABLE_VARS.forEach(({ cssVar }) => rootEl.style.removeProperty(cssVar));
-    rootEl.dataset.theme = mode;
+    applyTheme(mode);
     setVars(defaultsFor(mode));
   }, [mode]);
 
@@ -74,8 +40,7 @@ export function ThemeEditorPage() {
   };
 
   const resetVars = () => {
-    const rootEl = document.documentElement;
-    EDITABLE_VARS.forEach(({ cssVar }) => rootEl.style.removeProperty(cssVar));
+    applyTheme(mode);
     setVars(defaultsFor(mode));
   };
 
@@ -83,16 +48,12 @@ export function ThemeEditorPage() {
     <div className="pg-page">
       <h2 className="pg-heading">Theme Editor</h2>
       <div className="pg-toolbar">
-        <button
-          type="button"
-          className="pg-btn"
-          onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}
-        >
+        <Button onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}>
           切换到 {mode === 'dark' ? 'light（羊皮纸）' : 'dark（暗色档案）'} 模式
-        </button>
-        <button type="button" className="pg-btn" onClick={resetVars}>
+        </Button>
+        <Button variant="outline" onClick={resetVars}>
           重置变量
-        </button>
+        </Button>
       </div>
       <div className="pg-grid pg-grid--editor">
         <div className="pg-editor">
@@ -116,11 +77,27 @@ export function ThemeEditorPage() {
               Primitive 层的原始色板。
             </p>
           </Panel>
-          <Panel title="衬线与标注混排" corners>
+          <Panel title="衬线与标注混排">
             <p>
               正文使用编辑衬线角色（editorial），承担档案文本的文学气质；
               编号、时间与统计信息应使用等宽数字角色（numeric）。
             </p>
+            <div className="pg-toolbar">
+              <Typography variant="numeric" tone="secondary">
+                03:17
+              </Typography>
+              <Tag variant="archive" tone="gold">
+                RX-071
+              </Tag>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  window.location.hash = 'components';
+                }}
+              >
+                查看组件图录 →
+              </Button>
+            </div>
           </Panel>
         </div>
       </div>

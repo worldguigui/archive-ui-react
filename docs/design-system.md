@@ -1,12 +1,30 @@
 # ARCHIVE UI 设计语言
 
-> A World of Vintage Mystery
->
-> 本文档是 archive-ui-react 的正式设计规范（Design Language Spec）。视觉基线已于 2026-11-25 冻结（决议见 `docs/decisions/`）：三材质、混合模式、氛围层与装饰体系为正式能力。渲染架构见 `docs/rendering-system.md`，材质参数见 `docs/materials/`。文档末尾列出尚未实现的能力。
+[美术方法与原始资料](art-direction.md) · [画稿对照](http://localhost:5173/#overview) · [渲染架构](rendering-system.md)
 
-## 一、定位与视觉基因
+本文规定美术思想怎样落在界面中。[005](decisions/005-视觉基线冻结决议.md) 冻结了三材质、混合模式、氛围层与装饰能力。[007](decisions/007-从画面到界面.md) 说明使用边界。[008](decisions/008-插画与组件的明暗关系.md) 记录三幅画稿如何影响组件默认样式。[009](decisions/009-纸面纤维与照明.md) 说明书纸的纹理与明暗适配。文末列出计划中的能力。
 
-**Retro-Futurist Editorial · 复古未来主义编辑设计**
+## 一、设计顺序
+
+1. **先定观看顺序。** 描述此刻发生的事和读者要做的事。给第一眼一个主体，给第二眼一条能解释它的线索。把最密的信息、最硬的边、最亮的色分配给有关系的两处。
+2. **让同一束光落在不同表面。** 先用大块灰比较层次，再选色。哑光表面、玻璃、布料与金属各自回应同一环境。纹理只在需要识别材料的地方出现。
+3. **让文字参与构图。** 先确定标题与画面的视觉重量，再安排说明、读数和操作。次要边线可以消失。焦点、正文和状态必须在移除背景图后仍可分辨。
+
+### 局部环境光
+
+在有 `data-theme` 的节点上设置可选的 `--au-color-ambient`。内置冷暖取样为 `--au-color-air-cool` 和 `--au-color-air-warm`，`--au-color-air-clear` 可用于更明晰的蓝色反光。例如宿主给一个局部暗色容器添加类名并在自己的样式中指定环境光。
+
+```css
+.reading-room[data-theme='dark'] {
+  --au-color-ambient: var(--au-color-air-cool);
+}
+```
+
+主题据此生成哑光底色 `--au-color-ground`、结构边线 `--au-color-edge` 与受光边 `--au-light-edge`。实色操作保留文字与画布的强反差。未设置环境色时沿用默认底色与结构线。新主题节点独立计算，设置时注意 CSS 变量的继承边界。
+
+### 默认题材 · Retro-Futurist Editorial
+
+*A World of Vintage Mystery · 复古未来主义编辑设计*
 
 将 20 世纪印刷品、欧洲古典出版物、Art Deco 几何、电影摄影与现代交互放在同一版面中。以档案卡的层次组织信息，保留戏剧性、神秘感和时代错位感。
 
@@ -18,14 +36,16 @@
 
 | 场景 | 规则 | 预览 |
 | --- | --- | --- |
-| 章节与内文 | 大标题用常规字重，章节题名保留强调。题签缩小并拉开字距，数字等宽 | [Typography](components/general/typography.md) |
-| 表面与分隔 | 用短竖线、细横线标出章节起点。静态面板不显示悬停辉光 | [Panel](components/data-display/panel.md) · [Divider](components/general/divider.md) |
+| 章节与内文 | 标题默认常规字重，靠字号和留白分级。题签缩小并拉开字距，数字等宽 | [Typography](components/general/typography.md) |
+| 表面与分隔 | 面板标题与正文用间距分开，跨组再用细线。静态面板不显示悬停辉光 | [Panel](components/data-display/panel.md) · [Divider](components/general/divider.md) |
 | 操作与状态 | 主操作用纸墨反差，锈红用于强调。轮廓和文字按钮保持透明。状态色保留独立映射 | [Button](components/general/button.md) · [Badge](components/general/badge.md) |
-| 人物与编号 | 人像用细框，档案编号用双线与等宽数字。装饰不遮挡文字和焦点 | [Avatar](components/general/avatar.md) · [Tag](components/general/tag.md) |
+| 人物与编号 | 人像用细框，档案编号用单侧强调线与等宽数字。装饰不遮挡文字和焦点 | [Avatar](components/general/avatar.md) · [Tag](components/general/tag.md) |
 
 [本次调整依据](decisions/006-排版与操作层次.md) · [对照组件图录](http://localhost:5173/#components) · [文档导航](README.md)
 
 ### 九个设计维度总览
+
+下表记录默认题材的具体表达。跨题材时保留疏密、阅读、光色和交互关系，允许更换色偏、构图与母题。
 
 | # | 维度 | 核心关键词 |
 |---|------|-----------|
@@ -106,14 +126,14 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 | 语义 Token | 暗色档案（默认） | 亮色羊皮纸（`data-theme="light"`） | 用途 |
 |---|---|---|---|
 | `--au-color-bg-canvas` | Ink Black | `#E9E2D2` | 页面画布 |
-| `--au-color-bg-surface` | Charcoal | `#F1EBDD` | 一级表面 |
-| `--au-color-bg-elevated` | Dark Umber | `#F8F3E7` | 浮起卡片 |
+| `--au-color-bg-surface` | `#1A2227` | `#F2EBE2` | 一级表面 |
+| `--au-color-bg-elevated` | `#222C32` | `#FAF5EC` | 浮起卡片 |
 | `--au-color-text-primary` | Ivory | `#29221E` | 主文本 |
-| `--au-color-text-secondary` | `#A99E8D` | `#6E6455` | 次要文本 |
-| `--au-color-border-subtle` | Walnut | `#C2B394` | 结构线 |
-| `--au-color-border-metal` | `#806744` | `#8A734F` | 金属装饰线 |
-| `--au-color-accent-primary` | Oxide | Oxide | 主强调 |
-| `--au-color-accent-gold` | Antique Gold | `#8A6B3E` | 金色强调/标题 |
+| `--au-color-text-secondary` | `#B2B6B4` | `#655E58` | 次要文本 |
+| `--au-color-border-subtle` | `#384349` | `#D5CABE` | 结构线 |
+| `--au-color-border-metal` | `#8C867D` | `#897969` | 金属装饰线 |
+| `--au-color-accent-primary` | `#A14B37` | `#98442F` | 主强调 |
+| `--au-color-accent-gold` | `#C99A70` | `#795434` | 金色强调/标题 |
 | `--au-color-overlay` | `rgba(17,16,15,.82)` | `rgba(41,34,30,.55)` | 遮罩 |
 | `--au-color-shadow` | `rgba(0,0,0,.45)` | `rgba(53,45,37,.2)` | 阴影基色 |
 
@@ -142,7 +162,7 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 | 材质 | 表现 | 用途 | 状态 |
 |---|---|---|---|
 | 哑光 Plain | 近中性微颗粒、无方向条纹 | 功能面板、密集信息 | **已实现**（`plain`） |
-| 纸张 Paper | 纤维、斑驳、边缘磨损 | 档案卡片、信件、标签 | **已实现**（`paper`） |
+| 纸张 Paper | 纸浆起伏、短纤维、细颗粒 | 档案卡片、信件、标签 | **已实现**（`paper`） |
 | 油墨 Ink | 网点、颗粒、套印偏移 | 标题叠层、装饰印章 | 计划 |
 | 金属 Metal | 暗铜、旧金、蚀刻、磨损 | 边框、徽章、按钮轮廓、编号 | Token 已备，组件计划 |
 | 木质 Wood | 深木纹、低反射 | 背景、书架式容器 | 计划 |
@@ -236,7 +256,7 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 | UI | `--au-font-family-ui` | 现代无衬线 | 表单、按钮、操作、密集数据 |
 | Numeric | `--au-font-family-numeric` | 等宽/窄体 | 编号、时间、统计 |
 
-字号：display 3rem / heading 1.75rem / title 1.25rem / body 0.9375rem / caption 0.75rem。字距：display 0.035em / heading 0.055em / label 0.12em。行高：editorial 1.85 / normal 1.6 / tight 1.35。
+字号：display 3rem / heading 1.75rem / title 1.25rem / body 0.9375rem / caption 0.75rem。字距：display 0.035em / heading 0.045em / label 0.1em。行高：editorial 1.85 / normal 1.6 / tight 1.35。
 
 **两条硬性边界：**
 
@@ -267,14 +287,14 @@ Editorial Panel 的组件级排版原型（Default vs Editorial）见 [视觉规
 
 ## 十、维度 08 · 图像处理（使用规范）
 
-代码层暂不实现，使用时遵循：
+图像处理由使用方决定。先读[画稿对照](art-direction.md)，再检查下列事项。
 
-- 图片必须有暗角与色调统一处理（冷色场景用 fog-blue 系，暖色场景用 oxide 系）；
+- 先检查图中主光方向与版面重心。需要时用局部暗角引导观看，冷色可参考 fog-blue，暖色可参考 oxide。原有明暗关系成立时保留原图。
 - 允许人物局部裁切、主体偏移——电影剧照式的不完整性比完整展示更有表现力；
 - 颗粒与色散强度对齐材质等级表；
 - 图片与文字叠加时，文字侧必须有遮罩渐变保证可读性（`--au-color-overlay`）。
 
-组件级 Image Treatment 原型（Archival / Film）见 [视觉规范](components/visual-specs/image-treatment.md)；尚未写入正式组件。Archival 默认无暗角，Film 可轻暗角/细颗粒，两者不得实现为同一套降低饱和度滤镜。
+[图片嵌入与调色配方](components/visual-specs/image-recipe.md) 为 M3 提案。组件级 Image Treatment 原型（Archival / Film）见 [视觉规范](components/visual-specs/image-treatment.md)；尚未写入正式组件。Archival 默认无暗角，Film 可轻暗角/细颗粒，两者不得实现为同一套降低饱和度滤镜。
 
 ## 十一、维度 09 · 仪式性交互（Ritual Interaction）
 
@@ -338,7 +358,7 @@ Editorial Panel 的组件级排版原型（Default vs Editorial）见 [视觉规
 | 状态 | 反馈 |
 |---|---|
 | Default | 主操作使用纸墨反差，次操作用细边框 |
-| Hover | 交互控件边框提亮（金属色）、局部暖光（`--au-glow-gold`） |
+| Hover | Button 与 IconButton 提亮边框和顶部受光边（`--au-light-edge`），链接以文字反馈。键盘焦点保留独立轮廓（`--au-color-focus-ring`） |
 | Active | 背景加深、装饰线显现 |
 | Selected | 锈橙标记、编号或徽章 |
 | Disabled | 降低对比度、去除辉光 |

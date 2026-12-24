@@ -3,7 +3,8 @@
  * 默认主题：暗色档案（Ink Archival，参照游戏内档案/榜单类界面）。
  * 组件一律引用本层变量，不得引用 primitives 层，不得硬编码色值。
  */
-:root {
+:root,
+[data-theme='dark'] {
   --au-color-focus-ring: var(--au-color-border-lit);
   --au-color-status-success-text: #c3cbb4;
   --au-color-status-success-bg: #2b3228;
@@ -21,29 +22,57 @@
   --au-color-bg-disabled: #211d1a;
   --au-color-border-disabled: #3a332e;
 
+  /* 阴面与窗光相接，表面之间只保留微弱的明度差。 */
+  --au-surface-light: linear-gradient(
+    122deg,
+    rgba(181, 205, 217, 0.035),
+    transparent 38%,
+    rgba(7, 14, 19, 0.14)
+  );
+  --au-shadow-surface: 0 8px 26px rgba(6, 12, 16, 0.09);
+  --au-gradient-canvas: linear-gradient(
+    130deg,
+    rgba(48, 76, 92, 0.46),
+    rgba(32, 50, 62, 0.34) 55%,
+    rgba(96, 88, 79, 0.16)
+  );
+
   /* 背景：画布 → 表面 → 浮起，三级纵深 */
   --au-color-bg-canvas: var(--au-ink-black);
-  --au-color-bg-surface: var(--au-charcoal);
-  --au-color-bg-elevated: var(--au-dark-umber);
+  --au-color-bg-surface: #1a2227;
+  --au-color-bg-elevated: #222c32;
 
   /* 文本 */
   --au-color-text-primary: var(--au-ivory);
-  --au-color-text-secondary: #a99e8d;
+  --au-color-text-secondary: #b2b6b4;
 
   /* 边框与线条 */
-  --au-color-border-subtle: var(--au-walnut);
-  --au-color-border-metal: var(--au-metal-mid);
+  --au-color-border-subtle: #384349;
+  --au-color-border-metal: #8c867d;
   /* 被光照亮的线条：hover / 选中态的边缘发亮色（集中使用，不做全局替换） */
   --au-color-border-lit: var(--au-ember);
 
   /* 强调色（集中使用） */
-  --au-color-accent-primary: var(--au-oxide);
-  --au-color-accent-gold: var(--au-antique-gold);
+  --au-color-accent-primary: #a14b37;
+  --au-color-accent-gold: #c99a70;
 
   /* 材质基色：材质身份色调，与语义色同层管理、随主题重映射
      （paper 羊皮纸调 / film 银盐冷调；透明纹理资产叠加其上构成完整材质） */
   --au-material-paper-base: #332a23;
+  --au-surface-paper-light: linear-gradient(
+    122deg,
+    rgba(220, 198, 162, 0.095),
+    rgba(175, 185, 192, 0.048) 52%,
+    rgba(22, 28, 34, 0.16)
+  );
+  --au-gradient-paper-falloff: radial-gradient(
+    ellipse 94% 115% at 46% 42%,
+    transparent 32%,
+    rgba(23, 16, 12, 0.45)
+  );
   --au-material-film-base: #2e2925;
+  --au-texture-plain-grain-opacity: 0.32;
+  --au-texture-film-grain-opacity: 0.68;
 
   /* film 纹理图源：真实底片乳剂亮度图按主题成对（同为 multiply 混合）——
      暗版 = 黑场 + 亮划痕（暗主题：黑场压暗、划痕透出暖褐底色）；
@@ -77,27 +106,53 @@
   --au-color-bg-disabled: #ede6d7;
   --au-color-border-disabled: #c9bca6;
 
+  --au-surface-light: linear-gradient(
+    122deg,
+    rgba(255, 252, 243, 0.32),
+    transparent 45%,
+    rgba(119, 94, 72, 0.05)
+  );
+  --au-shadow-surface: 0 8px 26px rgba(75, 61, 45, 0.045);
+  --au-gradient-canvas: linear-gradient(
+    130deg,
+    rgba(255, 250, 242, 0.56),
+    rgba(245, 237, 231, 0.25) 55%,
+    rgba(156, 169, 174, 0.12)
+  );
   --au-color-bg-canvas: #e9e2d2;
-  --au-color-bg-surface: #f1ebdd;
-  --au-color-bg-elevated: #f8f3e7;
+  --au-color-bg-surface: #f2ebe2;
+  --au-color-bg-elevated: #faf5ec;
 
   --au-color-text-primary: #29221e;
-  --au-color-text-secondary: #6e6455;
+  --au-color-text-secondary: #655e58;
 
-  --au-color-border-subtle: #c2b394;
-  --au-color-border-metal: #8a734f;
+  --au-color-border-subtle: #d5cabe;
+  --au-color-border-metal: #897969;
   /* 亮色背景上 #fd9258 过浅，压深为锈橙以保证对比度 */
   --au-color-border-lit: #c25522;
 
-  --au-color-accent-primary: #a65332;
-  --au-color-accent-gold: #8a6b3e;
+  --au-color-accent-primary: #98442f;
+  --au-color-accent-gold: #795434;
 
   --au-color-overlay: rgba(41, 34, 30, 0.55);
   --au-color-shadow: rgba(53, 45, 37, 0.2);
 
   /* 材质基色：亮主题下纸 / 胶片为羊皮纸亮调（纹理资产为透明层，底色决定观感） */
   --au-material-paper-base: #ece1c6;
+  --au-surface-paper-light: linear-gradient(
+    122deg,
+    rgba(255, 252, 245, 0.53),
+    rgba(251, 247, 244, 0.32) 52%,
+    rgba(203, 210, 219, 0.16)
+  );
+  --au-gradient-paper-falloff: radial-gradient(
+    ellipse 94% 115% at 46% 42%,
+    transparent 32%,
+    rgba(101, 83, 65, 0.18)
+  );
   --au-material-film-base: #ddd7c9;
+  --au-texture-plain-grain-opacity: 0.2;
+  --au-texture-film-grain-opacity: 0.38;
 
   /* film 纹理亮主题换用反转亮度图（multiply 下浅场不变、划痕压深） */
   --au-texture-film-grain-image: url('../../assets/textures/film-emulsion-light.webp');
@@ -132,6 +187,7 @@
   --au-transition-base: var(--au-duration-base) ease;
   --au-duration-spin: 900ms;
   --au-duration-pulse: 1800ms;
+  --au-control-inset: var(--au-border-width-emphasis);
   --au-control-height-sm: 32px;
   --au-control-height-md: 40px;
   --au-control-height-lg: 48px;
@@ -151,10 +207,36 @@
 }
 
 :root,
+[data-theme='dark'],
 [data-theme='light'] {
+  /* 宿主可在同一主题节点给出环境色。只影响哑光表面、结构线和交互反光。 */
+  --au-color-ambient: initial;
+  --au-color-air-clear: #58779c;
+  --au-color-air-cool: var(--au-fog-blue);
+  --au-color-air-warm: var(--au-parchment);
+  --au-color-ground: color-mix(
+    in srgb,
+    var(--au-color-bg-elevated) 84%,
+    var(--au-color-ambient, var(--au-color-bg-elevated))
+  );
+  --au-color-edge: color-mix(
+    in srgb,
+    var(--au-color-border-subtle) 72%,
+    var(--au-color-ambient, var(--au-color-border-subtle))
+  );
+  --au-color-reflection: color-mix(
+    in srgb,
+    var(--au-color-text-primary) 26%,
+    var(--au-color-ambient, var(--au-color-border-metal))
+  );
+  --au-light-edge: inset 0 var(--au-border-width-hairline) 0 var(--au-color-reflection);
+
+  --au-color-contour: color-mix(in srgb, var(--au-color-edge) 58%, transparent);
+  --au-color-guide: color-mix(in srgb, var(--au-color-text-secondary) 32%, transparent);
+  --au-color-hover: color-mix(in srgb, var(--au-color-reflection) 12%, var(--au-color-ground));
   --au-color-text-accent: color-mix(
     in srgb,
-    var(--au-color-accent-primary) 55%,
+    var(--au-color-accent-primary) 44%,
     var(--au-color-text-primary)
   );
   --au-color-text-gold: color-mix(
@@ -168,21 +250,16 @@
   --au-color-action-accent: var(--au-color-accent-primary);
   --au-color-action-on-accent: #fff6e4;
   --au-color-action-gold: var(--au-color-text-gold);
-  --au-color-rule: color-mix(
-    in srgb,
-    var(--au-color-border-metal) 60%,
-    var(--au-color-border-subtle)
-  );
-  --au-color-keyline: color-mix(in srgb, var(--au-color-border-metal) 45%, transparent);
+  --au-color-rule: color-mix(in srgb, var(--au-color-border-metal) 72%, var(--au-color-edge));
+  --au-color-keyline: color-mix(in srgb, var(--au-color-border-metal) 32%, transparent);
   --au-color-selected: color-mix(
     in srgb,
-    var(--au-color-accent-gold) 17%,
+    var(--au-color-accent-gold) 12%,
     var(--au-color-bg-surface)
   );
-  --au-control-inset: var(--au-border-width-emphasis);
   --au-color-placeholder: color-mix(
     in srgb,
-    var(--au-color-text-secondary) 24%,
-    var(--au-color-bg-surface)
+    var(--au-color-text-secondary) 18%,
+    var(--au-color-ground)
   );
 }

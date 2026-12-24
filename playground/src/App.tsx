@@ -5,6 +5,8 @@ import { MaterialsPage } from './pages/MaterialsPage';
 import { RenderLabPage } from './pages/RenderLabPage';
 import { ThemeEditorPage } from './pages/ThemeEditorPage';
 import { VisualSpecPage } from './pages/VisualSpecPage';
+import { applyTheme } from './pages/theme';
+import type { Study } from './pages/studies';
 import type { PageId } from './pages/types';
 
 const PAGES: Array<{ id: PageId; label: string }> = [
@@ -17,6 +19,13 @@ const PAGES: Array<{ id: PageId; label: string }> = [
 ];
 
 export default function App() {
+  const [study, setStudy] = useState<Study>(() =>
+    document.documentElement.dataset.theme === 'light' ? 'salt' : 'radio',
+  );
+  function chooseStudy(next: Study) {
+    setStudy(next);
+    applyTheme(next === 'salt' ? 'light' : 'dark');
+  }
   const [hash, setHash] = useState(window.location.hash);
   const [section, specimen] = hash.slice(1).split('/');
   const page = PAGES.find((item) => item.id === section)?.id ?? 'overview';
@@ -36,19 +45,6 @@ export default function App() {
     <div className="pg-app">
       <nav className="pg-nav" aria-label="Playground 导航">
         <a href="#overview" className="pg-nav__brand">
-          <svg
-            aria-hidden="true"
-            width="34"
-            height="34"
-            viewBox="0 0 40 40"
-            fill="none"
-            stroke="currentColor"
-          >
-            <circle cx="20" cy="20" r="15" />
-            <circle cx="20" cy="20" r="12" strokeDasharray="1 3" />
-            <path d="M20 0 23 17 40 20 23 23 20 40 17 23 0 20 17 17Z" fill="currentColor" />
-            <path d="M6 6 34 34M6 34 34 6" />
-          </svg>
           Archive UI
         </a>
         <ul className="pg-nav__list">
@@ -70,8 +66,17 @@ export default function App() {
         </ul>
       </nav>
       <main className="pg-main">
-        {page === 'overview' && <OverviewPage />}
-        {page === 'components' && <ComponentsPage active={specimen} />}
+        {page === 'overview' && (
+          <OverviewPage
+            onOpen={(next) => {
+              chooseStudy(next);
+              window.location.hash = 'components';
+            }}
+          />
+        )}
+        {page === 'components' && (
+          <ComponentsPage active={specimen} study={study} onStudyChange={chooseStudy} />
+        )}
         {page === 'materials' && <MaterialsPage />}
         {page === 'render-lab' && <RenderLabPage />}
         {page === 'theme-editor' && <ThemeEditorPage />}

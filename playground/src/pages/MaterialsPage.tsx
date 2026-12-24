@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Panel } from 'archive-ui-react';
+import { Button, Panel, Typography } from 'archive-ui-react';
 
 const MATERIALS = [
-  { value: 'plain', label: 'plain · 平面' },
-  { value: 'paper', label: 'paper · 纸张' },
-  { value: 'film', label: 'film · 胶片' },
+  { value: 'plain', label: '哑光' },
+  { value: 'paper', label: '书纸' },
+  { value: 'film', label: '胶片' },
 ] as const;
 
 type StudioMaterial = (typeof MATERIALS)[number]['value'];
@@ -17,8 +17,8 @@ type StudioMaterial = (typeof MATERIALS)[number]['value'];
  */
 export function MaterialsPage() {
   const [material, setMaterial] = useState<StudioMaterial>('paper');
-  const [texture, setTexture] = useState(50);
-  const [lighting, setLighting] = useState(50);
+  const [texture, setTexture] = useState(100);
+  const [lighting, setLighting] = useState(100);
   const previewRef = useRef<HTMLDivElement>(null);
   const [effective, setEffective] = useState({ grain: '—', vignette: '—' });
 
@@ -29,86 +29,105 @@ export function MaterialsPage() {
 
   // 校准反馈：读取预览面板图层槽位实际解析出的不透明度
   useEffect(() => {
-    const panel = previewRef.current?.querySelector('.au-panel');
+    const panels = previewRef.current?.querySelectorAll('.au-panel');
+    const panel = panels?.[0];
     if (!panel) return;
     setEffective({
-      grain: getComputedStyle(panel, '::before').opacity,
+      grain: Array.from(panels, (p) => getComputedStyle(p, '::before').opacity).join(' / '),
       vignette: getComputedStyle(panel, '::after').opacity,
     });
   }, [material, texture, lighting]);
 
   return (
     <div className="pg-page">
-      <h2 className="pg-heading">Materials</h2>
-      <p className="pg-note">
-        材质校准台：滑杆是统一语义参数（纹理 / 光影），各材质对同一参数有各自的
-        响应曲线与专属纹理资产 —— plain 为平面，paper 为纤维纸张，film 为感光胶片。
-      </p>
-
-      <section className="pg-studio">
-        <Panel title="材质实验台" corners material="plain" footer="MATERIAL STUDIO · LIVE CALIBRATION">
-          <div className="pg-studio__controls">
-            <div className="pg-studio__row pg-studio__row--materials" role="group" aria-label="材质选择">
-              <span className="pg-studio__label">材质</span>
-              {MATERIALS.map(({ value, label }) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={value === material ? 'pg-btn pg-btn--active' : 'pg-btn'}
-                  onClick={() => setMaterial(value)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-            <label className="pg-studio__row">
-              <span className="pg-studio__label">纹理强度</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={texture}
-                onChange={(e) => setTexture(Number(e.target.value))}
-              />
-              <code className="pg-studio__value">{(texture / 100).toFixed(2)}</code>
-            </label>
-            <label className="pg-studio__row">
-              <span className="pg-studio__label">光影强度</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={lighting}
-                onChange={(e) => setLighting(Number(e.target.value))}
-              />
-              <code className="pg-studio__value">{(lighting / 100).toFixed(2)}</code>
-            </label>
+      <section className="pg-studio" aria-label="材质实验台">
+        <div className="pg-studio__heading">
+          <div>
+            <Typography variant="label" tone="secondary">
+              MATERIALS / 明暗对照
+            </Typography>
+            <Typography variant="heading" as="h1">
+              材质实验台
+            </Typography>
           </div>
-        </Panel>
-
-        <div ref={previewRef} className="pg-studio__preview">
-          <Panel
-            title="实时预览"
-            corners
-            material={material}
-            style={studioStyle}
-            footer={`SPECIMEN · ${material.toUpperCase()}`}
-          >
-            <p>
-              降雨持续至午夜。观测员在第七次巡检中记录到钟楼的指针出现逆行现象，
-              随后在档案编号 1999-07 的页边留下了无法辨认的批注。
-            </p>
-            <p>
-              纸张的纤维与斑驳、胶片的银盐颗粒与镜头暗角 —— 材质的"物理缺陷"
-              是复古质感的来源。切换材质，观察同一参数下的不同响应。
-            </p>
-          </Panel>
-          <p className="pg-note pg-studio__readout">
-            实际解析值：颗粒层 opacity = {effective.grain} · 暗角层 opacity = {effective.vignette}
-          </p>
+          <div className="pg-studio__choices" role="group" aria-label="材质选择">
+            {MATERIALS.map(({ value, label }) => (
+              <Button
+                key={value}
+                variant="ghost"
+                aria-pressed={value === material}
+                onClick={() => setMaterial(value)}
+              >
+                {label}
+              </Button>
+            ))}
+          </div>
         </div>
+        <div className="pg-studio__controls">
+          <label className="pg-studio__row">
+            纹理强度
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={texture}
+              onChange={(e) => setTexture(Number(e.target.value))}
+            />
+            <code aria-hidden="true">{(texture / 100).toFixed(2)}</code>
+          </label>
+          <label className="pg-studio__row">
+            暗角强度
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={lighting}
+              onChange={(e) => setLighting(Number(e.target.value))}
+            />
+            <code aria-hidden="true">{(lighting / 100).toFixed(2)}</code>
+          </label>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setTexture(100);
+              setLighting(100);
+            }}
+          >
+            恢复默认强度
+          </Button>
+        </div>
+        <div ref={previewRef} className="pg-studio__preview">
+          {(['dark', 'light'] as const).map((mode) => (
+            <Panel
+              key={mode}
+              data-theme={mode}
+              material={material}
+              style={studioStyle}
+              aria-label={mode === 'dark' ? '暗色样张' : '亮色样张'}
+              footer={(mode === 'dark' ? '暗色' : '亮色') + ' / ' + material.toUpperCase()}
+            >
+              <div className="pg-studio__letter">
+                <Typography variant="numeric" tone="secondary" as="time" dateTime="03:17">
+                  03:17
+                </Typography>
+                <Typography variant="heading">海岸台的夜班记录</Typography>
+                <Typography>
+                  雨落了一整夜。三点十七分，耳机里传来一个女人的声音。她慢慢念出我的名字，像在等我答到。
+                </Typography>
+                <Typography>我走到窗边，海面只剩一盏灯。</Typography>
+                <Typography variant="caption" tone="secondary">
+                  林岚 / 值班手记，十一月三日
+                </Typography>
+              </div>
+            </Panel>
+          ))}
+        </div>
+        <Typography variant="caption" tone="secondary">
+          纹理层（暗 / 亮） {effective.grain} · 暗角层 {effective.vignette} · 滑杆在 1.00
+          时与组件默认效果一致。归零可单独查看另一层，环境光始终保留。
+        </Typography>
       </section>
-
       <h3 className="pg-subheading">三级信息密度对照</h3>
       <p className="pg-note">
         同一视觉语言下的三个强度等级：功能面板克制、编辑面板有质感、展示面板有戏剧性。

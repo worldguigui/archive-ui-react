@@ -10,6 +10,8 @@
 
 ![人物处理 2x 细节](../assets/visual/image-treatment-detail.png)
 
+[外部调色参数与可复现配方](image-recipe.md) 是下一阶段的设计提案。以下原型数值仅供视觉对照，不能直接充当白平衡或调色算法。
+
 ## 1. 成像逻辑
 
 ### Archival

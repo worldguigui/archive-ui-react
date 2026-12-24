@@ -1,8 +1,55 @@
+/* 图稿决定局部环境色。常规明暗主题保持独立，移除图稿也能比较。 */
+:root:has(.pg-specimens[data-study='cel']) {
+  --au-color-ambient: var(--au-color-air-clear);
+}
+.pg-specimens__header {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  background: var(--au-color-bg-surface);
+}
+.pg-specimens__art {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  height: 100%;
+  width: 67%;
+  mask-image: linear-gradient(to right, transparent, black 34%);
+  object-fit: cover;
+  object-position: center 37%;
+}
+.pg-specimens[data-study='salt'] .pg-specimens__art {
+  object-position: center 20%;
+}
+.pg-specimens__heading {
+  display: grid;
+  gap: var(--au-space-sm);
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 4vw, 4rem);
+}
+.pg-specimens__header h1 {
+  font-size: clamp(var(--au-font-size-heading), 3.9vw, var(--au-font-size-display));
+}
+.pg-specimens__header:not(:has(img)) {
+  background: transparent;
+}
+.pg-specimens__header:not(:has(img)) .pg-specimens__heading {
+  padding: var(--au-space-md) 0;
+}
+.pg-specimens__tools {
+  display: flex;
+  gap: var(--au-space-sm);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: var(--au-border-width-hairline) solid var(--au-color-keyline);
+  padding-block-end: var(--au-space-md);
+}
 .pg-specimens__layout {
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
   align-items: start;
-  gap: var(--au-space-lg);
+  gap: var(--au-space-xl);
 }
 .pg-index {
   position: sticky;
@@ -19,7 +66,7 @@
 }
 .pg-index a {
   padding: var(--au-space-sm);
-  color: var(--au-color-text-primary);
+  color: var(--au-color-text-secondary);
   font: var(--au-font-size-body) var(--au-font-family-display);
   text-decoration: none;
   border-inline-start: var(--au-border-width-emphasis) solid transparent;
@@ -27,18 +74,35 @@
 .pg-index a span {
   margin-inline-end: var(--au-space-md);
   font: var(--au-font-size-caption) var(--au-font-family-numeric);
-  color: var(--au-color-text-gold);
+  color: var(--au-color-text-secondary);
 }
 .pg-index a:hover,
 .pg-index a[aria-current] {
+  color: var(--au-color-text-primary);
   background: var(--au-color-selected);
   border-color: var(--au-color-accent-gold);
 }
 .pg-index a:last-child {
   border-top: var(--au-border-width-hairline) solid var(--au-color-keyline);
 }
-.pg-specimens__grid > .au-panel:target,
-.pg-specimens__grid > .au-panel:has(:target),
+.pg-example {
+  min-width: 0;
+  padding: var(--au-space-sm) var(--au-space-lg) var(--au-space-md);
+  border-inline-start: var(--au-border-width-hairline) solid transparent;
+}
+.pg-example > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--au-space-md);
+  margin-block-end: var(--au-space-lg);
+}
+.pg-example > h2::after {
+  content: '';
+  flex: 1;
+  border-top: var(--au-border-width-hairline) solid var(--au-color-guide);
+}
+.pg-specimens__grid > :target,
+.pg-specimens__grid > :has(:target),
 .pg-specimens__examples .pg-grid:target > .au-panel {
   border-color: var(--au-color-accent-gold);
 }
@@ -63,6 +127,30 @@
   }
   .pg-index a:last-child {
     border-top: 0;
+  }
+}
+@media (max-width: 680px) {
+  .pg-example {
+    padding-inline: var(--au-space-sm);
+  }
+  .pg-specimens__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pg-specimens__heading {
+    padding: var(--au-space-md);
+    gap: var(--au-space-xs);
+  }
+  .pg-specimens__art {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2.6;
+    mask-image: none;
+    order: -1;
+  }
+  .pg-specimens__header .au-typography--title {
+    font-size: var(--au-font-size-body);
   }
 }
 @media (max-width: 540px) {
@@ -99,7 +187,10 @@
 .pg-specimens__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: var(--au-space-md);
+  gap: var(--au-space-xl) var(--au-space-lg);
+}
+.pg-specimens__tools .pg-specimens__row {
+  gap: var(--au-space-xs);
 }
 .pg-specimens__status {
   display: inline-flex;

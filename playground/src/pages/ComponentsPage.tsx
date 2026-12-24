@@ -12,7 +12,8 @@ import {
   Tooltip,
   Typography,
 } from 'archive-ui-react';
-import { CatalogueCover } from './CatalogueCover';
+import { studies, studyKeys, type Study } from './studies';
+import { applyTheme } from './theme';
 import './components-page.css';
 
 const specimens = [
@@ -42,22 +43,68 @@ function Bookmark({ filled = false }: { filled?: boolean }) {
   );
 }
 
-export function ComponentsPage({ active }: { active?: string }) {
+export function ComponentsPage({
+  active,
+  study,
+  onStudyChange,
+}: {
+  active?: string;
+  study: Study;
+  onStudyChange: (value: Study) => void;
+}) {
+  const [showArt, setShowArt] = useState(true);
+  const scene = studies[study];
   const [saved, setSaved] = useState(false);
   const [tag, setTag] = useState(true);
   const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
   const [page, setPage] = useState(1);
+  function choose(next: Study) {
+    onStudyChange(next);
+    setLight(document.documentElement.dataset.theme === 'light');
+  }
   function changeTheme() {
-    document.documentElement.dataset.theme = light ? 'dark' : 'light';
+    applyTheme(light ? 'dark' : 'light');
     setLight(!light);
   }
   return (
-    <div className="pg-page pg-specimens">
-      <CatalogueCover>
-        <Button size="sm" variant="outline" tone="gold" onClick={changeTheme}>
-          {light ? '切换到暗色档案' : '切换到亮色羊皮纸'}
-        </Button>
-      </CatalogueCover>
+    <div className="pg-page pg-specimens" data-study={study}>
+      <header className="pg-specimens__header">
+        <div className="pg-specimens__heading">
+          <Typography variant="label" tone="secondary">
+            ARCHIVE UI / COMPONENTS
+          </Typography>
+          <Typography as="h1" variant="display">
+            基础组件图录
+          </Typography>
+          <Typography as="p" variant="title" italic tone="gold">
+            {scene.english}
+          </Typography>
+        </div>
+        {showArt && <img className="pg-specimens__art" src={scene.image} alt={scene.alt} />}
+      </header>
+      <div className="pg-specimens__tools">
+        <div className="pg-specimens__row" role="group" aria-label="参考画稿">
+          {studyKeys.map((key) => (
+            <Button
+              key={key}
+              variant="ghost"
+              size="sm"
+              aria-pressed={study === key}
+              onClick={() => choose(key)}
+            >
+              {studies[key].name}
+            </Button>
+          ))}
+        </div>
+        <div className="pg-specimens__row">
+          <Button size="sm" variant="ghost" onClick={() => setShowArt(!showArt)}>
+            {showArt ? '收起插画' : '显示插画'}
+          </Button>
+          <Button size="sm" variant="outline" onClick={changeTheme}>
+            {light ? '切换到暗色档案' : '切换到亮色羊皮纸'}
+          </Button>
+        </div>
+      </div>
       <div className="pg-specimens__layout">
         <nav className="pg-index" aria-label="组件索引">
           <Typography variant="label" tone="secondary">
@@ -76,26 +123,37 @@ export function ComponentsPage({ active }: { active?: string }) {
         </nav>
         <div className="pg-page pg-specimens__examples">
           <div className="pg-specimens__grid">
-            <Panel id="components/typography" title="Typography">
+            <section id="components/typography" className="pg-example">
+              <Typography variant="title" as="h2" italic tone="secondary">
+                Typography
+              </Typography>
               <div className="pg-specimens__stack">
                 <Typography variant="label" tone="gold">
-                  FIELD NOTES · VOL. III
+                  {study === 'salt' ? 'FIELD NOTES / 12:09' : 'FIELD NOTES / 03:17'}
                 </Typography>
-                <Typography variant="heading" as="h4">
-                  雨夜来信
+                <Typography variant="heading" as="h3">
+                  {scene.title}
                 </Typography>
                 <Typography variant="body" truncate={2}>
-                  车站的大钟停在九点一刻。信封没有署名，邮戳上的日期却比今天晚了整整一年。夹在信纸里的车票已经褪色，背面还能辨出一行铅笔字。
+                  {scene.caption}
+                  {study === 'salt'
+                    ? '远处的白鸟飞过时，他在记录纸上描下了线的形状。'
+                    : '她把手放到了开关上。雨声里，远处那一点光忽然熄灭了。'}
                 </Typography>
-                <Typography variant="caption" tone="secondary" italic>
-                  摘自第三卷，手稿第 17 页
-                </Typography>
-                <Typography variant="numeric" as="time" dateTime="1972-11-03">
-                  1972.11.03
-                </Typography>
+                <div className="pg-specimens__row">
+                  <Typography variant="numeric" as="time" dateTime="1972-11-03" tone="secondary">
+                    1972.11.03
+                  </Typography>
+                  <Typography variant="caption" tone="secondary">
+                    {study === 'salt' ? '勘测笔记' : '海岸台值班手记'}
+                  </Typography>
+                </div>
               </div>
-            </Panel>
-            <Panel id="components/divider" title="Divider">
+            </section>
+            <section id="components/divider" className="pg-example">
+              <Typography variant="title" as="h2" italic tone="secondary">
+                Divider
+              </Typography>
               <div className="pg-specimens__stack">
                 <Divider label="卷首" labelPosition="start" tone="metal" />
                 <Divider variant="dashed" />
@@ -108,19 +166,17 @@ export function ComponentsPage({ active }: { active?: string }) {
                   <Typography variant="caption">下一卷</Typography>
                 </div>
               </div>
-            </Panel>
+            </section>
             <Panel id="components/button" title="Button">
               <div className="pg-specimens__stack">
                 <div className="pg-specimens__row">
-                  <Button size="sm" onClick={() => setPage(1)}>
-                    首页
-                  </Button>
-                  <Button variant="outline" tone="gold" onClick={() => setPage((p) => p + 1)}>
+                  <Button onClick={() => setPage(1)}>首页</Button>
+                  <Button variant="outline" onClick={() => setPage((p) => p + 1)}>
                     下一页
                   </Button>
                   <Button
                     variant="ghost"
-                    size="lg"
+                    size="sm"
                     disabled={page === 1}
                     onClick={() => setPage((p) => p - 1)}
                   >
@@ -131,17 +187,22 @@ export function ComponentsPage({ active }: { active?: string }) {
                   </Button>
                 </div>
                 <div className="pg-specimens__row">
-                  <Button tone="accent" onClick={() => setSaved(!saved)}>
+                  <Button
+                    size="lg"
+                    tone="accent"
+                    aria-pressed={saved}
+                    onClick={() => setSaved(!saved)}
+                  >
                     {saved ? '取消收藏' : '收藏'}
                   </Button>
                   <Button tone="danger" disabled>
                     删除
                   </Button>
-                  <Button loading loadingText="归档中">
+                  <Button variant="ghost" loading loadingText="归档中">
                     提交
                   </Button>
                 </div>
-                <Button fullWidth disabled>
+                <Button variant="outline" fullWidth disabled>
                   暂不可用
                 </Button>
               </div>
@@ -193,7 +254,10 @@ export function ComponentsPage({ active }: { active?: string }) {
                 </div>
               </div>
             </Panel>
-            <Panel id="components/avatar" title="Avatar · Badge">
+            <section id="components/avatar" className="pg-example">
+              <Typography variant="title" as="h2" italic tone="secondary">
+                Avatar · Badge
+              </Typography>
               <div className="pg-specimens__stack">
                 <div className="pg-specimens__row">
                   <Avatar name="张岱" size="sm" />
@@ -201,7 +265,12 @@ export function ComponentsPage({ active }: { active?: string }) {
                     <Avatar name="Ada Lovelace" />
                   </Badge>
                   <Badge count={128} label="未读信件" tone="danger">
-                    <Avatar src="/prototype/portrait.svg" size="lg" shape="square" name="馆员" />
+                    <Avatar
+                      src={showArt ? scene.image : undefined}
+                      size="lg"
+                      shape="square"
+                      name="馆员"
+                    />
                   </Badge>
                   <Avatar fallback="?" alt="未知作者" />
                   <Avatar alt="" />
@@ -216,8 +285,11 @@ export function ComponentsPage({ active }: { active?: string }) {
                   ))}
                 </div>
               </div>
-            </Panel>
-            <Panel id="components/tag" title="Tag">
+            </section>
+            <section id="components/tag" className="pg-example">
+              <Typography variant="title" as="h2" italic tone="secondary">
+                Tag
+              </Typography>
               <div className="pg-specimens__stack">
                 <div className="pg-specimens__row">
                   <Tag variant="archive" tone="gold">
@@ -244,22 +316,28 @@ export function ComponentsPage({ active }: { active?: string }) {
                   <Tag style={{ maxWidth: '10em' }}>第七次馆藏文献修订版附录</Tag>
                 </div>
               </div>
-            </Panel>
-            <Panel id="components/spinner" title="Spinner">
+            </section>
+            <section id="components/spinner" className="pg-example">
+              <Typography variant="title" as="h2" italic tone="secondary">
+                Spinner
+              </Typography>
               <div className="pg-specimens__row">
                 <Spinner size="sm" tone="muted" />
                 <Spinner tone="accent" />
                 <Spinner tone="gold" size="lg" aria-hidden />
                 正在调阅馆藏…
               </div>
-            </Panel>
-            <Panel id="components/skeleton" title="Skeleton">
+            </section>
+            <section id="components/skeleton" className="pg-example">
+              <Typography variant="title" as="h2" italic tone="secondary">
+                Skeleton
+              </Typography>
               <div className="pg-specimens__loading" aria-busy="true" aria-label="正在加载档案">
                 <Skeleton variant="circle" width={40} />
                 <Skeleton lines={3} />
                 <Skeleton variant="rect" height={64} width={64} animation="none" />
               </div>
-            </Panel>
+            </section>
           </div>
           <Divider label="Panel · 验证组件" variant="etch" />
           <div id="components/panel" className="pg-grid">
@@ -270,7 +348,7 @@ export function ComponentsPage({ active }: { active?: string }) {
               <p>通过 footer 属性渲染底部说明区域。</p>
             </Panel>
             <Panel title="纸面材质" material="paper" corners>
-              <p>material="paper" 叠加纸张纹理，corners 显示四角装饰。</p>
+              <p>短纤维在侧光中显出纹路。明暗样张与纹理强度可在 Materials 页查看。</p>
             </Panel>
             <Panel>
               <p>无标题的纯内容面板。</p>

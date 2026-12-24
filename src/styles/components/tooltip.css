@@ -4,12 +4,12 @@
   overflow-wrap: anywhere;
   pointer-events: auto;
   text-align: start;
-  border: var(--au-border-width-hairline) solid var(--au-color-border-metal);
+  border: var(--au-border-width-hairline) solid var(--au-color-contour);
   border-radius: 0;
   padding: var(--au-space-sm) var(--au-space-md);
-  background-color: var(--au-color-action-bg);
-  color: var(--au-color-action-text);
-  box-shadow: var(--au-shadow-soft);
+  background-color: var(--au-color-ground);
+  color: var(--au-color-text-primary);
+  box-shadow: var(--au-shadow-soft), var(--au-light-edge);
   font: var(--au-font-size-caption)/var(--au-line-height-normal) var(--au-font-family-ui);
 }
 .au-tooltip__arrow {

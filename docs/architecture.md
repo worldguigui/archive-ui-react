@@ -1,6 +1,6 @@
 # 架构说明
 
-[文档导航](README.md)
+[文档导航](README.md) · [美术方法](art-direction.md) · [局部主题与资源边界](decisions/007-从画面到界面.md)
 
 本文档记录 archive-ui-react 当前实际采用的架构。只记录已实现的内容，未实现的能力会在文末明确标注。
 

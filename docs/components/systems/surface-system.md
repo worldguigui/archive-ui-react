@@ -6,7 +6,7 @@
 
 ## 1. 既有事实
 
-- 三材质已冻结：`plain`（哑光微颗粒 + 纵深）、`paper`（深棕纸 + 灯光氛围 + 纤维斑驳）、`film`（真实乳剂亮度图 × multiply + 镜头暗角）。
+- 三材质已冻结：`plain`（哑光微颗粒 + 纵深）、`paper`（明暗纸色 + 宽幅侧光 + 细纤维）、`film`（真实乳剂亮度图 × multiply + 镜头暗角）。
 - 材质类 `.au-material--*` 只写 CSS 变量，不写外观属性；组件样式是唯一绘制方。
 - 三槽位：Base（元素背景 + 氛围层）、Texture（`::before`）、Lighting（`::after`）；装饰走 L4 真实 DOM span。
 - 材质基色与主题成对图源由主题层管理；组件不得直接引用 Primitive。
