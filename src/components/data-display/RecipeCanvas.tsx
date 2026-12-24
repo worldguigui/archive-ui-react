@@ -3,18 +3,19 @@ import {
   createPixelTransform,
   resolveImageRecipe,
   type ImageRecipe,
+  type ImagePreset,
   type ResolvedImageRecipe,
 } from '../../foundations/imageRecipe';
 import type { ImageProps } from './contracts';
 
 interface Props {
   image: RefObject<HTMLImageElement | null>;
-  recipe: ImageRecipe;
+  recipe: ImageRecipe | ImagePreset;
   fit: ImageProps['fit'];
   onError?: ImageProps['onTreatmentError'];
 }
 
-function resolve(recipe: ImageRecipe) {
+function resolve(recipe: ImageRecipe | ImagePreset) {
   try {
     return { key: JSON.stringify(resolveImageRecipe(recipe)) };
   } catch (error) {

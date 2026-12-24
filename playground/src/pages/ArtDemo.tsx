@@ -81,6 +81,7 @@ export function ArtDemo({
   function apply() {
     try {
       const data: AU.ImageRecipe = JSON.parse(text);
+      if (typeof data !== 'object') throw new Error();
       AU.resolveImageRecipe(data);
       if (data.layers.length >= 64) throw new Error();
       reset(data);
@@ -239,6 +240,18 @@ export function ArtDemo({
         </div>
       </div>
       <AU.Collapse title="导入与编辑配方">
+        <AU.Flex gap="sm" wrap>
+          {(['archival', 'film'] as const).map((name) => (
+            <AU.Button
+              key={name}
+              variant="ghost"
+              size="sm"
+              onClick={() => edit(JSON.stringify(AU.getImageRecipe(name), null, 2))}
+            >
+              读取 {name}
+            </AU.Button>
+          ))}
+        </AU.Flex>
         <AU.Textarea
           fullWidth
           rows={8}

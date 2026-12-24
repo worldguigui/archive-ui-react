@@ -2,7 +2,7 @@
 
 [文档导航](../../README.md)
 
-> M3 已实现。[查看图录](http://localhost:5173/#components/card)。下方保留原型参数作为对照。
+> 当前实现见 [M8 调色配方](image-recipe.md)。下方截图、数值及审美问题为历史原型记录。[查看图录](http://localhost:5173/#components/card)。下方保留原型参数作为对照。
 > 全图：[image-treatment.png](../assets/visual/image-treatment.png)
 > 2x 细节：[image-treatment-detail.png](../assets/visual/image-treatment-detail.png)
 

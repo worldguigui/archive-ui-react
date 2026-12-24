@@ -13,6 +13,23 @@
 - **单张修正**记录例外。例如让一张已有纸纹的图跳过颗粒，保留其他处理。
 - **排版**单独记录裁切、焦点、边框、文字遮罩。切换 UI 明暗主题只影响外框与可读性，原图色温保持稳定。
 
+## 选择内置预设
+
+省略 treatment 或传入 "none" 时直接使用原图，不创建 Canvas。传入 "archival" 或 "film" 时由 M8 处理。档案预设降低彩度、轻抬暗部，不加暗角。胶片预设保留冷影和暖光，使用更明显的颗粒和边缘衰减。跨域读取要求与自定义配方相同。
+
+```tsx
+import { getImageRecipe, Image } from 'archive-ui-react'
+
+const film = getImageRecipe('film')
+const clean = { ...film, layers: [...film.layers, { grain: { amount: 0 } }] }
+
+export function Example() {
+  return <Image src="/sea.jpg" alt="海面" treatment={clean} />
+}
+```
+
+getImageRecipe 每次返回独立副本。resolveImageRecipe 和 applyImageRecipe 也接受这两个预设名。调色台可读取预设 JSON，编辑后点击「应用配方」。
+
 ## 外部调用
 
 保留现有的 `treatment="none" | "archival" | "film"` 写法。同一属性也可接收结构化配方，避免同时传两组相互矛盾的参数。`none` 和省略属性都表示直接显示原图。`archival` 与 `film` 是命名预设，详细差异见[视觉规范](image-treatment.md)。
@@ -69,7 +86,7 @@ export function Pair({ photo, seascape }: { photo: string, seascape: string }) {
 
 - resolveImageRecipe(recipe) 校验参数并返回完整设置。版本 1 最多 64 层，调色台预留最后一层给滑杆。RGB 增益大于 0 且不超过 32。曲线含 2 至 64 个点，横坐标严格递增、覆盖 0 到 1，纵坐标不下降，分段线性插值。颗粒种子取无符号 32 位整数，比例范围 0.25 至 64。
 - applyImageRecipe(pixels, width, height, recipe) 接收非预乘 sRGB RGBA8 的 Uint8ClampedArray，返回新数组。使用线性 RGB 与亮度系数 0.2126、0.7152、0.0722，输出按最近整数舍入，保留透明度。原始文件的解码、缩放、颜色配置与编码由调用方负责。
-- Image 和 Cover 按浏览器的显示尺寸与 fit 居中取景，先采样到 sRGB，再从未调色的像素计算。实时预览上限为 2,097,152 像素，单边最多 4096 像素。适用于静态图片。图注和封面文字始终独立。旧的字符串预设仍使用 CSS。
+- Image、ImageBackground 和 Cover 按浏览器的显示尺寸与 fit 居中取景，先采样到 sRGB，再从未调色的像素计算。实时预览上限为 2,097,152 像素，单边最多 4096 像素。适用于静态图片。图注和封面文字始终独立。内置预设和自定义参数使用同一套像素算法。
 - 浏览器读取远程图片需要同源或正确的 CORS 授权。可传 crossOrigin="anonymous" 配合素材服务器。无法读取像素或参数不合法时保留原图，通过 onTreatmentError 接收诊断；图片本身加载失败走 onError 和 fallback。服务端渲染先输出原图。
 - 预览受浏览器解码、采样与设备像素比影响。要求逐像素一致时，在固定尺寸的同一份像素数组上使用 applyImageRecipe 并固定编码器。以下是素材服务可采用的生产流程。
 

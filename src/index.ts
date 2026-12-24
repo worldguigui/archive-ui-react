@@ -31,6 +31,8 @@ export {
 } from './foundations/FontScope';
 
 export {
+  getImageRecipe,
+  type ImagePreset,
   resolveImageRecipe,
   applyImageRecipe,
   type ImageRecipe,

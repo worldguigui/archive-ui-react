@@ -303,31 +303,6 @@
   min-height: 0;
   min-width: 0;
 }
-.au-image__surface[data-treatment='archival'] img {
-  filter: var(--au-image-archival-filter);
-}
-.au-image__surface[data-treatment='film'] img {
-  filter: var(--au-image-film-filter);
-}
-.au-image__grain {
-  position: absolute;
-  inset: 0;
-  background-image: var(--au-texture-plain-grain-image);
-  mix-blend-mode: soft-light;
-  opacity: var(--au-image-archival-grain);
-  pointer-events: none;
-}
-.au-image__surface[data-treatment='film'] .au-image__grain {
-  opacity: var(--au-image-film-grain);
-}
-.au-image__surface[data-treatment='film']::after {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background: var(--au-image-film-light);
-}
-
 .au-image__processed {
   position: absolute;
   inset: 0;

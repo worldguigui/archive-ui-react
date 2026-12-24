@@ -154,3 +154,31 @@ it('编号配置允许环境映射与显式覆盖，嵌套区域可恢复预设 
     'data-treatment="recipe"',
   );
 });
+
+it('两种内置预设和展开后的配方使用相同算法，修改副本不会影响其他图片', () => {
+  const data = new Uint8ClampedArray(100).fill(128);
+  for (const key of ['archival', 'film'] as const) {
+    const recipe = AU.getImageRecipe(key);
+    expect(AU.applyImageRecipe(data, 5, 5, key)).toEqual(AU.applyImageRecipe(data, 5, 5, recipe));
+    expect(AU.applyImageRecipe(data, 5, 5, key)).not.toEqual(data);
+    recipe.layers[0].saturation = 0;
+    expect(AU.resolveImageRecipe(key).saturation).toBeGreaterThan(0);
+  }
+  expect(AU.resolveImageRecipe('archival').vignette.amount).toBe(0);
+  expect(AU.resolveImageRecipe('film').vignette.amount).toBeGreaterThan(0);
+  expect(AU.applyImageRecipe(data, 5, 5, 'archival')).not.toEqual(
+    AU.applyImageRecipe(data, 5, 5, 'film'),
+  );
+});
+it('未指定处理使用原图，背景与封面均可指定预设', () => {
+  const { container } = render(
+    <>
+      <AU.Image src="x" alt="原图" />
+      <AU.ImageBackground src="x" treatment="film" />
+      <AU.Cover src="x" alt="封面" treatment="archival" />
+    </>,
+  );
+  expect(container.querySelector('.au-image canvas')).toBeNull();
+  expect(container.querySelector('.au-image-background canvas')).toBeInTheDocument();
+  expect(container.querySelector('.au-cover canvas')).toBeInTheDocument();
+});

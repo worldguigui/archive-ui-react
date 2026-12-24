@@ -3,7 +3,7 @@
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
 > 状态：M3 已实现。[查看示例](http://localhost:5173/#components/image)
-> **图片调色**　[外部参数、系列配方与复现规则](../visual-specs/image-recipe.md) 适用于 Image 和 Cover。当前可从组件库根入口导入 Image 和 ImageProps。
+> **图片调色**　[外部参数、系列配方与复现规则](../visual-specs/image-recipe.md) 适用于 Image、ImageBackground 和 Cover。当前可从组件库根入口导入 Image 和 ImageProps。
 >
 > 图片处理（archival / film）已有视觉原型，见 [visual-specs/image-treatment.md](../visual-specs/image-treatment.md)；两种预设均已实现。
 
@@ -38,9 +38,9 @@
 
 - 不做灯箱/预览/缩放；需要时另立 ImagePreview。
 - 不做上传/裁剪。
-- 原草案只支持命名预设。扩展方案允许有明确单位和边界的配方，拒绝任意 CSS 滤镜字符串。
+- 支持命名预设和结构化配方，拒绝任意 CSS 滤镜字符串。
 - `frame="film"` 不在本组件开放：胶片齿孔属于 ArchiveCover 的 L4 构成资产。
-- 不在运行时对图片挂大面积 CSS 滤镜；处理优先资产化或轻量叠加层。
+- 预设和自定义配方使用同一 Canvas 处理流程。
 
 </details>
 
@@ -106,7 +106,7 @@ export interface ImageProps
 - `treatment="archival"`：轻微降饱和 + 略柔和对比 + 极轻颗粒 + 可选极轻纸张色调；**默认无暗角**；不做统一黄褐滤镜。
 - `treatment="film"`：保留摄影明暗关系 + 轻微色偏 + 细颗粒 + 轻微暗角 + 可选克制高光光晕；不做漏光/划痕/厚遮罩。
 - 两者成像逻辑不同，不可都实现为“降饱和 + 棕色调 + 噪点”。
-- 档案预设保留原图色温，彩度为 0.86、对比度为 0.95、亮度为 1.02，颗粒强度为 0.07。胶片预设对应为 1.02、1.08、0.97 和 0.16，另有轻微暗角与亮光。参数见[材质 Token](../../../src/foundations/tokens/materials.css)。
+- 两个内置预设使用 [M8 配方](../visual-specs/image-recipe.md)，由 getImageRecipe 返回实际参数。
 - 图片与文字叠加侧必须有遮罩渐变（`--au-color-overlay`），保证对比度。
 - `frame="hairline"` 使用 hairline 结构线；不使用金属厚边框。
 - 图注使用 caption/secondary，左对齐。

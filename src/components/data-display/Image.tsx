@@ -46,10 +46,8 @@ export const ImageSurface = forwardRef<HTMLImageElement, ImageProps>(function Im
               onError?.(event);
             }}
           />
-          {custom ? (
+          {treatment !== 'none' && (
             <RecipeCanvas image={node} fit={fit} recipe={treatment} onError={onTreatmentError} />
-          ) : (
-            treatment !== 'none' && <span className="au-image__grain" aria-hidden />
           )}
         </>
       )}

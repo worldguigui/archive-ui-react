@@ -1,3 +1,4 @@
+import { Image as ArchiveImage } from 'archive-ui-react';
 import './visual-spec.css';
 
 type StatusKey = 'success' | 'warning' | 'danger' | 'info';
@@ -146,23 +147,22 @@ function ImageTreatment() {
             <span>{image.alt}</span>
           </div>
           {(['original', 'archival', 'film'] as const).map((treatment) => (
-            <figure
-              className={`pg-vs-image pg-vs-image--${treatment}`}
+            <ArchiveImage
+              className="pg-vs-image"
               key={treatment}
               role="listitem"
-            >
-              <div className="pg-vs-image__media">
-                <img src={image.src} alt={`${image.alt} · ${treatment}`} />
-                <span className="pg-vs-image__grain" aria-hidden="true" />
-                <span className="pg-vs-image__vignette" aria-hidden="true" />
-                <span className="pg-vs-image__glow" aria-hidden="true" />
-              </div>
-              <figcaption>
-                {treatment === 'original' && 'Original'}
-                {treatment === 'archival' && 'Archival · 轻微褪色 / 极轻颗粒 / 无暗角'}
-                {treatment === 'film' && 'Film · 细微色偏 / 轻颗粒 / 轻暗角'}
-              </figcaption>
-            </figure>
+              src={image.src}
+              alt={image.alt + ' · ' + treatment}
+              ratio="720/520"
+              treatment={treatment === 'original' ? 'none' : treatment}
+              caption={
+                <>
+                  {treatment === 'original' && 'Original'}
+                  {treatment === 'archival' && 'Archival · 轻微褪色 / 极轻颗粒 / 无暗角'}
+                  {treatment === 'film' && 'Film · 细微色偏 / 轻颗粒 / 轻暗角'}
+                </>
+              }
+            />
           ))}
         </div>
       ))}

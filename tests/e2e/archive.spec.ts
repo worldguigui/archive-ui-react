@@ -10,16 +10,21 @@ test('合订本内容跟随参考画稿，画框与成像独立', async ({ page 
   await expect
     .poll(() => image.evaluate((img) => (img as HTMLImageElement).naturalWidth))
     .toBeGreaterThan(0);
-  const filter = () => image.evaluate((img) => getComputedStyle(img).filter);
-  const original = await filter();
-  expect(original).toContain('saturate');
+  async function checkTreatment() {
+    await expect(image).toHaveCSS('filter', 'none');
+    await expect(
+      cover.locator('[data-treatment="archival"][data-graded="true"] canvas'),
+    ).toBeVisible();
+    await expect(image).toHaveCSS('opacity', '0');
+  }
+  await checkTreatment();
   await archive.getByRole('button', { name: '封面胶片框' }).click();
   await expect(cover.locator('.au-film-frame')).toBeVisible();
-  expect(await filter()).toBe(original);
+  await checkTreatment();
   await page.getByRole('button', { name: '盐湖来风' }).click();
   await expect(cover.getByRole('heading')).toHaveText('风的刻度');
   await expect(archive.getByRole('region', { name: '盐湖测绘日志' })).toBeVisible();
-  expect(await filter()).toBe(original);
+  await checkTreatment();
   await archive.getByRole('button', { name: '收藏副本' }).click();
   await expect(archive.getByRole('article')).toHaveAttribute('data-selected', 'true');
   await page.getByRole('button', { name: '收起插画' }).click();

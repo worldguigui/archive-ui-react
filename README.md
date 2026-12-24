@@ -55,7 +55,7 @@ pnpm dev
 使用当前 dev 版本时，在组件库目录执行 `pnpm pack:verify`，然后在另一个 React 项目根目录执行以下命令。路径按组件库所在位置调整。
 
 ```powershell
-pnpm add "D:/CodePackage/archive-ui-react/dist/archive-ui-react-1.0.5.tgz"
+pnpm add "D:/CodePackage/archive-ui-react/dist/archive-ui-react-1.0.6.tgz"
 ```
 
 使用已发布版本时，先安装 React、React DOM（均为 >=18.2.0 且 <20.0.0）与组件包。要试用当前源码构建的版本，请看[本地打包验证](docs/development.md)。
@@ -161,6 +161,11 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.6 2026-12-24 图片预设与调色配方
+
+- 档案和胶片预设与自定义参数共用调色算法，省略处理属性时保留原图。
+- 调色台可以读取内置配方并按需修改。
 
 ### v1.0.5 2026-12-24 背景图容器与回顶按钮
 

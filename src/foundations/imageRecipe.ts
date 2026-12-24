@@ -32,7 +32,58 @@ export interface ImageRecipe {
   source?: { whiteBalanceRGB?: RGB; exposureEV?: number };
   layers: readonly ImageLayerSettings[];
 }
-export type ImageTreatment = 'none' | 'archival' | 'film' | ImageRecipe;
+export type ImagePreset = 'archival' | 'film';
+export type ImageTreatment = 'none' | ImagePreset | ImageRecipe;
+
+// 每次生成独立配方，调用方可追加单张修正而不影响其他图片。
+export function getImageRecipe(preset: ImagePreset): ImageRecipe {
+  switch (preset) {
+    case 'archival':
+      return {
+        version: 1,
+        base: 'neutral@1',
+        layers: [
+          {
+            saturation: 0.86,
+            curve: [
+              [0, 0.002],
+              [0.18, 0.19],
+              [0.7, 0.69],
+              [1, 0.97],
+            ],
+            highlights: { color: '#e9d9bd', amount: 0.025 },
+          },
+          { grain: { texture: 'fine@1', amount: 0.002, seed: 17 } },
+        ],
+      };
+    case 'film':
+      return {
+        version: 1,
+        base: 'neutral@1',
+        layers: [
+          {
+            exposureEV: -0.08,
+            saturation: 0.96,
+            curve: [
+              [0, 0.003],
+              [0.08, 0.066],
+              [0.45, 0.47],
+              [0.8, 0.83],
+              [1, 0.98],
+            ],
+            shadows: { color: '#243747', amount: 0.055 },
+            highlights: { color: '#ffd397', amount: 0.075 },
+          },
+          {
+            grain: { texture: 'fine@1', amount: 0.006, seed: 31 },
+            vignette: { radius: 0.32, softness: 0.39, amount: 0.2 },
+          },
+        ],
+      };
+    default:
+      throw new TypeError('未知图片预设');
+  }
+}
 const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 function check(ok: unknown, key: string): asserts ok {
   if (!ok) throw new TypeError('ImageRecipe 参数无效 · ' + key);
@@ -54,7 +105,8 @@ function tone(base: Tone, patch: Partial<Tone> = {}) {
   check(typeof t.color === 'string' && /^#[0-9a-f]{6}$/i.test(t.color) && valid(t.amount), 'tone');
   return t;
 }
-export function resolveImageRecipe(recipe: ImageRecipe) {
+export function resolveImageRecipe(input: ImageRecipe | ImagePreset) {
+  const recipe = typeof input === 'string' ? getImageRecipe(input) : input;
   fields(recipe, 'version base source layers');
   check(recipe.version === 1 && recipe.base === 'neutral@1', 'version / base');
   check(Array.isArray(recipe.layers) && recipe.layers.length <= 64, 'layers');
@@ -236,7 +288,7 @@ export function applyImageRecipe(
   pixels: Uint8ClampedArray,
   width: number,
   height: number,
-  recipe: ImageRecipe,
+  recipe: ImageRecipe | ImagePreset,
 ) {
   check(
     Number.isSafeInteger(width) &&
