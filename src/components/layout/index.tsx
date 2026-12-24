@@ -232,3 +232,5 @@ export const Splitter = forwardRef<HTMLDivElement, SplitterProps>(function Split
     </div>
   );
 });
+
+export * from './Frame';

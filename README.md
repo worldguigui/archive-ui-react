@@ -19,12 +19,13 @@ pnpm dev
 
 ## 已实现的组件
 
-[统一图录](http://localhost:5173/#components)有 90 个公开条目。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
+[统一图录](http://localhost:5173/#components)有 98 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互和应用布局。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
 
 | 类别 | 组件 |
 | --- | --- |
 | [复合表单](http://localhost:5173/#components/input-group) | DateRangePicker、DateTimePicker、TreeSelect、Transfer、Rate、InputGroup |
 | [数据与交互](http://localhost:5173/#components/image-preview) | VirtualList、VirtualTable、InfiniteScroll、ImagePreview、Watermark、Tour、Mentions |
+| [应用布局](http://localhost:5173/#components/layout) | Layout、Header、Aside、Main、Footer、PageHeader、Affix、Resizable |
 | 文字与结构 | Typography、Divider |
 | 操作 | Button、IconButton |
 | 标记与身份 | Badge、Tag、Avatar |
@@ -152,6 +153,11 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.3 2026-12-24 应用布局与阅读页面
+
+- 增加了页面布局、页头、侧栏、主内容、页脚和带返回操作的标题区。
+- 支持在滚动时固定内容、拖动或用键盘调整阅读区域。
 
 ### v1.0.2 2026-12-24 数据浏览与图像校阅
 

@@ -27,3 +27,15 @@
 - InfiniteScroll 传 height、hasMore 和异步 loadMore。距底部 threshold 像素时请求下一批，失败可手动重试。
 - ImagePreview 传 images、open 和 onOpenChange，支持方向键换图、旋转、缩放。Watermark 用 text、angle、spacing 调整重复文字，仅作视觉标记。
 - Tour 的 steps 每项传 title、description 和返回目标元素的 target 函数，open 和 onOpenChange 控制显示。Mentions 传 options 字符串列表，输入 @ 后用方向键选择、回车插入，prefixText 可改触发字符。
+
+## M7 · [阅读布局](http://localhost:5173/#components/layout)
+
+[完整示例](../../playground/src/pages/FrameDemo.tsx) · [布局类型与实现](../../src/components/layout/Frame.tsx)
+
+页头和页脚用小号文字标出边界。侧栏只强调当前篇目的序号。标题、画稿与正文共用一条起始线。缩窄时先收拢导航，让正文继续占据主要空间。
+
+- Layout 默认纵向，direction="horizontal" 适合并排放置 Aside 和 Main。空间不足时自动换行，可传 responsive={false} 保持横排。
+- Header、Aside、Main、Footer 使用语义标签。Aside 的 width 设置宽度，collapsed 时可用 collapsedContent 显示精简内容。嵌入已有主区域时用 Main as="article" 或 as="section"。
+- PageHeader 用 title、description、actions 组合标题区，level 表示标题层级。传入 onBack 显示返回操作，backLabel 提供可读名称。
+- Affix 依附最近可滚动祖先，edge 可选 top 或 bottom，offset 以像素计。底部吸附需要先把内容放在容器下方。
+- Resizable 按 axis 调整 width 或 height。size、defaultSize、min、max、step 均以像素计。用 onSizeChange 接收变化。拖动手柄或聚焦后按方向键调节，Home 和 End 到达边界。

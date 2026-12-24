@@ -1,3 +1,4 @@
+import { frame, FrameDemo } from './FrameDemo';
 import { reading, ReadingDemo } from './ReadingDemo';
 import { submission, SubmissionDemo } from './SubmissionDemo';
 import { StudioDemo, links, layouts, controls, views } from './StudioDemo';
@@ -38,6 +39,7 @@ const specimens = [
 ];
 
 const groups = [
+  { label: '页面结构', title: 'M7 / 应用布局', entries: links(frame) },
   { label: '校阅工具', title: 'M6 / 数据与交互', entries: links(reading) },
   { label: '征稿设置', title: 'M5 / 复合表单', entries: links(submission) },
   { label: '布局索引', title: '布局', entries: links(layouts) },
@@ -135,6 +137,9 @@ export function ComponentsPage({
       </div>
       <div className="pg-specimens__row pg-jump">
         <a href="#components/container">内容工作台</a>
+        <a href="#components/input-group">征稿设置</a>
+        <a href="#components/image-preview">样张校阅</a>
+        <a href="#components/layout">阅读布局</a>
         <a href="#components/archive-header">档案合订本</a>
         <a href="#components/table">录音目录</a>
         <a href="#components/card">图像样张</a>
@@ -167,6 +172,7 @@ export function ComponentsPage({
           <StudioDemo />
           <SubmissionDemo />
           <ReadingDemo study={study} art={showArt} active={active} />
+          <FrameDemo key={study} study={study} art={showArt} />
           <OverlayDemo />
           <CollectionDemo study={study} art={showArt} />
           <FormDemo />

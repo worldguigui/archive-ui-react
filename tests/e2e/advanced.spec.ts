@@ -68,3 +68,42 @@ test('样张预览、提及与引导都可用键盘退出', async ({ page }) => 
   await page.keyboard.press('Escape');
   await expect(notes).not.toHaveClass(/au-tour__target/);
 });
+
+test('应用布局在明暗主题与窄屏下保留阅读顺序和局部吸顶', async ({ page }) => {
+  await page.goto('/#components/layout');
+  const frame = page.locator('.pg-frame');
+  const aside = frame.getByLabel('篇目', { exact: true });
+  const handle = frame.getByRole('separator');
+  await frame.getByText('收起篇目').click();
+  await expect(aside).toBeHidden();
+  await frame.getByText('展开篇目').click();
+  await expect(aside).toBeVisible();
+  await frame.getByRole('link', { name: /盐湖来风/ }).click();
+  await expect(frame.getByRole('heading')).toHaveText('风的刻度');
+  await frame.getByText('回到首篇').click();
+  await handle.press('Home');
+  await expect(handle).toHaveAttribute('aria-valuenow', '180');
+  await handle.press('ArrowDown');
+  await expect(handle).toHaveAttribute('aria-valuenow', '190');
+  const box = await handle.boundingBox();
+  await page.mouse.move(box!.x + 10, box!.y + 5);
+  await page.mouse.down();
+  await page.mouse.move(box!.x + 10, box!.y + 45);
+  await page.mouse.up();
+  await expect(handle).toHaveAttribute('aria-valuenow', '230');
+  for (const width of [1240, 320]) {
+    await page.setViewportSize({ width, height: 850 });
+    if (width === 320) await page.getByRole('button', { name: /切换到亮色/ }).click();
+    const content = frame.locator('.au-resizable__content');
+    await content.evaluate((e) => (e.scrollTop = 80));
+    expect(await content.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
+    expect(
+      await content.evaluate((e) =>
+        Math.abs(e.getBoundingClientRect().top - e.firstElementChild!.getBoundingClientRect().top),
+      ),
+    ).toBeLessThan(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expect(frame.locator('.au-page-header__title')).toHaveCSS('font-weight', '400');
+    await expect(frame.locator('.au-aside')).toHaveCSS('box-shadow', 'none');
+  }
+});

@@ -87,3 +87,33 @@ it('搜索树保留命中的父节点', () => {
   expect(screen.getAllByRole('treeitem')).toHaveLength(2);
   expect(screen.queryByText('晴')).toBeNull();
 });
+
+it('布局保持语义与可控尺寸', () => {
+  const onSizeChange = vi.fn(),
+    onBack = vi.fn();
+  render(
+    <AU.Layout>
+      <AU.Header>抬头</AU.Header>
+      <AU.Aside collapsed collapsedContent="简目">
+        章节
+      </AU.Aside>
+      <AU.Main>
+        <AU.PageHeader title="手记" onBack={onBack} />
+        <AU.Resizable size={210} max={215} onSizeChange={onSizeChange}>
+          <AU.Affix edge="bottom" offset={8}>
+            提示
+          </AU.Affix>
+        </AU.Resizable>
+      </AU.Main>
+      <AU.Footer>页脚</AU.Footer>
+    </AU.Layout>,
+  );
+  expect(screen.getByRole('main')).toContainElement(screen.getByRole('heading'));
+  expect(screen.getByRole('complementary')).toHaveTextContent('简目');
+  expect(screen.getByText('提示')).toHaveStyle({ bottom: '8px' });
+  fireEvent.click(screen.getByRole('button', { name: '返回' }));
+  expect(onBack).toHaveBeenCalledOnce();
+  fireEvent.keyDown(screen.getByRole('separator'), { key: 'ArrowRight' });
+  expect(onSizeChange).toHaveBeenCalledWith(215);
+  expect(screen.getByRole('separator')).toHaveAttribute('aria-valuenow', '210');
+});
