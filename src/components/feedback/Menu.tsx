@@ -1,3 +1,4 @@
+import { ScopedPortal } from '../../foundations/FontScope';
 import {
   forwardRef,
   cloneElement,
@@ -20,7 +21,6 @@ import {
   flip,
   shift,
   size,
-  FloatingPortal,
   FloatingFocusManager,
   FloatingNode,
   useMergeRefs,
@@ -295,7 +295,7 @@ const Popup = forwardRef<HTMLDivElement, Props>(function Popup(
         },
       })}
       {show && (
-        <FloatingPortal root={portalContainer ?? undefined}>
+        <ScopedPortal root={portalContainer ?? undefined}>
           <FloatingFocusManager context={context} modal={false} initialFocus={0} closeOnFocusOut>
             <Commands
               {...getFloatingProps()}
@@ -324,7 +324,7 @@ const Popup = forwardRef<HTMLDivElement, Props>(function Popup(
               }}
             />
           </FloatingFocusManager>
-        </FloatingPortal>
+        </ScopedPortal>
       )}
     </FloatingNode>
   );

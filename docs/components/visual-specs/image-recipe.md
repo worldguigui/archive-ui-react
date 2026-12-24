@@ -1,8 +1,8 @@
-# 图片嵌入预案 · 可复现的调色配方
+# 图片嵌入 · 可复现的调色配方
 
-[Image 草案](../data-display/image.md) · [已有视觉原型](image-treatment.md) · [美术方法](../../art-direction.md) · [组件与画稿](../../decisions/008-插画与组件的明暗关系.md)
+[Image 手册](../data-display/image.md) · [已有视觉原型](image-treatment.md) · [美术方法](../../art-direction.md) · [组件与画稿](../../decisions/008-插画与组件的明暗关系.md)
 
-> Image 已提供原图、档案和胶片三种显示方式。以下为可序列化调色配方的设计提案，目前不接受配方对象。
+> M8 已实现。[打开调色台](http://localhost:5173/#components/font-scope) · [参数与像素算法](../../../src/foundations/imageRecipe.ts) · [浏览器显示](../../../src/components/data-display/RecipeCanvas.tsx)
 
 ## 想解决的问题
 
@@ -13,13 +13,13 @@
 - **单张修正**记录例外。例如让一张已有纸纹的图跳过颗粒，保留其他处理。
 - **排版**单独记录裁切、焦点、边框、文字遮罩。切换 UI 明暗主题只影响外框与可读性，原图色温保持稳定。
 
-## 外部调用设想
+## 外部调用
 
-保留现有草案的 `treatment="none" | "archival" | "film"` 写法。建议允许同一属性接收结构化配方，避免同时传两组相互矛盾的参数。`none` 和省略属性都表示直接显示原图。`archival` 与 `film` 是命名预设，详细差异见[视觉规范](image-treatment.md)。
+保留现有的 `treatment="none" | "archival" | "film"` 写法。同一属性也可接收结构化配方，避免同时传两组相互矛盾的参数。`none` 和省略属性都表示直接显示原图。`archival` 与 `film` 是命名预设，详细差异见[视觉规范](image-treatment.md)。
 
 ```tsx
-// 仅用于讨论。以下变量来自应用的素材记录与版本化风格库。
-const coastalNight = {
+import { Image, type ImageRecipe } from 'archive-ui-react'
+const coastalNight: ImageRecipe = {
   version: 1,
   base: 'neutral@1',
   layers: [
@@ -30,14 +30,18 @@ const coastalNight = {
   ]
 }
 
-const portrait = {
+const portrait: ImageRecipe = {
   ...coastalNight,
   source: { whiteBalanceRGB: [0.94, 1, 1.08], exposureEV: 0.1 },
   layers: [...coastalNight.layers, { saturation: 1.05, grain: { amount: 0 } }]
 }
 
-<Image src={photo} alt="值班员按着耳机" treatment={portrait} />
-<Image src={seascape} alt="海面上的灯" treatment={coastalNight} />
+export function Pair({ photo, seascape }: { photo: string, seascape: string }) {
+  return <>
+    <Image src={photo} alt="值班员按着耳机" treatment={portrait} />
+    <Image src={seascape} alt="海面上的灯" treatment={coastalNight} />
+  </>
+}
 ```
 
 这里的参数是说明合并规则的示例，尚未经过图像标定。中性基底 `neutral@1` 允许继续叠加，区别于明确关闭所有处理的 `none`。外部传入可序列化数据，不接受任意 CSS、运行时代码或无限制的滤镜串。
@@ -51,6 +55,7 @@ const portrait = {
 | `source.whiteBalanceRGB` | 线性 RGB 正增益，默认 [1,1,1] | 每张原图一组。取样点、色温与色调可以作为编辑输入，保存时固化为相对目标白点的增益 |
 | `exposureEV` | 0，建议合计 −3 至 +3 档 | 相加，线性光强乘以 2 的相应次方 |
 | `saturation` | 1，建议合计 0 至 2 | 相乘，0 为灰度。要恢复前态需移除该层 |
+| `sharpness` | 0 至 1，默认 0 | 后层覆盖。用上下左右相邻像素估计明度差，透明邻居按透明度降低权重 |
 | `curve` | 单调的明度输入输出点，默认恒等 | 后层整条替换，避免曲线重复压暗。固定插值方式 |
 | `shadows`、`highlights` | 颜色与强度，默认强度 0 | 按字段覆盖，用明度生成平滑权重。禁止按画面上、下位置猜亮暗 |
 | `vignette` | 中心、半径、柔度、强度，默认强度 0 | 按字段覆盖，中心相对裁切后画幅，坐标归一化 |
@@ -58,15 +63,25 @@ const portrait = {
 
 省略字段表示继承，明确的 0 必须生效。曝光和饱和度在合并结束后才限幅。拒绝非有限数、未知版本和无效参数，回退原图并给出可诊断信息。示例中的人像最终曝光共 −0.1 档，彩度倍率为 0.861，颗粒关闭。海景保留原配方，不受人像修正影响。
 
-## 固定管线与复现边界
+## 浏览器与离线处理
+
+在调色台拖动原图占比滑杆，左边是原图，右边是配方效果。白平衡按画稿分别保存。其他滑杆调节共享风格。保存配方会下载当前素材的 JSON，再次使用时粘贴到「导入与编辑配方」。若要跨素材共用风格，请替换或移除 source。按「恢复示例」重置三幅画稿。
+
+- resolveImageRecipe(recipe) 校验参数并返回完整设置。版本 1 最多 64 层，调色台预留最后一层给滑杆。RGB 增益大于 0 且不超过 32。曲线含 2 至 64 个点，横坐标严格递增、覆盖 0 到 1，纵坐标不下降，分段线性插值。颗粒种子取无符号 32 位整数，比例范围 0.25 至 64。
+- applyImageRecipe(pixels, width, height, recipe) 接收非预乘 sRGB RGBA8 的 Uint8ClampedArray，返回新数组。使用线性 RGB 与亮度系数 0.2126、0.7152、0.0722，输出按最近整数舍入，保留透明度。原始文件的解码、缩放、颜色配置与编码由调用方负责。
+- Image 和 Cover 按浏览器的显示尺寸与 fit 居中取景，先采样到 sRGB，再从未调色的像素计算。实时预览上限为 2,097,152 像素，单边最多 4096 像素。适用于静态图片。图注和封面文字始终独立。旧的字符串预设仍使用 CSS。
+- 浏览器读取远程图片需要同源或正确的 CORS 授权。可传 crossOrigin="anonymous" 配合素材服务器。无法读取像素或参数不合法时保留原图，通过 onTreatmentError 接收诊断；图片本身加载失败走 onError 和 fallback。服务端渲染先输出原图。
+- 预览受浏览器解码、采样与设备像素比影响。要求逐像素一致时，在固定尺寸的同一份像素数组上使用 applyImageRecipe 并固定编码器。以下是素材服务可采用的生产流程。
+
+## 离线生产与复现边界
 
 1. 固定源文件及版本、方向、输入色彩配置和透明通道。解码并转换到约定的线性 sRGB 工作空间。单独保存透明度，避免透明边缘染色。
 2. 校正白平衡与曝光，再应用曲线、彩度、分区色调。以亮度区分阴影与高光，最后处理超出色域的值。保留高光渐变与黑位层次。
 3. 按指定尺寸、裁切和采样算法得到画幅，再做镜头暗角与颗粒，输出约定色彩配置的文件。字幕、边框和操作层不经过这条管线。
 4. 保存**原图标识及内容版本、完整展开参数、算法版本、纹理版本与种子、工作及输出色彩空间、裁切与像素尺寸、编码配置**。以这些输入共同标识缓存。响应式图片记录每个尺寸的结果。已经调色的派生文件不得再次应用同一配方。
-5. 同一实现、同一输入优先复用已生成的派生图。若要逐像素复现，固定解码、曲线插值、舍入、噪声采样及编码实现，并保存基准文件。不同浏览器、屏幕与色彩管理路径只做容差比较。正式实现前必须冻结这些细节和测试样本。
+5. 同一实现、同一输入优先复用已生成的派生图。若要逐像素复现，固定解码、曲线插值、舍入、噪声采样及编码实现，并保存基准文件。不同浏览器、屏幕与色彩管理路径只做容差比较。发布新的算法版本前需冻结这些细节和测试样本。
 
-优先评估构建期或素材服务生成派生图，由 Image 负责选择与呈现。客户端实时预览只在需要的环节评估，不能用 CSS 色相旋转冒充白平衡校正。无可用派生图时原图仍可显示。保持原有懒加载、替代文本和错误回退。Image 与 ArchiveCover 拟复用同一内部机制，ImageLayer 继续内部化。当前不引入服务或依赖。
+应用也可以在构建期或素材服务提前生成派生图，再用原图模式显示。当前组件库不依赖外部素材服务。
 
 ## 怎样验收
 

@@ -7,12 +7,12 @@
  * 真正需要高效阅读与操作的内容（表单、按钮、密集数据）用 UI 无衬线。
  */
 :root {
-  --au-font-family-display:
+  --au-font-default-display:
     'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif;
-  --au-font-family-editorial: Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif;
-  --au-font-family-ui:
+  --au-font-default-editorial: Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif;
+  --au-font-default-ui:
     system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --au-font-family-numeric: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  --au-font-default-numeric: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
 
   --au-font-size-display: 3rem;
   --au-font-size-heading: 1.75rem;
@@ -31,4 +31,30 @@
   --au-line-height-tight: 1.35;
   --au-line-height-normal: 1.6;
   --au-line-height-editorial: 1.85;
+}
+
+:root,
+[data-au-font='1'] {
+  --au-font-family-display: var(--au-font-default-display);
+  --au-font-family-editorial: var(--au-font-default-editorial);
+  --au-font-family-ui: var(--au-font-default-ui);
+  --au-font-family-numeric: var(--au-font-default-numeric);
+}
+[data-au-font='2'] {
+  --au-font-family-display: 'Baskerville', 'Times New Roman', 'STKaiti', 'KaiTi', serif;
+  --au-font-family-editorial: 'Palatino Linotype', 'STKaiti', 'KaiTi', serif;
+  --au-font-family-ui: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --au-font-family-numeric: 'Consolas', monospace;
+}
+[data-au-font='3'] {
+  --au-font-family-display: Georgia, 'FangSong', 'STFangsong', serif;
+  --au-font-family-editorial: 'Times New Roman', 'FangSong', 'STFangsong', serif;
+  --au-font-family-ui: Arial, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+  --au-font-family-numeric: 'Courier New', monospace;
+}
+[data-au-font='4'] {
+  --au-font-family-display: 'Gill Sans', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --au-font-family-editorial: 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --au-font-family-ui: 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --au-font-family-numeric: 'Cascadia Mono', 'Consolas', monospace;
 }

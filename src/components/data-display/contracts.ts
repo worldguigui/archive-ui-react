@@ -60,7 +60,8 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 's
   alt: string;
   ratio?: number | string;
   fit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
-  treatment?: 'none' | 'archival' | 'film';
+  treatment?: import('../../foundations/imageRecipe').ImageTreatment;
+  onTreatmentError?: (error: Error) => void;
   frame?: 'none' | 'hairline';
   caption?: ReactNode;
   fallback?: ReactNode;

@@ -1,3 +1,4 @@
+import { ScopedPortal } from '../../foundations/FontScope';
 import {
   cloneElement,
   Fragment,
@@ -18,7 +19,6 @@ import {
   FloatingFocusManager,
   FloatingNode,
   FloatingOverlay,
-  FloatingPortal,
   useClick,
   useDismiss,
   useFloating,
@@ -135,7 +135,7 @@ const PopoverLayer = forwardRef<HTMLDivElement, PopoverProps>(function PopoverLa
         'aria-haspopup': modal ? 'dialog' : undefined,
       })}
       {present && (
-        <FloatingPortal root={portalContainer ?? undefined}>
+        <ScopedPortal root={portalContainer ?? undefined}>
           {modal && (
             <FloatingOverlay
               lockScroll
@@ -178,7 +178,7 @@ const PopoverLayer = forwardRef<HTMLDivElement, PopoverProps>(function PopoverLa
               )}
             </div>
           </FloatingFocusManager>
-        </FloatingPortal>
+        </ScopedPortal>
       )}
     </FloatingNode>
   );

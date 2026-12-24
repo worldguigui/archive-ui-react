@@ -39,3 +39,43 @@
 - PageHeader 用 title、description、actions 组合标题区，level 表示标题层级。传入 onBack 显示返回操作，backLabel 提供可读名称。
 - Affix 依附最近可滚动祖先，edge 可选 top 或 bottom，offset 以像素计。底部吸附需要先把内容放在容器下方。
 - Resizable 按 axis 调整 width 或 height。size、defaultSize、min、max、step 均以像素计。用 onSizeChange 接收变化。拖动手柄或聚焦后按方向键调节，Home 和 End 到达边界。
+
+## M8 · [字体与调色](http://localhost:5173/#components/font-scope)
+
+[交互示例](../../playground/src/pages/ArtDemo.tsx) · [字体作用域](../../src/foundations/FontScope.tsx) · [图片配方](visual-specs/image-recipe.md)
+
+先选预设，再看正文、标题、数值和控件的关系。勾选「整页试用」会同时改变图录中的其他组件。明暗主题各自记住当前页面会话中的选择。点击「查看排版」可验证弹窗。打开「减少动效」可查看静态状态。
+
+### 应用接入
+
+```tsx
+import { FontScope, Button, type FontConfig } from 'archive-ui-react'
+import 'archive-ui-react/style.css'
+
+const config: FontConfig = {
+  environment: 'production',
+  byEnvironment: { development: 1, production: 2 }
+}
+
+export function App() {
+  return (
+    <FontScope {...config}>
+      <Button>继续</Button>
+      <FontScope preset={3} motion="reduced">局部正文</FontScope>
+    </FontScope>
+  )
+}
+```
+
+后端可返回相同结构的 JSON，应用先校验再传入。也可以按当前主题从配置中取出对应的 byEnvironment。preset 优先于环境映射。未指定配置时继承外层，最外层及无效编号回到预设 1。resolveFontPreset(config) 可单独解析配置。库不会自行读取环境、发请求或切换主题。
+
+| 编号 | 标题与正文优先字体 | 操作与数字 |
+| --- | --- | --- |
+| 预设 1 | Palatino、Georgia、宋体 | 系统 UI、等宽数字 |
+| 预设 2 | Baskerville、Palatino、楷体 | Segoe UI、Consolas |
+| 预设 3 | Georgia、Times New Roman、仿宋 | Arial、Courier New |
+| 预设 4 | Gill Sans、Trebuchet MS、微软雅黑 | Trebuchet MS、Cascadia Mono |
+
+字体栈使用设备已安装的字体，缺字或未安装时逐级回退，不从网络下载。组件通过 display、editorial、ui、numeric 四个角色取字。库内 Portal 继承声明处的预设和动效偏好。Toast 以 ToastProvider 的位置为准。
+
+控件在 120 毫秒内回应悬停和选中，开关与弹层采用 180 毫秒的过渡。系统减少动态效果或外层 motion="reduced" 优先，关闭过渡、循环动画和轮播自动推进，手动操作保留。

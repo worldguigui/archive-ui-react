@@ -1,3 +1,4 @@
+import { ScopedPortal } from '../../foundations/FontScope';
 import {
   forwardRef,
   useId,
@@ -17,7 +18,6 @@ import {
   useDismiss,
   useInteractions,
   useMergeRefs,
-  FloatingPortal,
   FloatingFocusManager,
 } from '@floating-ui/react';
 import { cn } from '../../foundations/utilities/cn';
@@ -188,7 +188,7 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
       )}
       {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
       {show && (
-        <FloatingPortal root={portalContainer ?? undefined}>
+        <ScopedPortal root={portalContainer ?? undefined}>
           {list ? (
             content
           ) : (
@@ -196,7 +196,7 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
               {content}
             </FloatingFocusManager>
           )}
-        </FloatingPortal>
+        </ScopedPortal>
       )}
     </div>
   );

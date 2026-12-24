@@ -1,3 +1,4 @@
+import { PortalScope } from '../FontScope';
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -8,7 +9,7 @@ export function OverlayPortal({
   container: HTMLElement | null;
   children: ReactNode;
 }) {
-  return container ? createPortal(children, container) : null;
+  return container ? createPortal(<PortalScope>{children}</PortalScope>, container) : null;
 }
 
 // 退出动画由 CSS 决定。无动画或开启减少动态效果时，直接卸载。

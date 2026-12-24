@@ -59,6 +59,7 @@
   flex: none;
 }
 .au-dialog__title {
+  font-family: var(--au-font-family-display);
   font-size: var(--au-font-size-title);
   font-weight: var(--au-font-weight-medium);
   line-height: var(--au-line-height-tight);

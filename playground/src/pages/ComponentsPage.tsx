@@ -1,3 +1,4 @@
+import { ArtDemo } from './ArtDemo';
 import { frame, FrameDemo } from './FrameDemo';
 import { reading, ReadingDemo } from './ReadingDemo';
 import { submission, SubmissionDemo } from './SubmissionDemo';
@@ -8,6 +9,8 @@ import { OverlayDemo, overlayExamples } from './OverlayDemo';
 import { useState } from 'react';
 import {
   Avatar,
+  FontScope,
+  type FontPreset,
   Badge,
   Button,
   Divider,
@@ -39,6 +42,7 @@ const specimens = [
 ];
 
 const groups = [
+  { label: '字体与成像', title: 'M8 / 美术系统', entries: links(['FontScope']) },
   { label: '页面结构', title: 'M7 / 应用布局', entries: links(frame) },
   { label: '校阅工具', title: 'M6 / 数据与交互', entries: links(reading) },
   { label: '征稿设置', title: 'M5 / 复合表单', entries: links(submission) },
@@ -82,11 +86,16 @@ export function ComponentsPage({
   study: Study;
   onStudyChange: (value: Study) => void;
 }) {
+  const [globalFont, applyFont] = useState(false);
+  const [fonts, selectFonts] = useState<Partial<Record<'light' | 'dark', FontPreset>>>({});
+  const [reduced, reduce] = useState(false);
   const [showArt, setShowArt] = useState(true);
   const scene = studies[study];
   const [saved, setSaved] = useState(false);
   const [tag, setTag] = useState(true);
   const [light, setLight] = useState(document.documentElement.dataset.theme === 'light');
+  const theme = light ? 'light' : 'dark';
+  const preset = fonts[theme] ?? (import.meta.env.PROD ? 2 : 1);
   const [page, setPage] = useState(1);
   function choose(next: Study) {
     onStudyChange(next);
@@ -97,7 +106,12 @@ export function ComponentsPage({
     setLight(!light);
   }
   return (
-    <div className="pg-page pg-specimens" data-study={study}>
+    <FontScope
+      preset={globalFont ? preset : 1}
+      motion={globalFont && reduced ? 'reduced' : 'system'}
+      className="pg-page pg-specimens"
+      data-study={study}
+    >
       <header className="pg-specimens__header">
         <div className="pg-specimens__heading">
           <Typography variant="label" tone="secondary">
@@ -136,6 +150,7 @@ export function ComponentsPage({
         </div>
       </div>
       <div className="pg-specimens__row pg-jump">
+        <a href="#components/font-scope">字体与调色</a>
         <a href="#components/container">内容工作台</a>
         <a href="#components/input-group">征稿设置</a>
         <a href="#components/image-preview">样张校阅</a>
@@ -173,6 +188,16 @@ export function ComponentsPage({
           <SubmissionDemo />
           <ReadingDemo study={study} art={showArt} active={active} />
           <FrameDemo key={study} study={study} art={showArt} />
+          <ArtDemo
+            study={study}
+            art={showArt}
+            preset={preset}
+            choose={(v) => selectFonts({ ...fonts, [theme]: v })}
+            globalFont={globalFont}
+            applyFont={applyFont}
+            reduced={reduced}
+            reduce={reduce}
+          />
           <OverlayDemo />
           <CollectionDemo study={study} art={showArt} />
           <FormDemo />
@@ -412,6 +437,6 @@ export function ComponentsPage({
           </div>
         </div>
       </div>
-    </div>
+    </FontScope>
   );
 }

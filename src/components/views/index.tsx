@@ -1,3 +1,4 @@
+import { ScopedPortal, useReducedMotion } from '../../foundations/FontScope';
 import {
   forwardRef,
   useEffect,
@@ -12,7 +13,6 @@ import {
   type SVGProps,
   type ButtonHTMLAttributes,
 } from 'react';
-import { FloatingPortal } from '@floating-ui/react';
 import {
   Dialog,
   Popover,
@@ -181,6 +181,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
   },
   ref,
 ) {
+  const reduced = useReducedMotion();
   const slides = Children.toArray(children),
     count = slides.length;
   const [value, set] = useValue(index, defaultIndex, onIndexChange);
@@ -195,10 +196,11 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
     if (count > 1) set(loop ? (n + count) % count : Math.min(count - 1, Math.max(0, n)));
   }
   useEffect(() => {
-    if (interval <= 0 || hover || stopped || count < 2 || (!loop && at === count - 1)) return;
+    if (reduced || interval <= 0 || hover || stopped || count < 2 || (!loop && at === count - 1))
+      return;
     const timer = setTimeout(() => advance.current((at + 1) % count), interval);
     return () => clearTimeout(timer);
-  }, [interval, hover, stopped, count, loop, at]);
+  }, [interval, hover, stopped, count, loop, at, reduced]);
   return (
     <div
       role="region"
@@ -215,11 +217,11 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
         rest.onMouseLeave?.(e);
       }}
       onFocus={(e) => {
-        if (interval > 0 && !e.currentTarget.contains(e.relatedTarget)) stop(true);
+        if (interval > 0 && !reduced && !e.currentTarget.contains(e.relatedTarget)) stop(true);
         rest.onFocus?.(e);
       }}
     >
-      <div aria-live={stopped || !interval ? 'polite' : 'off'}>{slides[at]}</div>
+      <div aria-live={stopped || reduced || !interval ? 'polite' : 'off'}>{slides[at]}</div>
       {count > 1 && (
         <div className="au-carousel__controls">
           <Button
@@ -241,7 +243,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(function Carou
           >
             ›
           </Button>
-          {interval > 0 && (
+          {interval > 0 && !reduced && (
             <Button variant="ghost" onClick={() => stop(!stopped)}>
               {stopped ? '播放' : '暂停'}
             </Button>
@@ -340,7 +342,7 @@ export function Notification({
     return () => clearTimeout(timer);
   }, [show, duration, paused]);
   return show ? (
-    <FloatingPortal root={portalContainer ?? undefined}>
+    <ScopedPortal root={portalContainer ?? undefined}>
       <div
         className="au-toast-region"
         data-placement="top-right"
@@ -363,7 +365,7 @@ export function Notification({
           }}
         />
       </div>
-    </FloatingPortal>
+    </ScopedPortal>
   ) : null;
 }
 export interface PopconfirmProps extends Omit<PopoverProps, 'children'> {

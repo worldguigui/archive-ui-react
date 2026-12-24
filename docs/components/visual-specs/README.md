@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | [status-colors.md](./status-colors.md) | 状态色取值、明暗主题、对比度、Badge/Alert/Toast | [status-colors.png](../assets/visual/status-colors.png) |
 | [panel-editorial.md](./panel-editorial.md) | Default vs Editorial 信息结构、排版参数 | [panel-editorial.png](../assets/visual/panel-editorial.png) |
-| [image-treatment.md](./image-treatment.md) | Original / Archival / Film 成像差异 · [图片嵌入预案](image-recipe.md) | [image-treatment.png](../assets/visual/image-treatment.png) · [detail](../assets/visual/image-treatment-detail.png) |
+| [image-treatment.md](./image-treatment.md) | Original / Archival / Film 成像差异 · [可复现图片配方](image-recipe.md) | [image-treatment.png](../assets/visual/image-treatment.png) · [detail](../assets/visual/image-treatment-detail.png) |
 | [film-frame.md](./film-frame.md) | 齿孔、内缩、帧号与小尺寸降级 | [film-frame.png](../assets/visual/film-frame.png) |
 
 ## 3. 总体原则

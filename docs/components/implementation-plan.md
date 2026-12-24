@@ -103,7 +103,7 @@ Tabs → Pagination → Breadcrumb → Steps → NavigationMenu（本地定位�
 Panel（正式化：variant default/editorial、interactive 默认 false）→ Card → List → Descriptions → Empty → Timeline → Image → Statistic → Table → Tree。
 
 - Table 依赖 Checkbox/RadioGroup；单选用 RadioGroupItem。
-- Panel 的出版物式题头与 Image 的两种显示预设沿用现有美术方向。完整的白平衡与分层调色仍见[图片预案](visual-specs/image-recipe.md)。
+- Panel 的出版物式题头与 Image 的两种显示预设沿用现有美术方向。完整的白平衡与分层调色见[图片配方](visual-specs/image-recipe.md)。
 
 ## 6. M4 顺序（已完成）
 
@@ -119,9 +119,9 @@ Panel（正式化：variant default/editorial、interactive 默认 false）→ C
 - ImageLayer 公开组件（内部）
 - PaperSheet 公开组件（内部）
 
-## 后续计划 · 字体预设（暂缓）
+## M8 · 美术系统（已交付）
 
-保留局部切换字体的需求。预设按「预设 1」至「预设 4」编号，可以与主题搭配使用。应用可按环境或后端配置选择预设，浮层也应跟随所在区域的字体。暂不纳入 M3 交付。
+[字体与动效](advanced.md)支持预设 1 至预设 4、环境配置与浮层继承。[图像配方](visual-specs/image-recipe.md)供 Image 和 Cover 共用。
 
 ## 7. 每组件完成定义
 

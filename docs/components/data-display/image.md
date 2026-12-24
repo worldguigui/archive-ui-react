@@ -3,7 +3,7 @@
 [组件手册](../README.md) / [完整清单](../inventory.md)
 
 > 状态：M3 已实现。[查看示例](http://localhost:5173/#components/image)
-> **图片嵌入预案**　[外部参数、系列配方与复现规则](../visual-specs/image-recipe.md) 属于待评审的扩展。当前可从组件库根入口导入 Image 和 ImageProps。
+> **图片调色**　[外部参数、系列配方与复现规则](../visual-specs/image-recipe.md) 适用于 Image 和 Cover。当前可从组件库根入口导入 Image 和 ImageProps。
 >
 > 图片处理（archival / film）已有视觉原型，见 [visual-specs/image-treatment.md](../visual-specs/image-treatment.md)；两种预设均已实现。
 
@@ -52,7 +52,7 @@
 | `alt` | `string` | **必填** | 替代文本；纯装饰用 `''` |
 | `ratio` | `number \| string` | — | 宽高比，如 `4/3`、`1.777` |
 | `fit` | `'cover' \| 'contain' \| 'fill' \| 'none' \| 'scale-down'` | `'cover'` | object-fit |
-| `treatment` | `'none' \| 'archival' \| 'film'` | `'none'` | 档案处理预设 |
+| `treatment` | ImageTreatment | none | 原图、命名预设或调色配方 |
 | `frame` | `'none' \| 'hairline'` | `'none'` | 边框预设 |
 | `caption` | `ReactNode` | — | 图注 |
 | `fallback` | `ReactNode` | — | 加载失败时替代内容 |
@@ -73,7 +73,8 @@ export interface ImageProps
   alt: string;
   ratio?: number | string;
   fit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
-  treatment?: 'none' | 'archival' | 'film';
+  treatment?: ImageTreatment;
+  onTreatmentError?: (error: Error) => void;
   frame?: 'none' | 'hairline';
   caption?: ReactNode;
   fallback?: ReactNode;
@@ -135,7 +136,7 @@ export interface ImageProps
 - ratio 非法：忽略并警告，回退固有比例。
 - 超长图注：换行；不撑破容器。
 - `alt=""` + caption：caption 仍可读，但图片本身被视为装饰。
-- 显示预设只作用于图像。调色配方、白平衡和离线导出仍是[后续预案](../visual-specs/image-recipe.md)。
+- 显示预设只作用于图像。调色配方、白平衡和像素处理见[复现规则](../visual-specs/image-recipe.md)。
 - 在 Canvas/打印中：CSS 叠加层可能不导出；不承诺。
 
 </details>

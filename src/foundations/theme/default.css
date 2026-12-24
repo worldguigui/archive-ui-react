@@ -184,7 +184,7 @@
   --au-duration-slow: 260ms;
   --au-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --au-ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --au-transition-base: var(--au-duration-base) ease;
+  --au-transition-base: var(--au-duration-base) var(--au-ease-standard);
   --au-duration-spin: 900ms;
   --au-duration-pulse: 1800ms;
   --au-control-inset: var(--au-border-width-emphasis);

@@ -1,0 +1,37 @@
+.au-font-scope__portal {
+  display: contents;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(
+    .au-select__option,
+    .au-tree__item,
+    .au-transfer button,
+    .au-rate button,
+    .au-link,
+    .au-segmented button,
+    .au-checkbox__mark,
+    .au-switch__track,
+    .au-picker__trigger,
+    .au-table tr,
+    .au-resizable__handle
+  ) {
+    transition-property: background-color, border-color, color;
+    transition-duration: var(--au-duration-fast);
+    transition-timing-function: var(--au-ease-standard);
+  }
+  .au-switch__track::before {
+    transition:
+      transform var(--au-duration-base) var(--au-ease-out),
+      translate var(--au-duration-base) var(--au-ease-out);
+  }
+  :is(.au-picker__popup, .au-notification) {
+    animation: au-layer-enter var(--au-duration-fast) var(--au-ease-out);
+  }
+}
+[data-au-motion='reduced'] :is([class^='au-'], [class*=' au-']),
+[data-au-motion='reduced'] .au-progress :is(svg, div),
+[data-au-motion='reduced'] .au-switch__track::before {
+  animation: none !important;
+  transition: none !important;
+}

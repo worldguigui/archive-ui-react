@@ -1,3 +1,4 @@
+import { ScopedPortal } from '../../foundations/FontScope';
 import { useState, useEffect, useId, type HTMLAttributes, type ReactNode } from 'react';
 import {
   autoUpdate,
@@ -8,7 +9,6 @@ import {
   useDismiss,
   useInteractions,
   FloatingFocusManager,
-  FloatingPortal,
 } from '@floating-ui/react';
 import { Dialog } from '../feedback';
 import { Button } from '../general';
@@ -165,7 +165,7 @@ export function Tour({ open, onOpenChange, steps, onFinish }: TourProps) {
   }, [step, open, refs, onOpenChange]);
   if (!open || !step) return null;
   return (
-    <FloatingPortal>
+    <ScopedPortal>
       <FloatingFocusManager context={context}>
         <div
           {...getFloatingProps()}
@@ -201,6 +201,6 @@ export function Tour({ open, onOpenChange, steps, onFinish }: TourProps) {
           </div>
         </div>
       </FloatingFocusManager>
-    </FloatingPortal>
+    </ScopedPortal>
   );
 }

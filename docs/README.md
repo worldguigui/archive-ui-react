@@ -12,7 +12,7 @@
 | 看样式、试交互 | [启动与页面说明](playground.md) | [已实现组件的示例与参数](components/README.md) |
 | 在项目中接入 | [安装与使用](../README.md) | [主题和 Token](components/tokens.md) · [包结构](architecture.md) |
 | 调整颜色、字体和版面 | [设计语言](design-system.md) | [视觉评审与截图](components/visual-specs/README.md) |
-| 规划图片嵌入 | [外部调色配方与复现](components/visual-specs/image-recipe.md) | [Image 组件](components/data-display/image.md) · [已有预设原型](components/visual-specs/image-treatment.md) |
+| 调整图片与字体 | [字体预设](components/advanced.md) · [外部调色配方与复现](components/visual-specs/image-recipe.md) | [Image 组件](components/data-display/image.md) · [已有预设原型](components/visual-specs/image-treatment.md) |
 | 调整纹理和照明 | [五层渲染模型](rendering-system.md) | [哑光](materials/plain.md) · [纸面](materials/paper.md) · [胶片](materials/film.md) |
 | 开发和测试组件 | [开发流程](development.md) · [组件规范](component-guidelines.md) | [API 约定](components/api-conventions.md) · [依赖图](components/dependency-map.md) · [导出策略](components/export-strategy.md) |
 | 确认后续范围 | [里程碑](components/implementation-plan.md) | [待确认项](components/open-questions.md) · [组件系统](components/README.md#组件系统) |

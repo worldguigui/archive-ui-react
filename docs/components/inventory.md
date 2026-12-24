@@ -2,7 +2,7 @@
 
 [组件手册](README.md) · [文档导航](../README.md)
 
-> 当前共 98 个公开条目。原来的档案业务组件保留为页面示例。见[迁移指南](common.md)。
+> 当前共 99 个公开条目。原来的档案业务组件保留为页面示例。见[迁移指南](common.md)。
 
 ## [M5 · 复合表单](advanced.md)（6）
 
@@ -15,6 +15,10 @@ VirtualList、VirtualTable、InfiniteScroll、ImagePreview、Watermark、Tour、
 ## [M7 · 应用布局](advanced.md)（8）
 
 Layout、Header、Aside、Main、Footer、PageHeader、Affix、Resizable
+
+## [M8 · 美术系统](advanced.md)（1）
+
+FontScope
 
 ## 通用扩展（27）
 
@@ -117,7 +121,7 @@ Layout、Header、Aside、Main、Footer、PageHeader、Affix、Resizable
 | 原始候选 | 56 |
 | Q6 新增 | 1（RadioGroup） |
 | M1–M4 原始文档条目 | 57 |
-| 公开条目 | 98（基础 10、表单 11、反馈导航与数据 25、装饰与目录 4、通用扩展 27、M5 共 6、M6 共 7、M7 共 8） |
+| 公开条目 | 99（基础 10、表单 11、反馈导航与数据 25、装饰与目录 4、通用扩展 27、M5 共 6、M6 共 7、M7 共 8、M8 共 1） |
 | 仅页面示例 | 4 |
 | 合并或内部 | 3（ArchiveLabel 合并；ImageLayer、PaperSheet 内部化） |
 

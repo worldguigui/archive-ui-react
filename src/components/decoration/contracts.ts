@@ -43,7 +43,9 @@ export interface CoverProps extends Omit<
   caption?: ReactNode;
   label?: ReactNode;
   stamp?: ReactNode;
-  treatment?: 'none' | 'archival' | 'film';
+  treatment?: import('../../foundations/imageRecipe').ImageTreatment;
+  onTreatmentError?: (error: Error) => void;
+  crossOrigin?: 'anonymous' | 'use-credentials' | '';
   overlay?: 'none' | 'gradient' | 'solid';
   frame?: 'none' | 'film';
   ratio?: number | string;

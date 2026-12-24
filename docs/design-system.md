@@ -294,7 +294,7 @@ Editorial Panel 的组件级排版原型（Default vs Editorial）见 [视觉规
 - 颗粒与色散强度对齐材质等级表；
 - 图片与文字叠加时，文字侧必须有遮罩渐变保证可读性（`--au-color-overlay`）。
 
-[图片嵌入与调色配方](components/visual-specs/image-recipe.md) 为 M3 提案。组件级 Image Treatment 原型（Archival / Film）见 [视觉规范](components/visual-specs/image-treatment.md)；尚未写入正式组件。Archival 默认无暗角，Film 可轻暗角/细颗粒，两者不得实现为同一套降低饱和度滤镜。
+[图片嵌入与调色配方](components/visual-specs/image-recipe.md) 由 Image 与 Cover 共用。组件级 Image Treatment（Archival / Film）见 [视觉规范](components/visual-specs/image-treatment.md)。Archival 默认无暗角，Film 可轻暗角/细颗粒，两者不得实现为同一套降低饱和度滤镜。
 
 ## 十一、维度 09 · 仪式性交互（Ritual Interaction）
 

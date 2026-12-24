@@ -21,3 +21,20 @@ export * from './components/decoration';
 export * from './components/layout';
 export * from './components/controls';
 export * from './components/views';
+
+export {
+  FontScope,
+  resolveFontPreset,
+  type FontPreset,
+  type FontConfig,
+  type FontScopeProps,
+} from './foundations/FontScope';
+
+export {
+  resolveImageRecipe,
+  applyImageRecipe,
+  type ImageRecipe,
+  type ImageLayerSettings,
+  type ImageTreatment,
+  type ResolvedImageRecipe,
+} from './foundations/imageRecipe';

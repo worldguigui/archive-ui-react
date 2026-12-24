@@ -1,3 +1,4 @@
+import { ScopedPortal } from '../../foundations/FontScope';
 import {
   createContext,
   useCallback,
@@ -9,7 +10,6 @@ import {
   useId,
   type ReactNode,
 } from 'react';
-import { FloatingPortal } from '@floating-ui/react';
 import { Button } from '../general';
 import { Alert } from './Feedback';
 import type { ToastApi, ToastProviderProps, ToastShowOptions, ToastOptions } from './contracts';
@@ -124,13 +124,13 @@ export function ToastProvider({
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <FloatingPortal root={portalContainer ?? undefined}>
+      <ScopedPortal root={portalContainer ?? undefined}>
         <div className="au-toast-region" data-placement={placement}>
           {entries.map((entry) => (
             <Notice key={entry.id} entry={entry} dismiss={dismiss} pause={pauseOnHover} />
           ))}
         </div>
-      </FloatingPortal>
+      </ScopedPortal>
     </ToastContext.Provider>
   );
 }

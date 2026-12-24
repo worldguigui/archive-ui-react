@@ -37,7 +37,7 @@ Playground 是组件库的开发预览应用（独立 Vite 应用，`pnpm dev` �
 
 从 Theme Editor 进入图录会带上临时调色。主动切换画稿、主题或重置时，临时颜色会清除。
 
-图录题图保持原图裁切，封面和底片分别展示档案、胶片处理。未来 [Image 配方](components/visual-specs/image-recipe.md) 仍在设计阶段。
+图录题图保持原图裁切，封面和底片分别展示档案、胶片处理。在[字体与调色](http://localhost:5173/#components/font-scope)中可以导入、对比和保存 [Image 配方](components/visual-specs/image-recipe.md)。
 
 ## 对照明暗纸面
 

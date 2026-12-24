@@ -1,9 +1,9 @@
+import { ScopedPortal } from '../../foundations/FontScope';
 import { forwardRef, useId, useRef, useEffect } from 'react';
 import {
   FloatingFocusManager,
   FloatingNode,
   FloatingOverlay,
-  FloatingPortal,
   useDismiss,
   useFloating,
   useFloatingNodeId,
@@ -64,7 +64,7 @@ const Modal = forwardRef<HTMLDivElement, DialogProps & { alert?: boolean }>(func
   if (!present) return null;
   return (
     <FloatingNode id={nodeId}>
-      <FloatingPortal root={portalContainer ?? undefined}>
+      <ScopedPortal root={portalContainer ?? undefined}>
         <FloatingOverlay
           lockScroll={lockScroll}
           className="au-dialog__overlay"
@@ -112,7 +112,7 @@ const Modal = forwardRef<HTMLDivElement, DialogProps & { alert?: boolean }>(func
             </div>
           </FloatingFocusManager>
         </FloatingOverlay>
-      </FloatingPortal>
+      </ScopedPortal>
     </FloatingNode>
   );
 });

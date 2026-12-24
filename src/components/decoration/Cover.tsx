@@ -54,6 +54,8 @@ export const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
     label,
     stamp,
     treatment = 'none',
+    onTreatmentError,
+    crossOrigin,
     overlay = 'gradient',
     frame = 'none',
     ratio = '4/3',
@@ -74,7 +76,7 @@ export const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
     <div className="au-cover__surface" data-overlay={overlay}>
       <ImageSurface
         key={src}
-        {...{ src, alt, treatment, fit, loading, onLoad, onError }}
+        {...{ src, alt, treatment, onTreatmentError, crossOrigin, fit, loading, onLoad, onError }}
         ratio={coverRatio(ratio)}
         fallback={fallback ?? (alt || '封面暂不可用')}
       />

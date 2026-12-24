@@ -1,20 +1,35 @@
-import { forwardRef, useState } from 'react';
+import { useMergeRefs } from '@floating-ui/react';
+import { RecipeCanvas } from './RecipeCanvas';
+import { forwardRef, useRef, useState } from 'react';
 import { cn } from '../../foundations/utilities/cn';
 import type { ImageProps } from './contracts';
 
 // 封面和独立图片共用同一个成像层。图注、题头与印章留在处理层外。
 export const ImageSurface = forwardRef<HTMLImageElement, ImageProps>(function ImageSurface(
-  { src, alt, ratio, fit = 'cover', treatment = 'none', fallback, onError, ...img },
+  {
+    src,
+    alt,
+    ratio,
+    fit = 'cover',
+    treatment = 'none',
+    fallback,
+    onError,
+    onTreatmentError,
+    ...img
+  },
   ref,
 ) {
   const [error, setFailed] = useState(!src?.trim());
+  const node = useRef<HTMLImageElement>(null);
+  const merged = useMergeRefs([node, ref]);
+  const custom = typeof treatment !== 'string';
   const aspectRatio = typeof ratio === 'number' && ratio <= 0 ? undefined : ratio;
   return (
     <div
       className="au-image__surface"
       data-error={error || undefined}
       style={{ aspectRatio }}
-      data-treatment={error ? 'none' : treatment}
+      data-treatment={error ? 'none' : custom ? 'recipe' : treatment}
     >
       {error ? (
         (fallback ?? <span>{alt}</span>)
@@ -22,7 +37,7 @@ export const ImageSurface = forwardRef<HTMLImageElement, ImageProps>(function Im
         <>
           <img
             {...img}
-            ref={ref}
+            ref={merged}
             src={src}
             alt={alt}
             style={{ objectFit: fit, height: aspectRatio ? '100%' : undefined }}
@@ -31,7 +46,11 @@ export const ImageSurface = forwardRef<HTMLImageElement, ImageProps>(function Im
               onError?.(event);
             }}
           />
-          {treatment !== 'none' && <span className="au-image__grain" aria-hidden />}
+          {custom ? (
+            <RecipeCanvas image={node} fit={fit} recipe={treatment} onError={onTreatmentError} />
+          ) : (
+            treatment !== 'none' && <span className="au-image__grain" aria-hidden />
+          )}
         </>
       )}
     </div>

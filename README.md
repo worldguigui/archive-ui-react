@@ -19,13 +19,14 @@ pnpm dev
 
 ## 已实现的组件
 
-[统一图录](http://localhost:5173/#components)有 98 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互和应用布局。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
+[统一图录](http://localhost:5173/#components)有 99 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互、应用布局和字体作用域。[字体与调色](http://localhost:5173/#components/font-scope)可以整页试用预设、对比画稿并保存[图片配方](docs/components/visual-specs/image-recipe.md)。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
 
 | 类别 | 组件 |
 | --- | --- |
 | [复合表单](http://localhost:5173/#components/input-group) | DateRangePicker、DateTimePicker、TreeSelect、Transfer、Rate、InputGroup |
 | [数据与交互](http://localhost:5173/#components/image-preview) | VirtualList、VirtualTable、InfiniteScroll、ImagePreview、Watermark、Tour、Mentions |
 | [应用布局](http://localhost:5173/#components/layout) | Layout、Header、Aside、Main、Footer、PageHeader、Affix、Resizable |
+| [美术系统](http://localhost:5173/#components/font-scope) | FontScope |
 | 文字与结构 | Typography、Divider |
 | 操作 | Button、IconButton |
 | 标记与身份 | Badge、Tag、Avatar |
@@ -153,6 +154,12 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.4 2026-12-24 字体预设、图片调色与动效
+
+- 新增四套编号字体预设，可以分区域使用，浮层跟随所在区域。
+- 图片和封面支持白平衡、明暗、色彩和质感调节，图录可以对照原图、保存和复用调色配方。
+- 统一控件和浮层的动效节奏，支持减少动效。
 
 ### v1.0.3 2026-12-24 应用布局与阅读页面
 

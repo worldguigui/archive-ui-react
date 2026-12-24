@@ -1,5 +1,5 @@
 /* 表单尺寸与控件共用同一套基线 */
-:where(
+:is(
   .au-input,
   .au-textarea,
   .au-number-input,
@@ -251,8 +251,19 @@
   width: auto;
   height: 74%;
 }
+.au-switch input:checked + .au-switch__track::before {
+  translate: calc(
+      var(--au-field-height) - 2 * (var(--au-space-xs) + var(--au-border-width-hairline)) - 100%
+    )
+    0;
+}
+.au-switch:dir(rtl) input:checked + .au-switch__track::before {
+  translate: calc(
+      100% - var(--au-field-height) + 2 * (var(--au-space-xs) + var(--au-border-width-hairline))
+    )
+    0;
+}
 .au-switch input:checked + .au-switch__track {
-  justify-content: end;
   background: var(--au-color-action-gold);
   color: var(--au-color-action-text);
 }
