@@ -1,4 +1,10 @@
-import { forwardRef, type ForwardedRef, type ReactElement, type RefAttributes } from 'react';
+import {
+  Fragment,
+  forwardRef,
+  type ForwardedRef,
+  type ReactElement,
+  type RefAttributes,
+} from 'react';
 import { cn } from '../../foundations/utilities/cn';
 import { useValue } from '../../foundations/interaction/useValue';
 import { Checkbox, RadioGroup, RadioGroupItem } from '../form';
@@ -21,7 +27,12 @@ function TableInner<Row>(
     selectedKeys,
     defaultSelectedKeys = [],
     onSelectionChange,
-    sort,
+    sort: controlledSort,
+    filters,
+    renderExpanded,
+    expandedKeys,
+    defaultExpandedKeys = [],
+    onExpandedChange,
     onSortChange,
     onRowClick,
     getRowDisabled,
@@ -35,11 +46,27 @@ function TableInner<Row>(
   const [selected, set] = useValue<readonly TableKey[]>(selectedKeys, defaultSelectedKeys, (next) =>
     onSelectionChange?.([...next]),
   );
-  const rows = data.map((row, i) => ({
-    row,
-    key: rowKey(row, i),
-    disabled: getRowDisabled?.(row) ?? false,
-  }));
+
+  const [sort, sortBy] = useValue(controlledSort, null, onSortChange);
+  const [expanded, expand] = useValue<readonly TableKey[]>(expandedKeys, defaultExpandedKeys, (v) =>
+    onExpandedChange?.([...v]),
+  );
+  const compare = columns.find((c) => c.id === sort?.columnId)?.compare;
+  const rows = data
+    .map((row, i) => ({
+      row,
+      key: rowKey(row, i),
+      disabled: getRowDisabled?.(row) ?? false,
+    }))
+    .filter(({ row }) =>
+      columns.every((c) => !c.filter || !filters?.[c.id] || c.filter(row, filters[c.id])),
+    );
+  if (sort && compare)
+    rows.sort((a, b) => compare(a.row, b.row) * (sort.direction === 'asc' ? 1 : -1));
+  const span = Math.max(
+    1,
+    columns.length + Number(!!renderExpanded) + Number(rowSelection !== 'none'),
+  );
   const multiple = rowSelection === 'multiple';
   const keys = rows.filter((row) => !row.disabled).map((x) => x.key);
   const count = keys.filter((key) => selected.includes(key)).length;
@@ -63,6 +90,7 @@ function TableInner<Row>(
         {columns.length > 0 && (
           <thead>
             <tr>
+              {renderExpanded && <th scope="col">详情</th>}
               {selection && (
                 <th scope="col">
                   {multiple ? (
@@ -90,6 +118,7 @@ function TableInner<Row>(
                   <th
                     key={col.id}
                     scope="col"
+                    data-fixed={col.fixed}
                     className={col.headerClassName}
                     aria-sort={
                       direction === 'asc'
@@ -98,14 +127,20 @@ function TableInner<Row>(
                           ? 'descending'
                           : undefined
                     }
-                    style={{ width: col.width, minWidth: col.minWidth, textAlign: col.align }}
+                    style={{
+                      insetInlineStart: col.fixed === 'start' ? (col.fixedOffset ?? 0) : undefined,
+                      insetInlineEnd: col.fixed === 'end' ? (col.fixedOffset ?? 0) : undefined,
+                      width: col.width,
+                      minWidth: col.minWidth,
+                      textAlign: col.align,
+                    }}
                   >
-                    {col.sortable ? (
+                    {col.sortable || col.compare ? (
                       <button
                         type="button"
                         disabled={loading}
                         onClick={() =>
-                          onSortChange?.(
+                          sortBy(
                             direction === 'desc'
                               ? null
                               : { columnId: col.id, direction: direction ? 'desc' : 'asc' },
@@ -129,7 +164,7 @@ function TableInner<Row>(
         <tbody>
           {loading || !rows.length || !columns.length ? (
             <tr>
-              <td colSpan={Math.max(1, columns.length + Number(selection))}>
+              <td colSpan={span}>
                 {loading ? (
                   <span role="status">
                     <Spinner aria-hidden /> {loadingText}
@@ -143,43 +178,76 @@ function TableInner<Row>(
             rows.map(({ row, key, disabled }, i) => {
               const checked = selection && selected.includes(key);
               const label = getRowLabel?.(row, i) ?? '选择第 ' + (i + 1) + ' 行';
+              const open = expanded.includes(key);
               return (
-                <tr
-                  key={JSON.stringify(key)}
-                  data-selected={checked}
-                  data-interactive={selection || !!onRowClick}
-                  className={rowClassName?.(row, i)}
-                  aria-disabled={disabled}
-                  onClick={(e) => {
-                    if (!disabled) onRowClick?.(row, e);
-                  }}
-                >
-                  {selection && (
-                    <td onClick={(e) => e.stopPropagation()}>
-                      {multiple ? (
-                        <Checkbox
-                          aria-label={label}
-                          checked={checked}
+                <Fragment key={JSON.stringify(key)}>
+                  <tr
+                    data-selected={checked}
+                    data-interactive={selection || !!onRowClick}
+                    className={rowClassName?.(row, i)}
+                    aria-disabled={disabled}
+                    onClick={(e) => {
+                      if (!disabled) onRowClick?.(row, e);
+                    }}
+                  >
+                    {renderExpanded && (
+                      <td onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          className="au-table__expand"
                           disabled={disabled}
-                          onChange={() =>
-                            set(checked ? selected.filter((x) => x !== key) : [...selected, key])
+                          aria-expanded={open}
+                          aria-label={'第 ' + (i + 1) + ' 行详情'}
+                          onClick={() =>
+                            expand(open ? expanded.filter((k) => k !== key) : [...expanded, key])
                           }
-                        />
-                      ) : (
-                        <RadioGroupItem
-                          aria-label={label}
-                          value={JSON.stringify(key)}
-                          disabled={disabled}
-                        />
-                      )}
-                    </td>
+                        >
+                          {open ? '−' : '+'}
+                        </button>
+                      </td>
+                    )}
+                    {selection && (
+                      <td onClick={(e) => e.stopPropagation()}>
+                        {multiple ? (
+                          <Checkbox
+                            aria-label={label}
+                            checked={checked}
+                            disabled={disabled}
+                            onChange={() =>
+                              set(checked ? selected.filter((x) => x !== key) : [...selected, key])
+                            }
+                          />
+                        ) : (
+                          <RadioGroupItem
+                            aria-label={label}
+                            value={JSON.stringify(key)}
+                            disabled={disabled}
+                          />
+                        )}
+                      </td>
+                    )}
+                    {columns.map((col) => (
+                      <td
+                        key={col.id}
+                        className={col.className}
+                        data-fixed={col.fixed}
+                        style={{
+                          insetInlineStart:
+                            col.fixed === 'start' ? (col.fixedOffset ?? 0) : undefined,
+                          insetInlineEnd: col.fixed === 'end' ? (col.fixedOffset ?? 0) : undefined,
+                          textAlign: col.align,
+                        }}
+                      >
+                        {col.cell(row, i)}
+                      </td>
+                    ))}
+                  </tr>
+                  {renderExpanded && open && (
+                    <tr>
+                      <td colSpan={span}>{renderExpanded(row)}</td>
+                    </tr>
                   )}
-                  {columns.map((col) => (
-                    <td key={col.id} className={col.className} style={{ textAlign: col.align }}>
-                      {col.cell(row, i)}
-                    </td>
-                  ))}
-                </tr>
+                </Fragment>
               );
             })
           )}

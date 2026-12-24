@@ -19,11 +19,12 @@ pnpm dev
 
 ## 已实现的组件
 
-[统一图录](http://localhost:5173/#components)有 83 个公开条目。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
+[统一图录](http://localhost:5173/#components)有 90 个公开条目。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[档案合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
 
 | 类别 | 组件 |
 | --- | --- |
 | [复合表单](http://localhost:5173/#components/input-group) | DateRangePicker、DateTimePicker、TreeSelect、Transfer、Rate、InputGroup |
+| [数据与交互](http://localhost:5173/#components/image-preview) | VirtualList、VirtualTable、InfiniteScroll、ImagePreview、Watermark、Tour、Mentions |
 | 文字与结构 | Typography、Divider |
 | 操作 | Button、IconButton |
 | 标记与身份 | Badge、Tag、Avatar |
@@ -151,6 +152,11 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.0.2 2026-12-24 数据浏览与图像校阅
+
+- 表格可以筛选、排序、固定列和展开详情，树支持多选、搜索和按需加载。
+- 增加了长列表与表格浏览、连续加载、图片预览、水印、操作引导和提及。
 
 ### v1.0.1 2026-12-24 复合表单与文件操作
 

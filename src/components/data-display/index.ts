@@ -4,3 +4,5 @@ export * from './Data';
 export { Image } from './Image';
 export * from './Table';
 export * from './Tree';
+
+export * from './Virtual';

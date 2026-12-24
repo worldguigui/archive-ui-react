@@ -156,6 +156,10 @@ export interface TableColumn<Row> {
   width?: number | string;
   minWidth?: number | string;
   sortable?: boolean;
+  compare?: (a: Row, b: Row) => number;
+  filter?: (row: Row, query: string) => boolean;
+  fixed?: 'start' | 'end';
+  fixedOffset?: number;
   className?: string;
   headerClassName?: string;
 }
@@ -169,6 +173,11 @@ export interface TableProps<Row> extends Omit<TableHTMLAttributes<HTMLTableEleme
   columns: readonly TableColumn<Row>[];
   data: readonly Row[];
   rowKey: (row: Row, rowIndex: number) => TableKey;
+  filters?: Readonly<Record<string, string>>;
+  renderExpanded?: (row: Row) => ReactNode;
+  expandedKeys?: readonly TableKey[];
+  defaultExpandedKeys?: readonly TableKey[];
+  onExpandedChange?: (keys: TableKey[]) => void;
   caption?: ReactNode;
   density?: Size; // 默认 md
   variant?: 'plain' | 'striped' | 'bordered'; // 默认 plain
@@ -193,12 +202,19 @@ export interface TreeNode {
   label: ReactNode;
   textValue?: string; // label 非文本时用于 typeahead
   children?: TreeNode[];
+  hasChildren?: boolean;
   disabled?: boolean;
   icon?: ReactNode;
 }
 
 export interface TreeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect' | 'children'> {
   nodes: readonly TreeNode[];
+  query?: string;
+  multiple?: boolean;
+  selectedIds?: readonly string[];
+  defaultSelectedIds?: readonly string[];
+  onSelectionChange?: (ids: string[]) => void;
+  loadChildren?: (node: TreeNode) => Promise<TreeNode[]>;
   expandedIds?: readonly string[];
   defaultExpandedIds?: readonly string[];
   onExpandedChange?: (ids: string[]) => void;

@@ -14,7 +14,7 @@ test('菜单键盘顺序、单选表格与上下文菜单', async ({ page }) => 
   await page.keyboard.press('Escape');
   await expect(button).toBeFocused();
   await page.getByRole('radio', { name: '选中雨夜的呼号' }).check();
-  await expect(page.getByRole('table')).toHaveAccessibleName(/已选 1 条/);
+  await expect(page.getByRole('table', { name: /录音选单/ })).toHaveAccessibleName(/已选 1 条/);
   const area = page.getByRole('button', { name: /右键操作/ });
   await area.press('Shift+F10');
   const context = page.getByRole('menu', { name: '录音操作' });
@@ -28,12 +28,12 @@ test('菜单键盘顺序、单选表格与上下文菜单', async ({ page }) => 
   await page.keyboard.press('Escape');
 });
 test('全选、分页、台站树、排序和折叠', async ({ page }) => {
-  const table = page.getByRole('table');
+  const table = page.getByRole('table', { name: /录音选单/ });
   await table.getByLabel('全选当前页').check();
   await page.getByRole('button', { name: '下一批录音' }).click();
   await expect(table).toHaveAccessibleName(/已选 3 条/);
   await expect(table).toContainText('午夜的回音');
-  const tree = page.getByRole('tree');
+  const tree = page.getByRole('tree').filter({ hasText: '全部台站' });
   await tree.getByText('全部台站').press('ArrowRight');
   await page.keyboard.press('Enter');
   await expect(table).not.toContainText('午夜的回音');

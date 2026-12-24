@@ -41,3 +41,49 @@ it('日期范围、月份和时间按本地格式提交', () => {
   const data = new FormData(screen.getByRole('form') as HTMLFormElement);
   expect([...data.values()]).toEqual(['2026-08', '2026-08-02', '2026-09-01', '2026-09-02T12:30']);
 });
+
+it('排序、筛选和展开以稳定行键关联', () => {
+  const data = [4, 2, 1];
+  render(
+    <AU.Table
+      rowKey={(r) => r}
+      data={data}
+      columns={[
+        {
+          id: 'x',
+          header: '排序',
+          cell: (x) => x,
+          compare: (a, b) => a - b,
+          filter: (v, q) => v > +q,
+        },
+      ]}
+      filters={{ x: '1' }}
+      renderExpanded={(v) => '详情' + v}
+    />,
+  );
+  fireEvent.click(screen.getByText('排序'));
+  expect(screen.getAllByRole('row')).toHaveLength(3);
+  fireEvent.click(screen.getByLabelText('第 1 行详情'));
+  expect(screen.getByText('详情2')).toBeVisible();
+  fireEvent.click(screen.getByText('排序'));
+  expect(screen.getByText('详情2').closest('tr')?.previousElementSibling).toHaveTextContent('2');
+});
+it('搜索树保留命中的父节点', () => {
+  render(
+    <AU.Tree
+      query="雨"
+      nodes={[
+        {
+          id: 'a',
+          label: '天气',
+          children: [
+            { id: 'b', label: '雨' },
+            { id: 'c', label: '晴' },
+          ],
+        },
+      ]}
+    />,
+  );
+  expect(screen.getAllByRole('treeitem')).toHaveLength(2);
+  expect(screen.queryByText('晴')).toBeNull();
+});

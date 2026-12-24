@@ -226,3 +226,5 @@ export const Segmented = forwardRef<HTMLDivElement, SegmentedProps>(function Seg
     </div>
   );
 });
+
+export * from './Mentions';

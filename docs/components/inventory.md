@@ -2,11 +2,15 @@
 
 [组件手册](README.md) · [文档导航](../README.md)
 
-> 当前共 83 个公开条目。原来的档案业务组件保留为页面示例。见[迁移指南](common.md)。
+> 当前共 90 个公开条目。原来的档案业务组件保留为页面示例。见[迁移指南](common.md)。
 
 ## [M5 · 复合表单](advanced.md)（6）
 
 DateRangePicker、DateTimePicker、TreeSelect、Transfer、Rate、InputGroup
+
+## [M6 · 数据与交互](advanced.md)（7）
+
+VirtualList、VirtualTable、InfiniteScroll、ImagePreview、Watermark、Tour、Mentions
 
 ## 通用扩展（27）
 
@@ -109,7 +113,7 @@ DateRangePicker、DateTimePicker、TreeSelect、Transfer、Rate、InputGroup
 | 原始候选 | 56 |
 | Q6 新增 | 1（RadioGroup） |
 | M1–M4 原始文档条目 | 57 |
-| 公开条目 | 83（基础 10、表单 11、反馈导航与数据 25、装饰与目录 4、通用扩展 27、M5 共 6） |
+| 公开条目 | 90（基础 10、表单 11、反馈导航与数据 25、装饰与目录 4、通用扩展 27、M6 共 7、M5 共 6） |
 | 仅页面示例 | 4 |
 | 合并或内部 | 3（ArchiveLabel 合并；ImageLayer、PaperSheet 内部化） |
 

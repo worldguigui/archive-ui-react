@@ -14,3 +14,16 @@
 - Upload 的 drag 开启拖放，showList 显示列表和本地图片缩略图。传入 request(file, progress, signal) 后点上传执行，进度为 0–100，Promise 拒绝后可重试，移除时中止。服务端负责校验文件。
 - DatePicker 的 mode 可选 date、month、year，分别使用 YYYY-MM-DD、YYYY-MM、YYYY。月份和年份可用 min、max 限定范围。DateRangePicker 使用有序的两个日期或 null，以同名字段提交。DateTimePicker 使用本地 YYYY-MM-DDTHH:mm，min 和 max 限制日期。TimePicker 和 ColorPicker 通过 panel 开启附加调节，ColorPicker 的 swatches 接受六位十六进制色值。
 - TreeSelect 传 nodes 并返回一个节点 id。Transfer 从 options 中移入、移出，返回字符串数组。Rate 用方向键评分，max 默认 5。三者均支持 value、defaultValue、onValueChange。InputGroup 将互相关联的输入与操作排在一起。
+
+## M6 · [样张校阅](http://localhost:5173/#components/image-preview)
+
+[完整示例](../../playground/src/pages/ReadingDemo.tsx) · [表格与树](../../src/components/data-display/contracts.ts) · [滚动视图](../../src/components/data-display/Virtual.tsx)
+
+图片是阅读起点。表格用行线和数字对齐引导横向阅读，选中只强调行首。列表、表格和连续加载共用一个浏览区，避免三个滚动窗口并排。
+
+- Table 列传 compare 开启本地排序，传 filter 配合表格 filters 按列筛选。仅传 sortable 时保留外部排序。fixed 取 start 或 end，同侧多列用 fixedOffset 指定累计宽度。renderExpanded 返回详情，展开状态可由 expandedKeys 与 onExpandedChange 控制。请使用稳定的 rowKey。
+- Tree 的 query 搜索已加载节点并保留父路径，multiple 配合 selectedIds 和 onSelectionChange。hasChildren 标记懒加载节点，loadChildren(node) 在手动展开时返回子节点。
+- VirtualList 和 VirtualTable 需要 aria-label、data、rowKey、height、rowHeight。高度用像素，行高固定，overscan 控制额外渲染的行数。列表提供 renderItem，表格提供 columns。虚拟表格仅展示数据，复杂交互请使用 Table。
+- InfiniteScroll 传 height、hasMore 和异步 loadMore。距底部 threshold 像素时请求下一批，失败可手动重试。
+- ImagePreview 传 images、open 和 onOpenChange，支持方向键换图、旋转、缩放。Watermark 用 text、angle、spacing 调整重复文字，仅作视觉标记。
+- Tour 的 steps 每项传 title、description 和返回目标元素的 target 函数，open 和 onOpenChange 控制显示。Mentions 传 options 字符串列表，输入 @ 后用方向键选择、回车插入，prefixText 可改触发字符。

@@ -6,6 +6,12 @@ import type { TreeProps, TreeNode } from './contracts';
 export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
   {
     nodes,
+    query,
+    multiple,
+    selectedIds,
+    defaultSelectedIds = [],
+    onSelectionChange,
+    loadChildren,
     expandedIds,
     defaultExpandedIds = [],
     onExpandedChange,
@@ -25,16 +31,53 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
   const [selected, set] = useValue(selectedId, defaultSelectedId);
   const [focus, setFocus] = useState<string>();
   const search = useTypeahead();
+
+  const [many, update] = useValue<readonly string[]>(selectedIds, defaultSelectedIds, (v) =>
+    onSelectionChange?.([...v]),
+  );
+  const [cache, save] = useState(new Map<string, TreeNode[]>());
+  const [requests, status] = useState(new Map<string, string>());
+  async function fetchBranch(node: TreeNode) {
+    if (
+      !node.hasChildren ||
+      !loadChildren ||
+      node.children ||
+      cache.has(node.id) ||
+      requests.get(node.id) === 'pending'
+    )
+      return;
+    status((prev) => new Map(prev).set(node.id, 'pending'));
+    try {
+      const children = await loadChildren(node);
+      save((prev) => new Map(prev).set(node.id, children));
+      status((prev) => new Map(prev).set(node.id, 'done'));
+    } catch {
+      status((prev) => new Map(prev).set(node.id, 'error'));
+    }
+  }
+  const term = query?.trim().toLowerCase();
+  function filtered(list: readonly TreeNode[]): TreeNode[] {
+    return list.flatMap((n) => {
+      const children = filtered(n.children ?? cache.get(n.id) ?? []);
+      return children.length ||
+        String(n.textValue ?? n.label)
+          .toLowerCase()
+          .includes(term!)
+        ? [{ ...n, children }]
+        : [];
+    });
+  }
   const visible: { node: TreeNode; level: number; pos: number; size: number; parent?: string }[] =
     [];
   function visit(list: readonly TreeNode[], level = 1, parent?: string) {
     list.forEach((node, i) => {
       visible.push({ node, level, pos: i + 1, size: list.length, parent });
-      if (node.children?.length && expanded.includes(node.id))
-        visit(node.children, level + 1, node.id);
+      const children = node.children ?? cache.get(node.id);
+      if (children?.length && (term || expanded.includes(node.id)))
+        visit(children, level + 1, node.id);
     });
   }
-  visit(nodes);
+  visit(term ? filtered(nodes) : nodes);
   const enabled = visible.filter((r) => !r.node.disabled);
   const active =
     enabled.find((x) => x.node.id === focus) ??
@@ -44,6 +87,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     <div
       {...rest}
       role="tree"
+      aria-multiselectable={multiple}
       aria-disabled={disabled}
       ref={ref}
       className={cn('au-tree', className)}
@@ -51,17 +95,20 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
       {!visible.length && empty}
       {visible.map((entry) => {
         const { node, level, pos, size, parent } = entry;
-        const { id, children } = node;
+        const { id } = node;
+        const children = node.children ?? cache.get(id);
         const off = node.disabled || disabled;
-        const branch = !!children?.length;
-        const open = expanded.includes(id);
+        const branch = !!children?.length || (!children && !!node.hasChildren && !!loadChildren);
+        const open = !!term || expanded.includes(id);
         function toggle() {
-          if (branch && !off)
+          if (!open && !off) void fetchBranch(node);
+          if (branch && !off && !term)
             expand(open ? expanded.filter((key) => key !== id) : [...expanded, id]);
         }
         function choose() {
           if (!off) {
-            set(id);
+            if (multiple) update(many.includes(id) ? many.filter((x) => x !== id) : [...many, id]);
+            else set(id);
             onSelect?.(id, node);
           }
         }
@@ -72,7 +119,8 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
             role="treeitem"
             data-text={node.textValue ?? (typeof node.label === 'string' ? node.label : undefined)}
             style={{ paddingInlineStart: 'calc(' + level + ' * var(--au-space-md))' }}
-            aria-selected={selected === id}
+            aria-selected={multiple ? many.includes(id) : selected === id}
+            aria-busy={requests.get(id) === 'pending'}
             aria-level={level}
             aria-setsize={size}
             aria-posinset={pos}
@@ -123,6 +171,11 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
             </span>
             {node.icon}
             {node.label}
+            {multiple && many.includes(id) && <span aria-hidden>✓</span>}
+            {open && requests.get(id) === 'pending' && ' 加载中…'}
+            {open && requests.get(id) === 'error' && (
+              <span role="alert">加载失败，请收起后重试</span>
+            )}
           </div>
         );
       })}

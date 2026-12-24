@@ -24,3 +24,47 @@ test('征稿表单支持搜索多选、穿梭、键盘评分、校验与重置',
   await expect(form.getByLabel('专题名')).toHaveValue('');
   await expect(form.getByLabel('3 分')).toBeChecked();
 });
+
+test('虚拟窗口按需渲染，树按需加载，表格保留行身份', async ({ page }) => {
+  await page.goto('/#components/virtual-list');
+  const area = page.locator('.pg-reading');
+  const list = area.getByRole('list', { name: '万条样张' });
+  expect(await list.getByRole('listitem').count()).toBeLessThan(30);
+  await list.evaluate((e) => (e.scrollTop = e.scrollHeight));
+  await expect(list.getByText(/10000/)).toBeVisible();
+  await area.getByRole('radio', { name: '表格' }).click();
+  const table = area.getByRole('region', { name: '万条记录' });
+  await table.evaluate((e) => (e.scrollTop = e.scrollHeight));
+  await expect(table.getByText('10000')).toBeVisible();
+  await area.getByText('全部校样').press('ArrowRight');
+  const tree = area.getByRole('tree');
+  await tree.getByText('夜班电台').click();
+  await tree.getByText('未收录').click();
+  await expect(tree.locator('[aria-selected=true]')).toHaveCount(2);
+  await area.getByLabel('筛选样张').fill('盐湖');
+  await area.getByLabel('第 1 行详情').click();
+  await expect(area.getByText(/风向仪已经/)).toBeVisible();
+});
+test('样张预览、提及与引导都可用键盘退出', async ({ page }) => {
+  await page.goto('/#components/image-preview');
+  const area = page.locator('.pg-reading');
+  await area.getByLabel('查看样张').click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByText('放大').click();
+  await expect(dialog.locator('output')).toContainText('125%');
+  await dialog.getByText('旋转').click();
+  await expect(dialog.locator('img')).toHaveAttribute('data-quarter', 'true');
+  await dialog.getByText('下一幅').click();
+  await expect(dialog.locator('output')).toHaveText('100%');
+  await page.keyboard.press('Escape');
+  const notes = area.getByLabel('校阅意见');
+  await notes.fill('请 @小');
+  await notes.press('ArrowDown');
+  await notes.press('Enter');
+  await expect(notes).toHaveValue('请 @小林 ');
+  await area.getByText('校阅引导').click();
+  await page.getByRole('dialog').getByText('下一步').click();
+  await expect(notes).toHaveClass(/au-tour__target/);
+  await page.keyboard.press('Escape');
+  await expect(notes).not.toHaveClass(/au-tour__target/);
+});

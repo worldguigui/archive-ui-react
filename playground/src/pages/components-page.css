@@ -475,3 +475,40 @@
   color: var(--au-color-text-secondary);
   font: var(--au-font-size-caption)/var(--au-line-height-normal) var(--au-font-family-ui);
 }
+
+.pg-reading {
+  padding: var(--au-space-md);
+  min-width: 0;
+}
+.pg-reading__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: var(--au-space-lg);
+  margin-block: var(--au-space-lg);
+}
+.pg-reading__pair > div {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--au-space-sm);
+}
+.pg-reading__pair .au-watermark button {
+  display: block;
+  width: 100%;
+  background: var(--au-color-ground);
+  color: var(--au-color-text-primary);
+  font: inherit;
+  cursor: zoom-in;
+  border: 0;
+  padding: 0;
+  min-height: var(--au-control-height-md);
+}
+.pg-reading__pair img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.pg-reading__pair .au-segmented {
+  justify-self: start;
+}
