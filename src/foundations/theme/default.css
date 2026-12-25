@@ -16,7 +16,7 @@
   --au-color-status-danger-bg: #3b2621;
   --au-color-status-danger-border: #b25c3e;
   --au-color-status-info-text: #afc2cc;
-  --au-color-status-info-bg: #28323a;
+  --au-color-status-info-bg: #2b3032;
   --au-color-status-info-border: #6f8797;
   --au-color-text-disabled: #8b8377;
   --au-color-bg-disabled: #211d1a;
@@ -25,29 +25,29 @@
   /* 阴面与窗光相接，表面之间只保留微弱的明度差。 */
   --au-surface-light: linear-gradient(
     122deg,
-    rgba(181, 205, 217, 0.035),
+    rgba(218, 215, 207, 0.035),
     transparent 38%,
-    rgba(7, 14, 19, 0.14)
+    rgba(14, 13, 12, 0.14)
   );
   --au-shadow-surface: 0 8px 26px rgba(6, 12, 16, 0.09);
   --au-gradient-canvas: linear-gradient(
     130deg,
-    rgba(48, 76, 92, 0.46),
-    rgba(32, 50, 62, 0.34) 55%,
-    rgba(96, 88, 79, 0.16)
+    rgba(78, 85, 89, 0.16),
+    rgba(57, 60, 62, 0.1) 55%,
+    rgba(96, 88, 79, 0.09)
   );
 
   /* 背景：画布 → 表面 → 浮起，三级纵深 */
   --au-color-bg-canvas: var(--au-ink-black);
-  --au-color-bg-surface: #1a2227;
-  --au-color-bg-elevated: #222c32;
+  --au-color-bg-surface: #1e1d1b;
+  --au-color-bg-elevated: #292825;
 
   /* 文本 */
   --au-color-text-primary: var(--au-ivory);
-  --au-color-text-secondary: #b2b6b4;
+  --au-color-text-secondary: #bab5ad;
 
   /* 边框与线条 */
-  --au-color-border-subtle: #384349;
+  --au-color-border-subtle: #45423e;
   --au-color-border-metal: #8c867d;
   /* 被光照亮的线条：hover / 选中态的边缘发亮色（集中使用，不做全局替换） */
   --au-color-border-lit: var(--au-ember);

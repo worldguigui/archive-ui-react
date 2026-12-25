@@ -28,12 +28,12 @@
 
 | 语义 | text | bg | border | text/bg | text/panel | border/panel |
 | --- | --- | --- | --- | --- | --- | --- |
-| success | `#C3CBB4` | `#2B3228` | `#7C8A68` | 7.88 | 9.33 | 4.24 |
-| warning | `#D8B77F` | `#3A2F22` | `#B18A55` | 6.83 | 8.20 | 4.95 |
-| danger | `#E09A7C` | `#3B2621` | `#B25C3E` | 6.12 | 6.77 | 3.35 |
-| info | `#AFC2CC` | `#28323A` | `#6F8797` | 7.10 | 8.50 | 4.16 |
+| success | `#C3CBB4` | `#2B3228` | `#7C8A68` | 7.88 | 8.79 | 4.00 |
+| warning | `#D8B77F` | `#3A2F22` | `#B18A55` | 6.83 | 7.72 | 4.66 |
+| danger | `#E09A7C` | `#3B2621` | `#B25C3E` | 6.12 | 6.38 | 3.15 |
+| info | `#AFC2CC` | `#2B3032` | `#6F8797` | 7.26 | 8.01 | 3.92 |
 
-- panel 基准：`--au-color-bg-elevated`（`#29221E`）。
+- panel 基准：`--au-color-bg-elevated`（`#292825`）。
 - text/bg 与 text/panel 均 ≥ 4.5；border/panel 均 ≥ 3。
 
 ## 3. 取值（亮色主题）

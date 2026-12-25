@@ -34,7 +34,7 @@ test('纸面明暗样张与实际 Panel 档位一致，纹理和暗角独立控�
   const darkSheet = await layers(dark);
   const lightSheet = await layers(light);
   expect(darkSheet).toMatchObject({
-    color: 'color(srgb 0.133333 0.172549 0.196078)',
+    color: 'color(srgb 0.160784 0.156863 0.145098)',
     grain: '0.24',
     vignette: '0.22',
     repeat: 'repeat',

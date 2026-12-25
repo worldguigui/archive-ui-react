@@ -1,6 +1,6 @@
 {
   "name": "archive-ui-react",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "通用 React UI 组件库，提供暗色和亮色主题、排版、材质与图片处理",
   "type": "module",
   "license": "MIT",

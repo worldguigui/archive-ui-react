@@ -126,11 +126,11 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 | 语义 Token | 暗色（默认） | 亮色（`data-theme="light"`） | 用途 |
 |---|---|---|---|
 | `--au-color-bg-canvas` | Ink Black | `#E9E2D2` | 页面画布 |
-| `--au-color-bg-surface` | `#1A2227` | `#F2EBE2` | 一级表面 |
-| `--au-color-bg-elevated` | `#222C32` | `#FAF5EC` | 浮起卡片 |
+| `--au-color-bg-surface` | `#1E1D1B` | `#F2EBE2` | 一级表面 |
+| `--au-color-bg-elevated` | `#292825` | `#FAF5EC` | 浮起卡片 |
 | `--au-color-text-primary` | Ivory | `#29221E` | 主文本 |
-| `--au-color-text-secondary` | `#B2B6B4` | `#655E58` | 次要文本 |
-| `--au-color-border-subtle` | `#384349` | `#D5CABE` | 结构线 |
+| `--au-color-text-secondary` | `#BAB5AD` | `#655E58` | 次要文本 |
+| `--au-color-border-subtle` | `#45423e` | `#D5CABE` | 结构线 |
 | `--au-color-border-metal` | `#8C867D` | `#897969` | 金属装饰线 |
 | `--au-color-accent-primary` | `#A14B37` | `#98442F` | 主强调 |
 | `--au-color-accent-gold` | `#C99A70` | `#795434` | 金色强调/标题 |

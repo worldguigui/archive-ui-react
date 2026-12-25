@@ -94,7 +94,7 @@ test('背景图覆盖容器、内容可操作，回顶按钮使用主题表面�
     await bg.scrollIntoViewIfNeeded();
     await expect(page.locator('.au-back-top')).toHaveCSS(
       'background-color',
-      width === 320 ? 'rgb(242, 235, 226)' : 'rgb(26, 34, 39)',
+      width === 320 ? 'rgb(242, 235, 226)' : 'rgb(30, 29, 27)',
     );
     expect(
       await bg.evaluate((e) => Math.abs(e.clientHeight - e.querySelector('img')!.clientHeight)),
