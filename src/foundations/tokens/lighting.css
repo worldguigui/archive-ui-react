@@ -4,10 +4,6 @@
  * 不得用于现代 SaaS 式的彩色渐变按钮。
  */
 :root {
-  /* 阴影衰减 */
-  --au-shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.25);
-  --au-shadow-deep: 0 12px 36px rgba(0, 0, 0, 0.45);
-
   /* 局部辉光（选中 / 强调态使用，克制） */
   --au-glow-gold: 0 0 18px rgba(177, 138, 85, 0.18);
   --au-glow-oxide: 0 0 20px rgba(166, 83, 50, 0.2);

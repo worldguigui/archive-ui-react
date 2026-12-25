@@ -13,7 +13,7 @@
 }
 .au-badge--accent {
   --au-mark-color: var(--au-color-text-accent);
-  --au-mark-border: var(--au-color-accent-primary);
+  --au-mark-border: var(--au-color-text-accent);
 }
 .au-badge--gold {
   --au-mark-color: var(--au-color-text-gold);

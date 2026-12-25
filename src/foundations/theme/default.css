@@ -29,7 +29,7 @@
     transparent 38%,
     rgba(14, 13, 12, 0.14)
   );
-  --au-shadow-surface: 0 8px 26px rgba(6, 12, 16, 0.09);
+  --au-shadow-surface: 0 8px 26px rgba(15, 13, 11, 0.09);
   --au-gradient-canvas: linear-gradient(
     130deg,
     rgba(78, 85, 89, 0.16),
@@ -191,6 +191,9 @@
 :root,
 [data-theme='dark'],
 [data-theme='light'] {
+  --au-shadow-soft: 0 4px 16px color-mix(in srgb, var(--au-color-shadow) 56%, transparent);
+  --au-shadow-deep: 0 12px 36px var(--au-color-shadow);
+
   /* 宿主可在同一主题节点给出环境色。只影响哑光表面、结构线和交互反光。 */
   --au-color-ambient: initial;
   --au-color-air-clear: #58779c;

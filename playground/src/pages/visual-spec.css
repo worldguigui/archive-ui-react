@@ -1,8 +1,3 @@
-/*
- * 阶段一视觉决策原型。只用于 Playground 评审，使用 pg- 前缀与局部变量。
- * 不修改组件库 Token；状态色为待审核候选值。
- */
-
 .pg-visual-spec {
   display: flex;
   flex-direction: column;
@@ -57,25 +52,7 @@
   line-height: var(--au-line-height-normal);
 }
 
-/* ---------- Status colors: prototype-only candidate values ---------- */
-
 .pg-vs-theme {
-  --pg-status-success-text: #c3cbb4;
-  --pg-status-success-bg: #2b3228;
-  --pg-status-success-border: #7c8a68;
-  --pg-status-warning-text: #d8b77f;
-  --pg-status-warning-bg: #3a2f22;
-  --pg-status-warning-border: #b18a55;
-  --pg-status-danger-text: #e09a7c;
-  --pg-status-danger-bg: #3b2621;
-  --pg-status-danger-border: #b25c3e;
-  --pg-status-info-text: #afc2cc;
-  --pg-status-info-bg: #2b3032;
-  --pg-status-info-border: #6f8797;
-  --pg-disabled-text: #8b8377;
-  --pg-disabled-bg: #211d1a;
-  --pg-disabled-border: #3a332e;
-
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -84,24 +61,6 @@
   border: var(--au-border-width-hairline) solid var(--au-color-border-subtle);
   background-color: var(--au-color-bg-canvas);
   color: var(--au-color-text-primary);
-}
-
-.pg-vs-theme[data-theme='light'] {
-  --pg-status-success-text: #4e5b42;
-  --pg-status-success-bg: #e8ecdf;
-  --pg-status-success-border: #7a8767;
-  --pg-status-warning-text: #7a5a28;
-  --pg-status-warning-bg: #f4ead8;
-  --pg-status-warning-border: #8a6b3e;
-  --pg-status-danger-text: #8c3e26;
-  --pg-status-danger-bg: #f4e4dc;
-  --pg-status-danger-border: #b25c3e;
-  --pg-status-info-text: #3f5563;
-  --pg-status-info-bg: #e6edf0;
-  --pg-status-info-border: #6f8797;
-  --pg-disabled-text: #766a59;
-  --pg-disabled-bg: #ede6d7;
-  --pg-disabled-border: #c9bca6;
 }
 
 .pg-vs-themes {
@@ -153,24 +112,24 @@
 }
 
 .pg-vs-badge--success {
-  color: var(--pg-status-success-text);
-  border-color: var(--pg-status-success-border);
-  background-color: color-mix(in srgb, var(--pg-status-success-bg) 52%, transparent);
+  color: var(--au-color-status-success-text);
+  border-color: var(--au-color-status-success-border);
+  background-color: color-mix(in srgb, var(--au-color-status-success-bg) 52%, transparent);
 }
 .pg-vs-badge--warning {
-  color: var(--pg-status-warning-text);
-  border-color: var(--pg-status-warning-border);
-  background-color: color-mix(in srgb, var(--pg-status-warning-bg) 60%, transparent);
+  color: var(--au-color-status-warning-text);
+  border-color: var(--au-color-status-warning-border);
+  background-color: color-mix(in srgb, var(--au-color-status-warning-bg) 60%, transparent);
 }
 .pg-vs-badge--danger {
-  color: var(--pg-status-danger-text);
-  border-color: var(--pg-status-danger-border);
-  background-color: color-mix(in srgb, var(--pg-status-danger-bg) 55%, transparent);
+  color: var(--au-color-status-danger-text);
+  border-color: var(--au-color-status-danger-border);
+  background-color: color-mix(in srgb, var(--au-color-status-danger-bg) 55%, transparent);
 }
 .pg-vs-badge--info {
-  color: var(--pg-status-info-text);
-  border-color: var(--pg-status-info-border);
-  background-color: color-mix(in srgb, var(--pg-status-info-bg) 55%, transparent);
+  color: var(--au-color-status-info-text);
+  border-color: var(--au-color-status-info-border);
+  background-color: color-mix(in srgb, var(--au-color-status-info-bg) 55%, transparent);
 }
 
 .pg-vs-alerts {
@@ -183,9 +142,9 @@
   align-items: flex-start;
   gap: 10px;
   padding: 10px 12px;
-  border: var(--au-border-width-hairline) solid var(--pg-status-info-border);
+  border: var(--au-border-width-hairline) solid var(--au-color-status-info-border);
   border-left-width: 2px;
-  background-color: var(--pg-status-info-bg);
+  background-color: var(--au-color-status-info-bg);
   color: var(--au-color-text-primary);
 }
 
@@ -223,24 +182,24 @@
 }
 
 .pg-vs-alert--success {
-  border-color: var(--pg-status-success-border);
-  background-color: var(--pg-status-success-bg);
-  color: var(--pg-status-success-text);
+  border-color: var(--au-color-status-success-border);
+  background-color: var(--au-color-status-success-bg);
+  color: var(--au-color-status-success-text);
 }
 .pg-vs-alert--warning {
-  border-color: var(--pg-status-warning-border);
-  background-color: var(--pg-status-warning-bg);
-  color: var(--pg-status-warning-text);
+  border-color: var(--au-color-status-warning-border);
+  background-color: var(--au-color-status-warning-bg);
+  color: var(--au-color-status-warning-text);
 }
 .pg-vs-alert--danger {
-  border-color: var(--pg-status-danger-border);
-  background-color: var(--pg-status-danger-bg);
-  color: var(--pg-status-danger-text);
+  border-color: var(--au-color-status-danger-border);
+  background-color: var(--au-color-status-danger-bg);
+  color: var(--au-color-status-danger-text);
 }
 .pg-vs-alert--info {
-  border-color: var(--pg-status-info-border);
-  background-color: var(--pg-status-info-bg);
-  color: var(--pg-status-info-text);
+  border-color: var(--au-color-status-info-border);
+  background-color: var(--au-color-status-info-bg);
+  color: var(--au-color-status-info-text);
 }
 
 .pg-vs-toasts {
@@ -303,28 +262,28 @@
 }
 
 .pg-vs-toast--success {
-  border-left-color: var(--pg-status-success-border);
+  border-left-color: var(--au-color-status-success-border);
 }
 .pg-vs-toast--success .pg-vs-toast__mark {
-  color: var(--pg-status-success-text);
+  color: var(--au-color-status-success-text);
 }
 .pg-vs-toast--warning {
-  border-left-color: var(--pg-status-warning-border);
+  border-left-color: var(--au-color-status-warning-border);
 }
 .pg-vs-toast--warning .pg-vs-toast__mark {
-  color: var(--pg-status-warning-text);
+  color: var(--au-color-status-warning-text);
 }
 .pg-vs-toast--danger {
-  border-left-color: var(--pg-status-danger-border);
+  border-left-color: var(--au-color-status-danger-border);
 }
 .pg-vs-toast--danger .pg-vs-toast__mark {
-  color: var(--pg-status-danger-text);
+  color: var(--au-color-status-danger-text);
 }
 .pg-vs-toast--info {
-  border-left-color: var(--pg-status-info-border);
+  border-left-color: var(--au-color-status-info-border);
 }
 .pg-vs-toast--info .pg-vs-toast__mark {
-  color: var(--pg-status-info-text);
+  color: var(--au-color-status-info-text);
 }
 
 .pg-vs-disabled {
@@ -338,9 +297,9 @@
 .pg-vs-disabled button,
 .pg-vs-disabled__field {
   padding: 5px 9px;
-  border: var(--au-border-width-hairline) solid var(--pg-disabled-border);
-  background-color: var(--pg-disabled-bg);
-  color: var(--pg-disabled-text);
+  border: var(--au-border-width-hairline) solid var(--au-color-border-disabled);
+  background-color: var(--au-color-bg-disabled);
+  color: var(--au-color-text-disabled);
   font-family: var(--au-font-family-ui);
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -578,8 +537,8 @@
   display: flex;
   gap: 7px;
   padding: 7px;
-  background: #151310;
-  border: 1px solid rgba(232, 224, 209, 0.15);
+  background: var(--au-film-frame-base);
+  border: 1px solid var(--au-film-frame-edge);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 
@@ -596,7 +555,7 @@
   width: 9px;
   height: 14px;
   border-radius: 2px;
-  background: rgba(232, 224, 209, 0.16);
+  background: var(--au-film-frame-perforation);
 }
 
 .pg-vs-film__media {

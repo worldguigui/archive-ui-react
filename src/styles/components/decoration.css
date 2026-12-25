@@ -57,7 +57,7 @@
   font-size: var(--au-font-size-body);
 }
 .au-stamp[data-tone='accent'] {
-  color: var(--au-color-accent-primary);
+  color: var(--au-color-text-accent);
 }
 .au-stamp[data-tone='gold'] {
   color: var(--au-color-text-gold);

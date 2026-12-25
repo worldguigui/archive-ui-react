@@ -169,7 +169,7 @@
   font-weight: var(--au-font-weight-medium);
 }
 .au-alert[data-tone='accent'] {
-  --au-notice: var(--au-color-accent-primary);
+  --au-notice: var(--au-color-text-accent);
 }
 .au-alert[data-tone='gold'] {
   --au-notice: var(--au-color-text-gold);
@@ -260,7 +260,7 @@
   --au-progress-color: var(--au-color-text-gold);
 }
 :is(.au-progress, .au-statistic)[data-tone='accent'] {
-  --au-progress-color: var(--au-color-accent-primary);
+  --au-progress-color: var(--au-color-text-accent);
 }
 .au-progress__rail {
   flex: 1;
