@@ -1,3 +1,4 @@
+import { useConfirm } from '../feedback/useConfirm';
 import { ScopedPortal, useReducedMotion } from '../../foundations/FontScope';
 import {
   forwardRef,
@@ -325,6 +326,26 @@ export function Notification({
   const [show, set] = useValue(open, defaultOpen, onOpenChange);
   const [hover, hovering] = useState(false);
   const [focus, focusing] = useState(false);
+  const [region, setRegion] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!show) return;
+    const root = portalContainer ?? document.body;
+    let stack = root.querySelector<HTMLElement>(':scope > .au-notification-region');
+    if (!stack) {
+      stack = root.ownerDocument.createElement('div');
+      stack.className = 'au-toast-region au-notification-region';
+      stack.dataset.placement = 'top-right';
+      root.append(stack);
+    }
+    setRegion(stack);
+    const target = stack;
+    return () => {
+      setRegion(null);
+      queueMicrotask(() => {
+        if (!target.childElementCount) target.remove();
+      });
+    };
+  }, [show, portalContainer]);
   const paused = hover || focus;
   const close = useRef(set);
   useEffect(() => {
@@ -341,11 +362,9 @@ export function Notification({
     const timer = setTimeout(() => close.current(false), duration);
     return () => clearTimeout(timer);
   }, [show, duration, paused]);
-  return show ? (
-    <ScopedPortal root={portalContainer ?? undefined}>
+  return show && region ? (
+    <ScopedPortal root={region}>
       <div
-        className="au-toast-region"
-        data-placement="top-right"
         onMouseEnter={() => hovering(true)}
         onMouseLeave={() => hovering(false)}
         onFocus={() => focusing(true)}
@@ -373,6 +392,7 @@ export interface PopconfirmProps extends Omit<PopoverProps, 'children'> {
   confirmText?: string;
   cancelText?: string;
   onConfirm: () => void;
+  onConfirmError?: (error: unknown) => void;
   onCancel?: () => void;
 }
 export function Popconfirm({
@@ -380,6 +400,7 @@ export function Popconfirm({
   confirmText = '确认',
   cancelText = '取消',
   onConfirm,
+  onConfirmError,
   onCancel,
   open,
   defaultOpen = false,
@@ -388,6 +409,7 @@ export function Popconfirm({
   ...rest
 }: PopconfirmProps) {
   const [show, set] = useValue(open, defaultOpen, onOpenChange);
+  const { busy, run } = useConfirm(show, onConfirm, () => set(false), onConfirmError);
   const id = useId();
   return (
     <Popover
@@ -395,26 +417,23 @@ export function Popconfirm({
       aria-labelledby={id}
       {...rest}
       open={show}
-      onOpenChange={set}
+      onOpenChange={busy ? undefined : set}
       className={cn('au-popconfirm', className)}
     >
       <div id={id}>{title}</div>
       <div className="au-popconfirm__actions">
         <Button
           variant="ghost"
+          disabled={busy}
           onClick={() => {
+            if (busy) return;
             onCancel?.();
             set(false);
           }}
         >
           {cancelText}
         </Button>
-        <Button
-          onClick={() => {
-            onConfirm();
-            set(false);
-          }}
-        >
+        <Button loading={busy} onClick={run}>
           {confirmText}
         </Button>
       </div>

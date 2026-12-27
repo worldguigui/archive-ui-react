@@ -2,6 +2,7 @@ import { createRef } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { it, expect, vi } from 'vitest';
 import {
+  Form,
   Input,
   FormField,
   Checkbox,
@@ -71,4 +72,58 @@ it('滑块连续按键结束时只提交一次', () => {
   expect(commit).not.toHaveBeenCalled();
   fireEvent.keyUp(slider, { key: 'ArrowRight' });
   expect(commit).toHaveBeenCalledExactlyOnceWith(12);
+});
+
+it('数字输入在 Enter、直接 FormData 和脚本提交时不泄漏草稿', () => {
+  const finish = vi.fn(),
+    change = vi.fn();
+  const { container } = render(
+    <Form onFinish={finish}>
+      <NumberInput
+        name="qty"
+        defaultValue={2}
+        min={1}
+        max={20}
+        precision={2}
+        onValueChange={change}
+      />
+      <button type="submit">提交</button>
+    </Form>,
+  );
+  const input = screen.getByRole('spinbutton');
+  const form = container.querySelector('form')!;
+  for (const [text, expected] of [
+    ['abc', '2'],
+    ['999.123', '20'],
+    ['3.14159', '3.14'],
+    ['', ''],
+  ]) {
+    fireEvent.change(input, { target: { value: text } });
+    expect(new FormData(form).getAll('qty')).toEqual([expected]);
+    fireEvent.submit(form);
+    expect(finish.mock.lastCall![0].getAll('qty')).toEqual([expected]);
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(input).toHaveValue(expected);
+    fireEvent.blur(input);
+  }
+  expect(change.mock.calls).toEqual([[999.12], [20], [3.14], [null]]);
+});
+it('数字控件尊重外控拒绝、输入法、同名值和不钳制选项', () => {
+  const { container } = render(
+    <form>
+      <NumberInput value={3} name="n" />
+      <NumberInput name="n" max={5} clampOnBlur={false} allowEmpty={false} defaultValue={1} />
+      <NumberInput name="n" disabled defaultValue={7} />
+    </form>,
+  );
+  const [fixed, free] = screen.getAllByRole('spinbutton');
+  fireEvent.change(fixed, { target: { value: '89' } });
+  fireEvent.keyDown(fixed, { key: 'Enter', isComposing: true });
+  expect(fixed).toHaveValue('89');
+  fireEvent.keyDown(fixed, { key: 'Enter' });
+  expect(fixed).toHaveValue('3');
+  fireEvent.change(free, { target: { value: '88' } });
+  fireEvent.change(free, { target: { value: '' } });
+  fireEvent.keyDown(free, { key: 'Enter' });
+  expect(new FormData(container.querySelector('form')!).getAll('n')).toEqual(['3', '88']);
 });

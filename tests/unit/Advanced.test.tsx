@@ -117,3 +117,30 @@ it('布局保持语义与可控尺寸', () => {
   expect(onSizeChange).toHaveBeenCalledWith(215);
   expect(screen.getByRole('separator')).toHaveAttribute('aria-valuenow', '210');
 });
+it('选择器必填、原生重置与规则错误聚焦', async () => {
+  const { container, rerender } = render(
+    <AU.Form rules={{ s: (d) => (d.get('s') ? undefined : '尚未选择') }}>
+      <AU.Select name="s" options={[{ label: '甲', value: 'a' }]} />
+      <button>保存</button>
+    </AU.Form>,
+  );
+  fireEvent.click(screen.getByText('保存'));
+  await screen.findByRole('alert');
+  expect(screen.getByRole('combobox')).toHaveFocus();
+  fireEvent.click(screen.getByRole('combobox'));
+  fireEvent.click(await screen.findByRole('option', { name: '甲' }));
+  expect(screen.queryByRole('alert')).toBeNull();
+  rerender(
+    <AU.Form>
+      <AU.Select required name="s" options={[{ label: '甲', value: 'a' }]} />
+      <AU.DatePicker required name="d" defaultValue="2026-05-01" />
+      <button type="reset">重置</button>
+    </AU.Form>,
+  );
+  const form = container.querySelector('form')!;
+  expect(form.checkValidity()).toBe(true);
+  fireEvent.click(screen.getByText('重置'));
+  await screen.findByText('请选择');
+  expect(form.matches(':invalid')).toBe(true);
+  expect(new FormData(form).get('s')).toBe('');
+});

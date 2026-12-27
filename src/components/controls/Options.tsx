@@ -32,7 +32,9 @@ export function Rate({
   className,
   ...rest
 }: RateProps) {
-  const [score, set] = useValue(value, defaultValue, onValueChange);
+  max = Number.isFinite(max) ? Math.max(1, Math.floor(max)) : 5;
+  const [raw, set] = useValue(value, defaultValue, onValueChange);
+  const score = Number.isFinite(raw) ? Math.max(0, Math.min(max, Math.round(raw))) : 0;
   return (
     <div role="radiogroup" aria-label="评分" {...rest} className={cn('au-rate', className)}>
       {Array.from({ length: max }, (_, i) => i + 1).map((n) => (

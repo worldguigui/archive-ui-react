@@ -29,10 +29,10 @@
 <summary>适用边界</summary>
 
 - 不加载数据、不做排序/筛选；只发页码变化。
-- 不内置每页条数选择；`pageSize` 由调用方控制。
+- 同时传入 pageSizeOptions 和 onPageSizeChange 可更改每页条数。pageSize 由调用方控制。
 - 不内置虚拟滚动；大数据集性能由数据层解决。
 - 不自动修正父级的越界页码（避免渲染期副作用）；只做视觉钳制并警告。
-- 不提供“跳至页码”输入框；等待独立需求。
+- showQuickJumper 开启跳页输入，按回车提交。
 
 </details>
 
@@ -93,7 +93,7 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onCh
 - `total=0` 时仍显示 1 页，但所有页码置灰并禁用（没有可浏览数据）；范围显示 `[0, 0]`。
 - 当前页钳制到 `1..pageCount`；受控值越界时只影响显示，开发环境警告，不自动回调。
 - 范围：`start = total === 0 ? 0 : (page - 1) * pageSize + 1`，`end = Math.min(page * pageSize, total)`。
-- 省略号不是按钮；点击省略号不跳转（不内置跳页）。
+- 点击省略号不跳转。
 - 页码按钮数量受 `siblingCount` / `boundaryCount` 控制；极端参数可能导致重叠，需去重。
 
 ## 事件与状态
@@ -115,9 +115,9 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onCh
 
 ## 组合与扩展
 
-- 与 Table 组合时，分页在表格外；Table 不内置分页。
+- 可独立渲染，也可通过 Table 的 pagination 配置使用。
 - 每页条数选择由调用方用 Select 组合，改变 pageSize 时通常重置到第 1 页（调用方负责）。
-- 不提供跳页输入；需要时在旁组合 FormField/Input。
+- 跳页输入按页码范围钳制整数。
 - 不把 Pagination 用作 Steps 或 Tab。
 
 ## 无障碍

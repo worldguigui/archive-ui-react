@@ -59,6 +59,8 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 's
   src: string;
   alt: string;
   ratio?: number | string;
+  focalPoint?: readonly [number, number];
+  loadingPlaceholder?: ReactNode;
   fit?: 'cover' | 'contain' | 'fill' | 'none' | 'scale-down';
   treatment?: import('../../foundations/imageRecipe').ImageTreatment;
   onTreatmentError?: (error: Error) => void;
@@ -174,6 +176,10 @@ export interface TableProps<Row> extends Omit<TableHTMLAttributes<HTMLTableEleme
   columns: readonly TableColumn<Row>[];
   data: readonly Row[];
   rowKey: (row: Row, rowIndex: number) => TableKey;
+  pagination?: Omit<import('../navigation').PaginationProps, 'total'> & {
+    total?: number;
+    remote?: boolean;
+  };
   filters?: Readonly<Record<string, string>>;
   renderExpanded?: (row: Row) => ReactNode;
   expandedKeys?: readonly TableKey[];

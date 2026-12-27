@@ -1,17 +1,87 @@
-import { forwardRef, useState } from 'react';
+import { useMergeRefs } from '@floating-ui/react';
+import { useFormReset } from './state';
+import { forwardRef, useState, useRef } from 'react';
 import { cn } from '../../foundations/utilities/cn';
 import { useValue, clamp } from './state';
 import type { InputProps, TextareaProps, NumberInputProps } from './types';
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { size = 'md', invalid, fullWidth, prefix, suffix, className, style, type = 'text', ...rest },
+  {
+    size = 'md',
+    invalid,
+    fullWidth,
+    prefix,
+    suffix,
+    className,
+    style,
+    type = 'text',
+    clearable,
+    showPassword,
+    showCount,
+    ...rest
+  },
   ref,
 ) {
+  const node = useRef<HTMLInputElement>(null);
+  const merged = useMergeRefs([ref, node]);
+  const [visible, reveal] = useState(false);
+  const [local, setLocal] = useState(rest.defaultValue ?? '');
+  const text = rest.value ?? local;
+  useFormReset(node, () => {
+    setLocal(rest.defaultValue ?? '');
+    reveal(false);
+  });
   if (import.meta.env.DEV && invalid !== undefined && rest['aria-invalid'] !== undefined)
     console.warn('Input 优先使用 aria-invalid');
   return (
     <div className={cn('au-input', className)} data-size={size} data-wide={fullWidth} style={style}>
       {prefix}
-      <input className="au-input__control" ref={ref} type={type} aria-invalid={invalid} {...rest} />
+      <input
+        className="au-input__control"
+        ref={merged}
+        type={visible && type === 'password' && showPassword ? 'text' : type}
+        aria-invalid={invalid}
+        {...rest}
+        onChange={(e) => {
+          if (clearable || showCount) setLocal(e.target.value);
+          rest.onChange?.(e);
+        }}
+      />
+      {showCount && (
+        <span className="au-input__count">
+          {text.length}
+          {rest.maxLength != null && '/' + rest.maxLength}
+        </span>
+      )}
+      {clearable && text && !rest.disabled && !rest.readOnly && (
+        <button
+          type="button"
+          className="au-input__action"
+          aria-label="清空输入"
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => {
+            const field = node.current!;
+            field.focus();
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(
+              field,
+              '',
+            );
+            field.dispatchEvent(new Event('input', { bubbles: true }));
+          }}
+        >
+          ×
+        </button>
+      )}
+      {showPassword && type === 'password' && (
+        <button
+          type="button"
+          className="au-input__action"
+          disabled={rest.disabled}
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => reveal(!visible)}
+        >
+          {visible ? '隐藏密码' : '显示密码'}
+        </button>
+      )}
       {suffix}
     </div>
   );
@@ -56,6 +126,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     decrementLabel = '减少',
     onBlur,
     onKeyDown,
+    name,
     disabled,
     readOnly,
     ...rest
@@ -66,7 +137,13 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     if (import.meta.env.DEV) console.warn('NumberInput min 不能大于 max');
     max = min;
   }
-  const [current, set] = useValue(value, defaultValue, onValueChange);
+  const [current, set, reset] = useValue(value, defaultValue, onValueChange);
+  const input = useRef<HTMLInputElement>(null);
+  const merged = useMergeRefs([input, ref]);
+  useFormReset(input, () => {
+    reset();
+    edit(null);
+  });
   const [draft, edit] = useState<{
     text: string;
     source: number | null;
@@ -81,6 +158,19 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const bound = (v: number) => clamp(round(v), min ?? -Infinity, max ?? Infinity);
   const parse = (s: string) =>
     /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s) && Number.isFinite(Number(s)) ? round(Number(s)) : null;
+  // 编辑文本可包含负号、未完成的小数或被受控方拒绝的值。表单只读取已接受的数值。
+  const committed =
+    current == null || !Number.isFinite(current)
+      ? null
+      : clampOnBlur
+        ? bound(current)
+        : round(current);
+  const submitValue = String(committed ?? '');
+  const useMirror = !!name && text !== submitValue;
+  function commit() {
+    edit(null);
+    if (!readOnly && !disabled && committed !== null) set(committed);
+  }
   function adjust(direction: number) {
     if (readOnly || disabled || step <= 0) return;
     const n = bound((current ?? 0) + step * direction);
@@ -98,7 +188,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
     >
       {prefix}
       <input
-        ref={ref}
+        ref={merged}
+        data-au-field={name}
         className="au-number-input__control"
         role="spinbutton"
         inputMode="decimal"
@@ -109,6 +200,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         disabled={disabled}
         readOnly={readOnly}
         {...rest}
+        name={useMirror ? undefined : name}
         value={text}
         onChange={(e) => {
           const s = e.target.value;
@@ -117,21 +209,24 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
           if (target !== null || (!s && allowEmpty)) set(target);
         }}
         onBlur={(e) => {
-          const n = parse(text);
-          const next = n === null ? current : clampOnBlur ? bound(n) : n;
-          edit(null);
-          if (n !== null) set(next);
-          e.currentTarget.value = String((value === undefined ? next : current) ?? '');
+          commit();
+          e.currentTarget.value =
+            value === undefined && !readOnly ? submitValue : String(current ?? '');
           onBlur?.(e);
         }}
         onKeyDown={(e) => {
           onKeyDown?.(e);
-          if (!e.defaultPrevented && !readOnly && ['ArrowUp', 'ArrowDown'].includes(e.key)) {
+          if (e.defaultPrevented || readOnly || e.nativeEvent.isComposing) return;
+          if (e.key === 'Enter') commit();
+          if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
             e.preventDefault();
             adjust((e.key === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 10 : 1));
           }
         }}
       />
+      {useMirror && (
+        <input type="hidden" name={name} form={rest.form} disabled={disabled} value={submitValue} />
+      )}
       {suffix}
       {stepper &&
         [-1, 1].map((d) => (

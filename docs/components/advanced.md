@@ -2,6 +2,10 @@
 
 [图录](http://localhost:5173/#components) · [公开清单](inventory.md)
 
+[SideMenu 与 Aside 联动](navigation/side-menu.md) · [手记示例](http://localhost:5173/#components/side-menu)
+
+Select 与 DatePicker 的 required 参与浏览器原生约束验证。需要完全由 rules 校验时设置 Form noValidate。原生 reset 也会重置非受控的 Select 和 DatePicker。
+
 ## M5 · [征稿设置](http://localhost:5173/#components/input-group)
 
 [完整示例](../../playground/src/pages/SubmissionDemo.tsx) · [选择器类型](../../src/components/form/types.ts) · [复合控件](../../src/components/controls)

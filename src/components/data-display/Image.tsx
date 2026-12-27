@@ -13,12 +13,19 @@ export const ImageSurface = forwardRef<HTMLImageElement, ImageProps>(function Im
     fit = 'cover',
     treatment = 'none',
     fallback,
+    focalPoint,
+    loadingPlaceholder,
+    onLoad,
     onError,
     onTreatmentError,
     ...img
   },
   ref,
 ) {
+  const [loaded, ready] = useState(false);
+  const point = (v = 50) => (Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : 50);
+  const x = point(focalPoint?.[0]),
+    y = point(focalPoint?.[1]);
   const [error, setFailed] = useState(!src?.trim());
   const node = useRef<HTMLImageElement>(null);
   const merged = useMergeRefs([node, ref]);
@@ -40,14 +47,32 @@ export const ImageSurface = forwardRef<HTMLImageElement, ImageProps>(function Im
             ref={merged}
             src={src}
             alt={alt}
-            style={{ objectFit: fit, height: aspectRatio ? '100%' : undefined }}
+            onLoad={(e) => {
+              ready(true);
+              onLoad?.(e);
+            }}
+            style={{
+              objectPosition: focalPoint ? x + '% ' + y + '%' : undefined,
+              objectFit: fit,
+              height: aspectRatio ? '100%' : undefined,
+            }}
             onError={(event) => {
               setFailed(true);
               onError?.(event);
             }}
           />
+          {!loaded && loadingPlaceholder != null && (
+            <div className="au-image__placeholder">{loadingPlaceholder}</div>
+          )}
           {treatment !== 'none' && (
-            <RecipeCanvas image={node} fit={fit} recipe={treatment} onError={onTreatmentError} />
+            <RecipeCanvas
+              x={x}
+              y={y}
+              image={node}
+              fit={fit}
+              recipe={treatment}
+              onError={onTreatmentError}
+            />
           )}
         </>
       )}

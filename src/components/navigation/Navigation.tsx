@@ -98,6 +98,9 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
   {
     total,
     pageSize,
+    pageSizeOptions,
+    onPageSizeChange,
+    showQuickJumper,
     page,
     defaultPage = 1,
     onPageChange,
@@ -182,6 +185,46 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
         </span>
       )}
       {buttons}
+      {pageSizeOptions?.length && onPageSizeChange ? (
+        <select
+          className="au-pagination__size"
+          aria-label="每页条数"
+          value={per}
+          disabled={disabled}
+          onChange={(e) => {
+            onPageSizeChange(Number(e.target.value));
+            set(1);
+          }}
+        >
+          {Array.from(new Set([...pageSizeOptions, per]))
+            .filter((n) => Number.isInteger(n) && n > 0)
+            .map((n) => (
+              <option key={n} value={n}>
+                {n} 条/页
+              </option>
+            ))}
+        </select>
+      ) : null}
+      {showQuickJumper && (
+        <label>
+          跳至{' '}
+          <input
+            className="au-pagination__jump"
+            aria-label="跳转页码"
+            inputMode="numeric"
+            disabled={disabled}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+                e.preventDefault();
+                const n = Number(e.currentTarget.value);
+                if (e.currentTarget.value.trim() && Number.isInteger(n))
+                  set(Math.max(1, Math.min(end, n)));
+                e.currentTarget.value = '';
+              }
+            }}
+          />
+        </label>
+      )}
     </nav>
   );
 });

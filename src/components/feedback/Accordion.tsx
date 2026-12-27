@@ -1,4 +1,6 @@
 import {
+  Children,
+  isValidElement,
   forwardRef,
   useState,
   createContext,
@@ -32,6 +34,16 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Acc
     className,
     ...rest
   } = props;
+  if (import.meta.env.DEV) {
+    const ids = new Set<string>();
+    Children.forEach(props.children, (child) => {
+      if (isValidElement<AccordionItemProps>(child) && child.type === AccordionItem) {
+        if (ids.has(child.props.value))
+          console.warn('AccordionItem 的 value 重复', child.props.value);
+        ids.add(child.props.value);
+      }
+    });
+  }
   const [local, set] = useState(defaultValue);
   const active = value === undefined ? local : value;
   const expanded = Array.isArray(active) ? active : active == null ? [] : [active];

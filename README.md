@@ -21,7 +21,7 @@ pnpm dev
 
 ## 已实现的组件
 
-[统一图录](http://localhost:5173/#components)有 100 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互、应用布局和字体作用域。[字体与调色](http://localhost:5173/#components/font-scope)可以整页试用预设、对比画稿并保存[图片配方](docs/components/visual-specs/image-recipe.md)。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[图文合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
+[统一图录](http://localhost:5173/#components)有 101 个公开条目。[进阶组件](docs/components/advanced.md)介绍复合表单、数据交互、应用布局和字体作用域。[字体与调色](http://localhost:5173/#components/font-scope)可以整页试用预设、对比画稿并保存[图片配方](docs/components/visual-specs/image-recipe.md)。[内容工作台](http://localhost:5173/#components/container)演示布局、编辑与发布流程。[图文合订本](http://localhost:5173/#components/archive-header)是业务组合示例。
 
 | 类别 | 组件 |
 | --- | --- |
@@ -41,7 +41,7 @@ pnpm dev
 | 表单字段 | FormField |
 | [浮层与菜单](http://localhost:5173/#components/popover) | Popover、Dialog、AlertDialog、DropdownMenu、ContextMenu、Menu |
 | [反馈](http://localhost:5173/#components/alert) | Alert、ToastProvider 与 useToast、Progress、Accordion |
-| [导航](http://localhost:5173/#components/navigation-menu) | NavigationMenu、Tabs、Breadcrumb、Steps、Pagination |
+| [导航](http://localhost:5173/#components/navigation-menu) | NavigationMenu、SideMenu、Tabs、Breadcrumb、Steps、Pagination |
 | [资料与图像](http://localhost:5173/#components/card) | Panel、Card、Image、Descriptions、Statistic、Empty |
 | [目录与数据](http://localhost:5173/#components/table) | List、Table、Tree、Timeline |
 | [排版与装饰](http://localhost:5173/#components/archive-cover) | TableOfContents、Cover、Stamp、FilmFrame |
@@ -163,6 +163,14 @@ archive-ui-react/
 ```
 
 ## 版本变更
+
+### v1.1.0 组件交互与表单可靠性
+
+- 修正 NumberInput 提交值，完善字段校验、错误关联和重置。
+- 新增可折叠侧栏与 SideMenu，支持标签关闭、保留草稿、表格分页和初始展开树节点加载。
+- 支持图片加载占位、预览调色、异步确认、关闭拦截与通知堆叠。
+
+[升级说明与组合示例](docs/components/usage-1.1.md)
 
 ### v1.0.9 2026-12-24 主题一致性
 

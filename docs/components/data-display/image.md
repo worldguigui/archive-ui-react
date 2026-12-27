@@ -96,7 +96,7 @@ export interface ImageProps
 
 - `onLoad` / `onError` 原生，组件内部也监听错误以切换回退；用户回调在内部处理后调用。
 - 状态：Loading、Loaded、Error/Fallback。
-- 无交互状态；点击/预览不内置。
+- 支持 loadingPlaceholder 与 focalPoint，预览使用独立 ImagePreview，详见[图片用法](../usage-1.1.md)。
 - 不做骨架屏；加载占位由外层 Skeleton 或 fallback 控制。
 
 ## 视觉

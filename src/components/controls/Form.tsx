@@ -1,4 +1,5 @@
-import { forwardRef, useState, useRef, Fragment, type FormHTMLAttributes } from 'react';
+import { forwardRef, useState, useRef, useCallback, type FormHTMLAttributes } from 'react';
+import { FormErrors, FormChange } from '../form/state';
 import { cn } from '../../foundations/utilities/cn';
 export type FormRule = (values: FormData) => string | undefined | Promise<string | undefined>;
 export interface FormProps extends FormHTMLAttributes<HTMLFormElement> {
@@ -12,13 +13,13 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
 ) {
   const revision = useRef(0);
   const [epoch, reset] = useState(0);
-  const [errors, report] = useState<string[]>([]);
+  const [errors, report] = useState(new Map<string, string>());
   const [busy, pending] = useState(false);
-  function invalidate() {
+  const invalidate = useCallback(() => {
     revision.current++;
     pending(false);
-    report([]);
-  }
+    report((prev) => (prev.size ? new Map<string, string>() : prev));
+  }, []);
   return (
     <form
       {...rest}
@@ -70,10 +71,20 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
             return;
           }
           pending(false);
-          const messages = result.filter((s): s is string => !!s);
+          const messages = new Map<string, string>();
+          const names = Object.keys(rules);
+          result.forEach((s, i) => {
+            if (s) messages.set(names[i], s);
+          });
           report(messages);
-          if (messages.length) {
-            const field = form.elements.namedItem(Object.keys(rules)[result.findIndex(Boolean)]);
+          if (messages.size) {
+            const name = names[result.findIndex(Boolean)];
+            const field = Array.from(form.elements).find(
+              (el) =>
+                el instanceof HTMLElement &&
+                !el.matches(':disabled, input[type="hidden"]') &&
+                (el.getAttribute('name') === name || el.dataset.auField === name),
+            );
             if (field instanceof HTMLElement) field.focus();
             return;
           }
@@ -81,10 +92,12 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
         onFinish?.(values);
       }}
     >
-      <Fragment key={epoch}>{children}</Fragment>
-      {errors.length > 0 && (
+      <FormChange.Provider key={epoch} value={rules ? invalidate : null}>
+        <FormErrors.Provider value={errors}>{children}</FormErrors.Provider>
+      </FormChange.Provider>
+      {errors.size > 0 && (
         <div className="au-form__errors" role="alert">
-          {errors.map((error, i) => (
+          {Array.from(errors.values()).map((error, i) => (
             <div key={i}>{error}</div>
           ))}
         </div>

@@ -1,4 +1,4 @@
-import { forwardRef, useRef, type ReactNode, type HTMLAttributes, type CSSProperties } from 'react';
+import { forwardRef, useRef, type ReactNode, type HTMLAttributes } from 'react';
 import { cn } from '../../foundations/utilities/cn';
 import { useValue } from '../../foundations/interaction/useValue';
 import { Button } from '../general';
@@ -43,28 +43,6 @@ export const Main = forwardRef<HTMLElement, MainProps>(function Main(
   ref,
 ) {
   return <Tag {...rest} ref={ref} className={cn('au-main', className)} />;
-});
-export interface AsideProps extends HTMLAttributes<HTMLElement> {
-  width?: CSSProperties['width'];
-  collapsed?: boolean;
-  collapsedContent?: ReactNode;
-}
-export const Aside = forwardRef<HTMLElement, AsideProps>(function Aside(
-  { width, collapsed, collapsedContent, className, style, children, ...rest },
-  ref,
-) {
-  return (
-    <aside
-      {...rest}
-      ref={ref}
-      className={cn('au-aside', className)}
-      data-collapsed={collapsed}
-      hidden={rest.hidden || (!!collapsed && collapsedContent == null)}
-      style={{ width: collapsed ? undefined : width, ...style }}
-    >
-      {collapsed ? collapsedContent : children}
-    </aside>
-  );
 });
 export interface PageHeaderProps extends Omit<HeaderProps, 'title'> {
   title: ReactNode;

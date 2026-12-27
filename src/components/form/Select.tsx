@@ -28,10 +28,10 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   },
   ref,
 ) {
-  const [selected, set] = useValue(value, defaultValue, onValueChange);
-  const [show, toggle] = useValue(open, defaultOpen, onOpenChange);
+  const [selected, set, resetSelected] = useValue(value, defaultValue, onValueChange);
+  const [show, toggle, resetOpen] = useValue(open, defaultOpen, onOpenChange);
 
-  const [many, update] = useValue<readonly string[]>(values, defaultValues, (v) =>
+  const [many, update, resetMany] = useValue<readonly string[]>(values, defaultValues, (v) =>
     onValuesChange?.([...v]),
   );
   const [query, filter] = useState('');
@@ -138,7 +138,15 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         {...props}
         ref={merged}
         multiple={multiple}
-        name={multiple ? undefined : name}
+        name={name}
+        values={multiple ? many : undefined}
+        resetField={() => {
+          resetSelected();
+          resetMany();
+          resetOpen();
+          filter('');
+          move(-1);
+        }}
         header={
           searchable || loadOptions ? (
             <input
@@ -225,11 +233,6 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           </Fragment>
         ))}
       </Picker>
-      {multiple &&
-        name &&
-        many.map((v) => (
-          <input key={v} type="hidden" disabled={props.disabled} name={name} value={v} />
-        ))}
     </>
   );
 });

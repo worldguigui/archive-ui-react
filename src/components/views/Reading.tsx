@@ -14,8 +14,21 @@ import { Dialog } from '../feedback';
 import { Button } from '../general';
 import { cn } from '../../foundations/utilities/cn';
 import { useValue } from '../../foundations/interaction/useValue';
+import { ImageSurface } from '../data-display/Image';
+import type { ImageProps } from '../data-display/contracts';
 export interface ImagePreviewProps {
-  images: readonly { src: string; alt: string }[];
+  loop?: boolean;
+  actions?: (index: number) => ReactNode;
+  images: readonly Pick<
+    ImageProps,
+    | 'src'
+    | 'alt'
+    | 'treatment'
+    | 'fallback'
+    | 'loadingPlaceholder'
+    | 'crossOrigin'
+    | 'onTreatmentError'
+  >[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
   index?: number;
@@ -24,6 +37,8 @@ export interface ImagePreviewProps {
 }
 export function ImagePreview({
   images,
+  loop = true,
+  actions,
   open,
   onOpenChange,
   index,
@@ -40,6 +55,7 @@ export function ImagePreview({
   }, [selected, open]);
   if (!images.length) return null;
   function step(by: number) {
+    if (!loop && (selected + by < 0 || selected + by >= images.length)) return;
     set((selected + by + images.length) % images.length);
   }
   return (
@@ -55,15 +71,27 @@ export function ImagePreview({
     >
       <div className="au-image-preview" tabIndex={0}>
         <div style={{ width: scale * 100 + '%', height: scale * 100 + '%' }}>
-          <img
+          <div
+            className="au-image-preview__frame"
             data-quarter={angle % 180 !== 0}
-            {...images[selected]}
             style={{ transform: 'rotate(' + angle + 'deg)' }}
-          />
+          >
+            <ImageSurface
+              data-quarter={angle % 180 !== 0}
+              key={images[selected].src}
+              {...images[selected]}
+              fit="contain"
+            />
+          </div>
         </div>
       </div>
       <div className="au-image-preview__bar">
-        <Button size="sm" variant="ghost" disabled={images.length === 1} onClick={() => step(-1)}>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={images.length === 1 || (!loop && selected === 0)}
+          onClick={() => step(-1)}
+        >
           上一幅
         </Button>
         <Button
@@ -81,9 +109,15 @@ export function ImagePreview({
         <Button size="sm" variant="ghost" onClick={() => rotate((angle + 90) % 360)}>
           旋转
         </Button>
-        <Button size="sm" variant="ghost" disabled={images.length === 1} onClick={() => step(1)}>
+        <Button
+          size="sm"
+          variant="ghost"
+          disabled={images.length === 1 || (!loop && selected === images.length - 1)}
+          onClick={() => step(1)}
+        >
           下一幅
         </Button>
+        {actions?.(selected)}
       </div>
     </Dialog>
   );

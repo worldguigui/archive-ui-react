@@ -1,10 +1,14 @@
 # 组件手册
 
+[1.1.0 交互更新与布局示例](usage-1.1.md)
+
 [进阶组件与组合示例](advanced.md)
 
 [文档导航](../README.md) · [本地预览](../playground.md) · [完整清单与职责](inventory.md) · [公共 API 约定](api-conventions.md)
 
 ## 现在可用
+
+[可折叠侧栏与多级导航](navigation/side-menu.md) · [动态标签页](navigation/tabs.md)
 
 [新增 27 个通用组件与旧版迁移说明](common.md) · [工作台](http://localhost:5173/#components/container)
 

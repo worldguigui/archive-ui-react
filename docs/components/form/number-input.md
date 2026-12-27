@@ -88,7 +88,8 @@ export interface NumberInputProps
 ## DOM 映射
 
 - 根：`<div class="au-number-input">`；`className` / `style` 作用于根。
-- 内部 `<input>`：`id`、`name`、`required`、`disabled`、`aria-*`、`onFocus` / `onBlur` / `onKeyDown` 与其余 input 属性落到 input。
+- 内部 `<input>`：`id`、`required`、`disabled`、`aria-*`、`onFocus` / `onBlur` / `onKeyDown` 与其余 input 属性落到 input。
+- 草稿与提交值不一致时，name 临时转给同表单内的隐藏字段。FormData 只读取已接受的数值，默认按范围钳制。Enter 与失焦恢复规范显示。带步进器时保留最小编辑宽度。
 - `ref` 指向 input。
 - 加减按钮为 `<button type="button">`，不参与表单提交。
 - FormField.Control 注入的属性落到 input；标签可正常 `htmlFor`。

@@ -27,7 +27,7 @@
 <details>
 <summary>适用边界</summary>
 
-- 不提供触发器组件；打开/关闭由外部 Button 与 `open` 控制。
+- beforeClose 可按关闭原因同步或异步拦截，详见[反馈用法](../usage-1.1.md)。打开按钮由应用提供。
 - 不内置表单、滚动区域或底部按钮布局；`footer` 只提供插槽。
 - 不提供嵌套 Dialog 的自动关闭链；嵌套是允许的，由 LayerStack 管理层级。
 - V1 不开放 `material`；浮层表面等待专用视觉立项，不使用 paper/film 强纹理。

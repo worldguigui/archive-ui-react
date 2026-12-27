@@ -83,6 +83,7 @@ function Channels({
           {label}
           <input
             type="range"
+            aria-label={label}
             min={0}
             max={color ? 255 : i ? 59 : 23}
             value={parts[i]}

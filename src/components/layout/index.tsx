@@ -234,3 +234,4 @@ export const Splitter = forwardRef<HTMLDivElement, SplitterProps>(function Split
 });
 
 export * from './Frame';
+export { Aside, type AsideProps } from './Aside';

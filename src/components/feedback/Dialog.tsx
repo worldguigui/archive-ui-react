@@ -1,3 +1,4 @@
+import { useConfirm } from './useConfirm';
 import { ScopedPortal } from '../../foundations/FontScope';
 import { forwardRef, useId, useRef, useEffect } from 'react';
 import {
@@ -26,6 +27,7 @@ const Modal = forwardRef<HTMLDivElement, DialogProps & { alert?: boolean }>(func
     description,
     children,
     footer,
+    beforeClose,
     size = 'md',
     closeOnEscape = true,
     closeOnOutsideClick = true,
@@ -48,8 +50,35 @@ const Modal = forwardRef<HTMLDivElement, DialogProps & { alert?: boolean }>(func
     const active = (portalContainer?.ownerDocument ?? document).activeElement;
     if (active instanceof HTMLElement) opener.current = active;
   }, [visible, portalContainer]);
+  const guard = useRef<symbol | null>(null);
+  useEffect(
+    () => () => {
+      guard.current = null;
+    },
+    [visible],
+  );
+  async function dismissModal(reason: 'escape' | 'outside' | 'button') {
+    if (!beforeClose) {
+      set(false);
+      return;
+    }
+    if (guard.current) return;
+    const token = Symbol();
+    guard.current = token;
+    try {
+      if ((await beforeClose(reason)) && guard.current === token) set(false);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      if (guard.current === token) guard.current = null;
+    }
+  }
   const nodeId = useFloatingNodeId();
-  const { context, refs, elements } = useFloating({ open: visible, onOpenChange: set, nodeId });
+  const { context, refs, elements } = useFloating({
+    open: visible,
+    onOpenChange: (_, event) => void dismissModal(event?.type === 'keydown' ? 'escape' : 'outside'),
+    nodeId,
+  });
   const merge = useMergeRefs([refs.setFloating, ref]);
   const dismiss = useDismiss(context, {
     escapeKey: closeOnEscape,
@@ -95,7 +124,11 @@ const Modal = forwardRef<HTMLDivElement, DialogProps & { alert?: boolean }>(func
                   {title}
                 </h2>
                 {showCloseButton && (
-                  <IconButton size="sm" aria-label={closeLabel} onClick={() => set(false)}>
+                  <IconButton
+                    size="sm"
+                    aria-label={closeLabel}
+                    onClick={() => void dismissModal('button')}
+                  >
                     ×
                   </IconButton>
                 )}
@@ -134,6 +167,7 @@ export const AlertDialog = forwardRef<HTMLDivElement, AlertDialogProps>(function
     confirmText,
     cancelText = '取消',
     onConfirm,
+    onConfirmError,
     onCancel,
     loading = false,
     confirmDisabled = false,
@@ -147,6 +181,8 @@ export const AlertDialog = forwardRef<HTMLDivElement, AlertDialogProps>(function
   ref,
 ) {
   const [visible, set] = useValue(open, defaultOpen, onOpenChange);
+  const { busy, run } = useConfirm(visible, onConfirm, () => set(false), onConfirmError);
+  loading = loading || busy;
   const cancelRef = useRef<HTMLButtonElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
   if (import.meta.env.DEV && !confirmText.trim()) console.error('AlertDialog 需要确认动作名称');
@@ -189,8 +225,7 @@ export const AlertDialog = forwardRef<HTMLDivElement, AlertDialogProps>(function
               disabled={!loading && confirmDisabled}
               onClick={(event) => {
                 if (event.detail > 1 || loading || confirmDisabled) return;
-                onConfirm();
-                set(false);
+                run();
               }}
             >
               {confirmText}

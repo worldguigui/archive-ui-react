@@ -86,6 +86,9 @@ export interface InputProps extends Omit<
   InputHTMLAttributes<HTMLInputElement>,
   'size' | 'prefix' | 'type'
 > {
+  clearable?: boolean;
+  showPassword?: boolean;
+  showCount?: boolean;
   type?: 'text' | 'email' | 'password' | 'search' | 'tel' | 'url';
   size?: Size;
   invalid?: boolean;

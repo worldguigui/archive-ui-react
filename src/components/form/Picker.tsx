@@ -1,6 +1,10 @@
 import { ScopedPortal } from '../../foundations/FontScope';
 import {
   forwardRef,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
   useId,
   type ReactNode,
   type KeyboardEventHandler,
@@ -22,6 +26,7 @@ import {
 } from '@floating-ui/react';
 import { cn } from '../../foundations/utilities/cn';
 import type { SelectProps } from './types';
+import { FormChange, useFormReset } from './state';
 
 type Props = Omit<
   SelectProps,
@@ -34,6 +39,7 @@ type Props = Omit<
   open: boolean;
   onOpenChange: (v: boolean) => void;
   onClear: () => void;
+  resetField: () => void;
   active?: string;
   popupId: string;
   children: ReactNode;
@@ -43,6 +49,8 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
   {
     header,
     multiple,
+    values,
+    resetField,
     month,
     kind,
     display,
@@ -98,7 +106,24 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
       }),
     ],
   });
-  const merged = useMergeRefs([ref, refs.setReference]);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const merged = useMergeRefs([ref, trigger, refs.setReference]);
+  const invalidate = useContext(FormChange);
+  const [missing, setMissing] = useState(false);
+  const empty = multiple ? !values?.length : value == null || value === '';
+  const snapshot = multiple ? JSON.stringify(values) : value;
+  const last = useRef(snapshot);
+  useEffect(() => {
+    if (last.current !== snapshot) {
+      last.current = snapshot;
+      setMissing(false);
+      invalidate?.();
+    }
+  }, [snapshot, invalidate]);
+  useFormReset(trigger, () => {
+    resetField();
+    setMissing(false);
+  });
   const dismiss = useDismiss(context, {
     bubbles: false,
     escapeKey: closeOnEscape,
@@ -154,15 +179,18 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
         type="button"
         className="au-picker__trigger"
         ref={merged}
+        data-au-field={name}
         id={id ?? uid}
         role={list ? 'combobox' : undefined}
         aria-haspopup={list ? 'listbox' : 'dialog'}
         aria-controls={show ? popupId : undefined}
         aria-expanded={show}
         aria-activedescendant={show ? active : undefined}
-        aria-invalid={invalid}
         aria-required={required}
         {...aria}
+        aria-invalid={
+          required && !disabled && missing && empty ? true : (aria['aria-invalid'] ?? invalid)
+        }
         disabled={disabled}
         {...getReferenceProps({ onClick: () => onOpenChange(!show), onKeyDown: keys })}
       >
@@ -186,7 +214,30 @@ export const Picker = forwardRef<HTMLButtonElement, Props>(function Picker(
           ×
         </button>
       )}
-      {name && <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />}
+      {required && (
+        <select
+          className="au-picker__constraint"
+          tabIndex={-1}
+          aria-hidden="true"
+          required
+          disabled={disabled}
+          value={empty ? '' : 'selected'}
+          onChange={() => {}}
+          onInvalid={() => setMissing(true)}
+          onFocus={() => trigger.current?.focus()}
+        >
+          <option value="" />
+          <option value="selected" />
+        </select>
+      )}
+      {name &&
+        (multiple ? (
+          values?.map((v) => (
+            <input key={v} type="hidden" name={name} disabled={disabled} value={v} />
+          ))
+        ) : (
+          <input type="hidden" name={name} value={value ?? ''} disabled={disabled} />
+        ))}
       {show && (
         <ScopedPortal root={portalContainer ?? undefined}>
           {list ? (

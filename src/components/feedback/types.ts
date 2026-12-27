@@ -28,6 +28,7 @@ export interface DialogProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title
   title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
+  beforeClose?: (reason: 'escape' | 'outside' | 'button') => boolean | Promise<boolean>;
   footer?: ReactNode;
   size?: 'sm' | 'md' | 'lg';
   closeOnEscape?: boolean;
@@ -53,6 +54,7 @@ export interface AlertDialogProps extends Omit<
   confirmText: string;
   cancelText?: string;
   onConfirm: () => void;
+  onConfirmError?: (error: unknown) => void;
   onCancel?: () => void;
   loading?: boolean;
   confirmDisabled?: boolean;

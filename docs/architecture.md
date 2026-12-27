@@ -107,7 +107,7 @@ Tooltip 使用外部依赖 `@floating-ui/react` 管理定位和引用合并。`s
 
 ## 后续计划
 
-- M1 已实现全部 10 个基础组件，见 [组件目录](components/README.md)。M2–M4 待实现，Panel 仍为验证组件。
+- M1 至 M8 已实现，详见[当前清单](components/inventory.md)。
 - 视觉图层系统：油墨 / 金属 / 木质 / 烟熏玻璃材质仅定义了 Token，样式未实现（设计规范见 docs/design-system.md 维度 02；plain / paper / film 已实现，参数见 docs/materials/）。
 - 装饰预设 API（`decoration` prop）：装饰词汇已冻结，API 待组件集开发时立项。
 - 仪式性交互系统（点击特效）：设计定义完成（维度 09），`src/interaction-effects/` 模块为计划任务。

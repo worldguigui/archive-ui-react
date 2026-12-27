@@ -37,8 +37,8 @@
 <summary>适用边界</summary>
 
 - 数据驱动 `options`，不支持 children 选项；富选项面板请用 Popover + Menu。
-- V1 不支持选项分组、异步加载、虚拟滚动、多选、创建新选项。
-- 不内置搜索；选项很多时等待独立 Combobox 组件。
+- 支持连续分组、远程加载和多选，详见进阶组件。
+- searchable 开启搜索。
 - 不使用原生 `<select>` 的视觉，但通过隐藏 input 参与表单提交。
 - 不使用 `onChange`（值语义），统一 `onValueChange`。
 
@@ -150,7 +150,7 @@ export interface SelectProps
 - 焦点保持在触发按钮，高亮通过 `aria-activedescendant` 表达；不要把焦点移入 listbox（除非采用另一种一致的 combobox 模式并全库统一）。
 - 隐藏 input 提交值；没有 name 时不提交。
 - 必须有可访问名称；placeholder 不是标签。
-- `required` 通过 `aria-required` 或隐藏 input 的 required 表达；空值校验由调用方决定。
+- `required` 使用原生约束检查，空选择会阻止正常提交。使用 noValidate 可以自行校验。
 - 触摸：选项高度至少 44px 的可点击区域（视觉可更紧凑）。
 
 <details>

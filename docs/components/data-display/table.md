@@ -36,9 +36,9 @@
 <details>
 <summary>适用边界</summary>
 
-- **不执行数据排序**；只表达表头排序状态并发出回调。服务端排序、分页、筛选由调用方负责。
-- 不内置分页；与 Pagination 组合。
-- 不内置虚拟滚动、列固定、列拖拽、列分组、展开行；等待独立需求。
+- 传 compare 时执行本地排序，服务端排序只传 sortable 与受控 sort。
+- 可选 pagination 开启分页，详见[本地与远程分页](../usage-1.1.md)。
+- 固定列、过滤与展开行详见[进阶组件](../advanced.md)。虚拟滚动使用 VirtualTable。
 - 不做单元格编辑；编辑表格另立组件。
 - `onRowClick` 只是指针便利，不自动让行可键盘操作；键盘路径必须由单元格内的链接/按钮提供。
 
@@ -100,7 +100,7 @@ export interface TableProps<Row>
 - 列必须提供 `id`（唯一）与 `cell(row, index)`；不提供 `dataIndex` 魔法，避免不安全索引与嵌套路径歧义。
 - `rowKey` 必填；重复 key 开发环境警告。
 - 无列或 `columns=[]`：不渲染表头；仍渲染 caption/empty，警告。
-- 排序：点击可排序表头发出 `onSortChange`；方向循环由调用方决定（建议 asc → desc → null）。组件只渲染 `aria-sort`，不改变数据顺序。
+- 排序按升序、降序、无排序循环。
 - 选择：
   - `multiple`：表头全选 Checkbox（支持 indeterminate），行 Checkbox；`selectedKeys` 受控 / `defaultSelectedKeys` 非受控。
   - `single`：行 RadioGroupItem（内部 RadioGroup），无表头全选。
@@ -130,7 +130,7 @@ export interface TableProps<Row>
 
 ## 组合与扩展
 
-- 与 Pagination 组合；分页在表格外，页码变化由数据层重新取数。
+- 远程模式传入 pagination.remote 和 total，并由应用获取当前页数据。
 - 行操作：在单元格内放 IconButton + DropdownMenu；不要在整行 onClick 中处理。
 - 空状态：传入 Empty；默认不回退到 Alert。
 - 需要分组/树形数据时用 Tree 或分组行（V1 不做）。
@@ -169,6 +169,6 @@ export interface TableProps<Row>
 - 泛型 Table 的 `forwardRef` 需使用带泛型签名的组件接口并在内部断言；公共类型不得出现 `any`。
 - 列宽使用 `<col>` 或单元格样式；sticky 表头需要正确 background 与层级。
 - 移动端不自动改变表格结构；横向滚动或调用方换用 List。
-- 不在组件内做排序，避免与服务端/分页产生双重事实来源。
+- 远程数据避免同时使用 compare 和外部排序。
 
 </details>

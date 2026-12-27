@@ -35,9 +35,9 @@
 <details>
 <summary>适用边界</summary>
 
-- V1 只支持单选、展开/收起、禁用节点；不做复选/半选、异步加载、拖拽、虚拟滚动。
+- 支持单选、多选和展开，尚无父子半选联动。
 - 不渲染节点内容面板；`label` 是节点显示内容，复杂内容需谨慎。
-- 不负责数据获取/懒加载；树数据必须完整传入。
+- 手动展开可通过 loadChildren 请求子节点。
 - 不做节点右键菜单；需要时与 ContextMenu 组合。
 - 大数据量（建议 >500 节点）不承诺性能，需另立项虚拟化。
 
@@ -121,8 +121,8 @@ export interface TreeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelec
 ## 组合与扩展
 
 - 与 ContextMenu 组合：在节点行上挂右键菜单，需要可聚焦区域。
-- 与 Search/Input 组合做过滤：调用方过滤节点数据后传入；组件不内置搜索。
-- 复选/半选、异步加载、拖拽排序均为后续扩展，不预埋模糊 props。
+- 使用 query 搜索已加载节点。
+- 初始展开及受控展开均触发懒加载，详见[使用说明](../usage-1.1.md)。
 - 节点内容保持短文本；复杂卡片不适合放进树行。
 
 ## 无障碍
@@ -155,7 +155,7 @@ export interface TreeProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelec
 
 - 依赖 RovingFocus、Typeahead、内部 chevron 图标。
 - 树结构扁平化时需保留父子关系与层级；不要依赖 DOM 嵌套计算 setsize。
-- 不实现复选/懒加载；不要添加未实现的 `checkable` prop。
+- 独立多选不提供 checkable 属性。
 - 不硬编码缩进宽度；使用间距 Token 与层级计算。
 
 </details>

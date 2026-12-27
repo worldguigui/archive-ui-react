@@ -9,5 +9,8 @@ export function useValue<T>(value: T | undefined, initial: T, change?: (v: T) =>
       if (value === undefined) setLocal(next);
       change?.(next);
     },
+    () => {
+      if (value === undefined) setLocal(initial);
+    },
   ] as const;
 }

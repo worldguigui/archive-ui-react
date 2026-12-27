@@ -56,8 +56,8 @@ function DateView({
   ...props
 }: DatePickerProps & { inline?: boolean; buttonRef?: Ref<HTMLButtonElement> }) {
   const touched = useRef(false);
-  const [raw, set] = useValue(value, defaultValue, onValueChange);
-  const [show, toggle] = useValue(open, defaultOpen, onOpenChange);
+  const [raw, set, resetValue] = useValue(value, defaultValue, onValueChange);
+  const [show, toggle, resetOpen] = useValue(open, defaultOpen, onOpenChange);
   const selected = parse(raw);
   const today = new Date();
   const start = parse(min),
@@ -194,6 +194,10 @@ function DateView({
       {...props}
       ref={ref}
       kind="date-picker"
+      resetField={() => {
+        resetValue();
+        resetOpen();
+      }}
       month={month}
       popupId={id}
       open={show}

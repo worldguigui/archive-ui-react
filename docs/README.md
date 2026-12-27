@@ -15,6 +15,7 @@
 | 调整图片与字体 | [字体预设](components/advanced.md) · [外部调色配方与复现](components/visual-specs/image-recipe.md) | [Image 组件](components/data-display/image.md) · [已有预设原型](components/visual-specs/image-treatment.md) |
 | 调整纹理和照明 | [五层渲染模型](rendering-system.md) | [哑光](materials/plain.md) · [纸面](materials/paper.md) · [胶片](materials/film.md) |
 | 开发和测试组件 | [开发流程](development.md) · [组件规范](component-guidelines.md) | [API 约定](components/api-conventions.md) · [依赖图](components/dependency-map.md) · [导出策略](components/export-strategy.md) |
+| 核查 1.0.9 功能与缺口 | [审计结论与分阶段计划](audits/1.0.9.md) | [106 个公开组件逐项清单](audits/1.0.9-components.md) |
 | 确认后续范围 | [里程碑](components/implementation-plan.md) | [待确认项](components/open-questions.md) · [组件系统](components/README.md#组件系统) |
 
 ## 决策与历史

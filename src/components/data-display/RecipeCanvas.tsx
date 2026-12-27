@@ -9,6 +9,8 @@ import {
 import type { ImageProps } from './contracts';
 
 interface Props {
+  x: number;
+  y: number;
   image: RefObject<HTMLImageElement | null>;
   recipe: ImageRecipe | ImagePreset;
   fit: ImageProps['fit'];
@@ -22,7 +24,7 @@ function resolve(recipe: ImageRecipe | ImagePreset) {
     return { error: String(error) };
   }
 }
-export function RecipeCanvas({ image, recipe, fit, onError }: Props) {
+export function RecipeCanvas({ image, recipe, fit, x, y, onError }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const report = useRef(onError);
   const { key, error } = resolve(recipe);
@@ -86,7 +88,7 @@ export function RecipeCanvas({ image, recipe, fit, onError }: Props) {
         const dw = fit === 'fill' ? width : (img.naturalWidth * ratio * width) / w;
         const dh = fit === 'fill' ? height : (img.naturalHeight * ratio * height) / h;
         ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, (width - dw) / 2, (height - dh) / 2, dw, dh);
+        ctx.drawImage(img, ((width - dw) * x) / 100, ((height - dh) * y) / 100, dw, dh);
         const pixels = ctx.getImageData(0, 0, width, height);
         const transform = createPixelTransform(
           settings,
@@ -128,6 +130,6 @@ export function RecipeCanvas({ image, recipe, fit, onError }: Props) {
       observer?.disconnect();
       img.removeEventListener('load', draw);
     };
-  }, [image, key, error, fit]);
+  }, [image, key, error, fit, x, y]);
   return <canvas className="au-image__processed" aria-hidden ref={canvas} />;
 }

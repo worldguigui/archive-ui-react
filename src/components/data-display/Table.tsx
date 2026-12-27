@@ -8,6 +8,7 @@ import {
 import { cn } from '../../foundations/utilities/cn';
 import { useValue } from '../../foundations/interaction/useValue';
 import { Checkbox, RadioGroup, RadioGroupItem } from '../form';
+import { Pagination } from '../navigation/Navigation';
 import { Spinner } from '../general';
 import type { TableProps, TableKey } from './contracts';
 
@@ -29,6 +30,7 @@ function TableInner<Row>(
     onSelectionChange,
     sort: controlledSort,
     filters,
+    pagination,
     renderExpanded,
     expandedKeys,
     defaultExpandedKeys = [],
@@ -52,24 +54,41 @@ function TableInner<Row>(
     onExpandedChange?.([...v]),
   );
   const compare = columns.find((c) => c.id === sort?.columnId)?.compare;
-  const rows = data
+  const all = data
     .map((row, i) => ({
       row,
       key: rowKey(row, i),
       disabled: getRowDisabled?.(row) ?? false,
     }))
-    .filter(({ row }) =>
-      columns.every((c) => !c.filter || !filters?.[c.id] || c.filter(row, filters[c.id])),
+    .filter(
+      ({ row }) =>
+        pagination?.remote ||
+        columns.every((c) => !c.filter || !filters?.[c.id] || c.filter(row, filters[c.id])),
     );
-  if (sort && compare)
-    rows.sort((a, b) => compare(a.row, b.row) * (sort.direction === 'asc' ? 1 : -1));
+  if (!pagination?.remote && sort && compare)
+    all.sort((a, b) => compare(a.row, b.row) * (sort.direction === 'asc' ? 1 : -1));
+  const {
+    remote,
+    total: remoteTotal,
+    pageSize = 10,
+    page,
+    defaultPage = 1,
+    onPageChange,
+    ...controls
+  } = pagination ?? {};
+  const [current, go] = useValue(page, defaultPage, onPageChange);
+  const per = Number.isFinite(pageSize) ? Math.max(1, Math.floor(pageSize)) : 1;
+  const total = remote ? (remoteTotal ?? all.length) : all.length;
+  const at = Math.max(1, Math.min(Math.floor(current) || 1, Math.ceil(total / per)));
+  const rows = !pagination || remote ? all : all.slice((at - 1) * per, at * per);
+  const selectedSet = new Set(selected);
   const span = Math.max(
     1,
     columns.length + Number(!!renderExpanded) + Number(rowSelection !== 'none'),
   );
   const multiple = rowSelection === 'multiple';
   const keys = rows.filter((row) => !row.disabled).map((x) => x.key);
-  const count = keys.filter((key) => selected.includes(key)).length;
+  const count = keys.filter((key) => selectedSet.has(key)).length;
   const selection = rowSelection !== 'none';
   const table = (
     <div
@@ -176,7 +195,7 @@ function TableInner<Row>(
             </tr>
           ) : (
             rows.map(({ row, key, disabled }, i) => {
-              const checked = selection && selected.includes(key);
+              const checked = selection && selectedSet.has(key);
               const label = getRowLabel?.(row, i) ?? '选择第 ' + (i + 1) + ' 行';
               const open = expanded.includes(key);
               return (
@@ -255,17 +274,33 @@ function TableInner<Row>(
       </table>
     </div>
   );
-  return rowSelection === 'single' ? (
-    <RadioGroup
-      aria-label="选择记录"
-      className="au-table__single"
-      value={JSON.stringify(selected[0]) ?? ''}
-      onValueChange={(s) => set([JSON.parse(s)])}
-    >
-      {table}
-    </RadioGroup>
+  const content =
+    rowSelection === 'single' ? (
+      <RadioGroup
+        aria-label="选择记录"
+        className="au-table__single"
+        value={JSON.stringify(selected[0]) ?? ''}
+        onValueChange={(s) => set([JSON.parse(s)])}
+      >
+        {table}
+      </RadioGroup>
+    ) : (
+      table
+    );
+  return pagination ? (
+    <>
+      {content}
+      <Pagination
+        {...controls}
+        pageSize={per}
+        total={total}
+        page={at}
+        onPageChange={go}
+        disabled={loading || pagination.disabled}
+      />
+    </>
   ) : (
-    table
+    content
   );
 }
 export const Table = forwardRef(TableInner) as <Row>(

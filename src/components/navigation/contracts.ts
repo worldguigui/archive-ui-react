@@ -16,6 +16,7 @@ export interface TabsProps extends Omit<
   onValueChange?: (value: string) => void;
   orientation?: Orientation;
   activationMode?: 'automatic' | 'manual';
+  keepMounted?: boolean;
   variant?: 'line' | 'enclosed';
   size?: Size;
   children: ReactNode;
@@ -24,6 +25,8 @@ export interface TabsProps extends Omit<
 export interface TabsTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value'> {
   value: string;
   disabled?: boolean;
+  onRemove?: (value: string) => void;
+  removeLabel?: string;
 }
 
 export interface BreadcrumbItem {
@@ -73,6 +76,9 @@ export interface PaginationLabels {
 export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onChange'> {
   total: number;
   pageSize: number;
+  pageSizeOptions?: readonly number[];
+  onPageSizeChange?: (size: number) => void;
+  showQuickJumper?: boolean;
   page?: number;
   defaultPage?: number;
   onPageChange?: (page: number) => void;

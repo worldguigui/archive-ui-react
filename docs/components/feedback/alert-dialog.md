@@ -40,8 +40,8 @@
 <details>
 <summary>适用边界</summary>
 
-- 不内置异步提交；`onConfirm` 是同步通知，异步流程由调用方用 `loading` + 受控 `open` 管理。
-- 不自动根据 Promise 关闭；不吞掉异常。
+- onConfirm 同步返回时请求关闭，返回 Promise 时等待成功后请求关闭，期间防止重复确认。
+- Promise 拒绝后保持打开，可通过 onConfirmError(error) 反馈错误。
 - 不提供任意多按钮；固定确认 + 取消。需要第三种操作时使用 Dialog 自定义页脚。
 - 不提供输入框；需要输入确认（如输入名称）时使用 Dialog + FormField。
 - `tone` 只影响视觉；不改变动作语义。
@@ -106,7 +106,7 @@ export interface AlertDialogProps
 - `onConfirm`：点击确认时触发；随后组件请求关闭（发出 `onOpenChange(false)`），除非 `loading=true` 或 `confirmDisabled=true`。
 - `onCancel`：点击取消或按 Escape/外部点击（若允许）时触发；随后请求关闭。
 - 受控模式：所有关闭只是请求，父级必须更新 `open`。
-- 异步确认：建议受控 `open` + `loading`；调用方在成功后设置 `open=false`，失败则保持打开并展示错误。组件不 await。
+- 受控模式下由使用者响应 onOpenChange 更新 open。
 - 状态：Closed、Open、Confirming（loading）、Disabled。
 - 快速双击确认：loading 或内部一次性守卫；不得重复触发 `onConfirm`。
 
@@ -139,7 +139,7 @@ export interface AlertDialogProps
 
 - `loading=true`：两个按钮禁用，焦点留在对话框内；仍可读说明。
 - `onConfirm` 抛错：组件不捕获；调用方负责错误展示。
-- 非受控 + 异步确认：确认后会立即关闭；若请求失败需重新打开。文档明确不推荐，使用受控。
+- 非受控异步确认失败后可重试。
 - 确认文本为空：开发环境报错；动作不可无名称。
 - 取消文本为空：允许，但按钮仍必须有可访问名称。
 - 快速双击：确认回调只触发一次；loading 状态应尽快反映。

@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react';
+import { forwardRef, useState, useEffect, useRef } from 'react';
 import { cn } from '../../foundations/utilities/cn';
 import { useValue } from '../../foundations/interaction/useValue';
 import { moveFocus, useTypeahead } from '../shared/keyboard';
@@ -37,15 +37,17 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
   );
   const [cache, save] = useState(new Map<string, TreeNode[]>());
   const [requests, status] = useState(new Map<string, string>());
+  const pending = useRef(new Set<string>());
   async function fetchBranch(node: TreeNode) {
     if (
       !node.hasChildren ||
       !loadChildren ||
       node.children ||
       cache.has(node.id) ||
-      requests.get(node.id) === 'pending'
+      pending.current.has(node.id)
     )
       return;
+    pending.current.add(node.id);
     status((prev) => new Map(prev).set(node.id, 'pending'));
     try {
       const children = await loadChildren(node);
@@ -53,6 +55,8 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
       status((prev) => new Map(prev).set(node.id, 'done'));
     } catch {
       status((prev) => new Map(prev).set(node.id, 'error'));
+    } finally {
+      pending.current.delete(node.id);
     }
   }
   const term = query?.trim().toLowerCase();
@@ -78,6 +82,24 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
     });
   }
   visit(term ? filtered(nodes) : nodes);
+  const previous = useRef(new Set<string>());
+  useEffect(() => {
+    const active = new Set<string>();
+    if (!disabled && !term)
+      for (const { node } of visible) {
+        if (
+          node.disabled ||
+          !expanded.includes(node.id) ||
+          !node.hasChildren ||
+          node.children ||
+          !loadChildren
+        )
+          continue;
+        active.add(node.id);
+        if (!previous.current.has(node.id)) void fetchBranch(node);
+      }
+    previous.current = active;
+  });
   const enabled = visible.filter((r) => !r.node.disabled);
   const active =
     enabled.find((x) => x.node.id === focus) ??
@@ -101,7 +123,6 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(
         const branch = !!children?.length || (!children && !!node.hasChildren && !!loadChildren);
         const open = !!term || expanded.includes(id);
         function toggle() {
-          if (!open && !off) void fetchBranch(node);
           if (branch && !off && !term)
             expand(open ? expanded.filter((key) => key !== id) : [...expanded, id]);
         }

@@ -7,6 +7,7 @@ export default tseslint.config(
   {
     ignores: [
       'dist/',
+      'tmp-shots/**/dist/**',
       'node_modules/',
       'coverage/',
       'playground/dist*/',

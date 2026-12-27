@@ -7,6 +7,7 @@ import {
   useId,
   type ReactNode,
 } from 'react';
+import { FormErrors } from './state';
 import { cn } from '../../foundations/utilities/cn';
 import type {
   FormFieldProps,
@@ -39,7 +40,12 @@ function Root({ id, invalid, required, className, children, ...rest }: FormField
   const child = items.find((x) => x.type === Control)?.props.children;
   const key = (isValidElement<{ id?: string }>(child) && child.props.id) || id || auto;
   const hasError = items.some((x) => x.type === ErrorText && filled(x.props.children));
-  const bad = invalid ?? hasError;
+  const errors = useContext(FormErrors);
+  const message =
+    !hasError && isValidElement<{ name?: string }>(child) && child.props.name
+      ? errors.get(child.props.name)
+      : undefined;
+  const bad = invalid ?? (hasError || !!message);
   return (
     <Field.Provider
       value={{
@@ -50,11 +56,16 @@ function Root({ id, invalid, required, className, children, ...rest }: FormField
         description: items.some((x) => x.type === Description && filled(x.props.children))
           ? key + '-description'
           : undefined,
-        error: bad && hasError ? key + '-error' : undefined,
+        error: bad && (hasError || message) ? key + '-error' : undefined,
       }}
     >
       <div className={cn('au-form-field', className)} {...rest}>
         {children}
+        {bad && message && (
+          <div id={key + '-error'} className="au-form-field__error">
+            {message}
+          </div>
+        )}
       </div>
     </Field.Provider>
   );

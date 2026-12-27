@@ -131,7 +131,7 @@ interface SelectOption {
 ```
 
 - 选项值必须唯一；重复值在开发环境警告。
-- V1 不支持选项分组、异步加载、虚拟滚动。出现需求再扩展，不让 API 先复杂化。
+- 选项分组和异步加载见[进阶组件](../advanced.md)。
 - `options` 数据驱动，不提供等价的 children 写法；需要复杂选项面板时使用 Popover + Menu 自行组合。
 
 ### 5.2 NumberInput
@@ -169,7 +169,7 @@ interface SelectOption {
 ## 7. 校验与错误
 
 - 校验策略由调用方决定（原生约束、表单库、服务端）；组件只消费 `invalid` 与错误文本。
-- 异步校验：调用方维护 `validating`；组件不提供内置异步状态，避免把网络逻辑引入 UI 库。需要时可在外层显示 Spinner。
+- Form.rules 支持提交时的异步校验。
 - 错误文案必须由 FormField.Error 或 `aria-describedby` 关联；仅改变边框颜色不合格。
 - 错误出现时不应自动抢焦点，除非表单提交后的第一个错误；该焦点策略由调用方实现。
 - `disabled` 控件不参与校验与提交；`readOnly` 控件参与表单提交。

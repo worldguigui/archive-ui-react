@@ -27,8 +27,8 @@
 <summary>适用边界</summary>
 
 - 不做业务校验、不生成错误文案；只消费 `invalid`。
-- 不内置清除按钮；需要清除时由调用方在 `suffix` 中放 IconButton，并自行更新值。
-- 不内置密码显隐切换；可由调用方用 `prefix` / `suffix` 组合。
+- clearable 在非空可编辑时提供清空按钮，清空会触发 onChange。showCount 显示当前长度和可选的 maxLength。
+- 密码输入设置 showPassword 后可切换显隐。
 - 不做富文本、掩码、自动完成逻辑；原生 `autoComplete` 等属性透传。
 - 不允许 `type="number"`：数值输入使用 NumberInput，避免两套数值语义。
 

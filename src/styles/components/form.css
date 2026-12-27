@@ -81,9 +81,18 @@
   width: 100%;
 }
 .au-picker {
+  position: relative;
   padding: 0;
   gap: 0;
   min-width: min(12rem, 100%);
+}
+.au-picker__constraint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
 }
 .au-textarea {
   display: inline-block;
@@ -113,6 +122,19 @@
 .au-number-input__control {
   font-family: var(--au-font-family-numeric);
   width: 6em;
+}
+.au-number-input:has(.au-number-input__step) {
+  /* 两个步进按钮、间距和边框之外，保留可编辑的数字区域。 */
+  min-width: min(
+    100%,
+    calc(
+      4ch + 2 * var(--au-control-height-sm) + 4 * var(--au-space-sm) + 2 *
+        var(--au-border-width-hairline)
+    )
+  );
+}
+.au-number-input .au-number-input__control {
+  min-width: 3ch;
 }
 .au-number-input__step,
 .au-picker__clear,
@@ -395,4 +417,18 @@
 .au-date-picker__calendar button[aria-disabled='true'] {
   color: var(--au-color-text-disabled);
   cursor: not-allowed;
+}
+
+.au-input__action,
+.au-input__count {
+  white-space: nowrap;
+  color: var(--au-color-text-secondary);
+  font-size: var(--au-font-size-caption);
+}
+.au-input__action {
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  min-height: var(--au-control-height-sm);
+  min-width: var(--au-control-height-sm);
 }

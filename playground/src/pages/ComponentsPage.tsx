@@ -1,3 +1,4 @@
+import { SideMenuDemo } from './SideMenuDemo';
 import { ArtDemo } from './ArtDemo';
 import { frame, FrameDemo } from './FrameDemo';
 import { reading, ReadingDemo } from './ReadingDemo';
@@ -44,7 +45,7 @@ const specimens = [
 
 const groups = [
   { label: '字体与成像', title: 'M8 / 美术系统', entries: links(['FontScope', 'ImageBackground']) },
-  { label: '页面结构', title: 'M7 / 应用布局', entries: links(frame) },
+  { label: '页面结构', title: 'M7 / 应用布局', entries: links([...frame, 'SideMenu']) },
   { label: '校阅工具', title: 'M6 / 数据与交互', entries: links(reading) },
   { label: '征稿设置', title: 'M5 / 复合表单', entries: links(submission) },
   { label: '布局索引', title: '布局', entries: links(layouts) },
@@ -188,6 +189,7 @@ export function ComponentsPage({
           <StudioDemo />
           <SubmissionDemo />
           <ReadingDemo study={study} art={showArt} active={active} />
+          <SideMenuDemo />
           <FrameDemo key={study} study={study} art={showArt} />
           <ArtDemo
             study={study}

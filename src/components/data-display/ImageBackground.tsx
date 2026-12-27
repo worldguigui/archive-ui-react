@@ -5,6 +5,8 @@ import { cn } from '../../foundations/utilities/cn';
 
 export interface ImageBackgroundProps extends HTMLAttributes<HTMLDivElement> {
   src: string;
+  focalPoint?: ImageProps['focalPoint'];
+  contentPadding?: CSSProperties['padding'];
   overlay?: 'left' | 'right' | 'bottom' | 'none';
   minHeight?: CSSProperties['minHeight'];
   treatment?: ImageProps['treatment'];
@@ -19,6 +21,8 @@ export const ImageBackground = forwardRef<HTMLDivElement, ImageBackgroundProps>(
       src,
       overlay = 'left',
       minHeight,
+      focalPoint,
+      contentPadding,
       treatment,
       crossOrigin,
       loading,
@@ -46,6 +50,7 @@ export const ImageBackground = forwardRef<HTMLDivElement, ImageBackgroundProps>(
               src={src}
               alt=""
               fit="cover"
+              focalPoint={focalPoint}
               treatment={treatment}
               crossOrigin={crossOrigin}
               loading={loading}
@@ -54,7 +59,9 @@ export const ImageBackground = forwardRef<HTMLDivElement, ImageBackgroundProps>(
             />
           </div>
         )}
-        <div className="au-image-background__content">{children}</div>
+        <div className="au-image-background__content" style={{ padding: contentPadding }}>
+          {children}
+        </div>
       </div>
     );
   },

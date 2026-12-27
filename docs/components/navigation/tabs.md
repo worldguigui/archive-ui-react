@@ -29,9 +29,9 @@
 
 - 不处理路由；URL 同步由调用方根据 `value` 完成。
 - 不内置懒加载/异步内容；面板内容由调用方渲染。
-- 不自动折叠溢出项；窄屏由调用方决定滚动或换用 Select。
+- 不自动折叠溢出项；TabsList 设置 overflow="scroll" 开启水平滚动，默认换行。
 - 不支持嵌套 Tabs 的自动 id 冲突；使用 useId 保证唯一，但视觉层级由调用方控制。
-- 不提供“可关闭标签页”；需要时另立 EditableTabs。
+- TabsTrigger 的 onRemove(value) 提供关闭按钮和 Delete 快捷键，removeLabel 可定制名称。调用方更新数组。
 
 </details>
 
@@ -53,7 +53,7 @@
 
 - `TabsList`：`HTMLAttributes<HTMLDivElement>`；应提供 `aria-label` 或 `aria-labelledby`。
 - `TabsTrigger`：`Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value'>` + `value: string` + `disabled?: boolean`。
-- `TabsContent`：`HTMLAttributes<HTMLDivElement>` + `value: string`；非活动时不渲染。
+- `TabsContent`：`HTMLAttributes<HTMLDivElement>` + `value: string`；默认非活动时卸载。Tabs 设置 keepMounted 后首次访问才挂载，隐藏时表单控件仍参与提交。
 
 <details>
 <summary>展开 TypeScript 定义</summary>
@@ -85,8 +85,8 @@ export interface TabsTriggerProps
 ## 受控与非受控
 
 - 受控 `value` 不自行更新；只发 `onValueChange`。
-- 非受控使用 `defaultValue`；未提供时无选中项，开发环境警告。
-- `value` 不匹配任何 Trigger：不渲染 Content，开发环境警告。
+- 非受控使用 `defaultValue`；未提供时无选中项。
+- `value` 不匹配任何 Trigger：不渲染 Content。
 - 切换模式（受控↔非受控）不支持。
 
 ## 事件与状态
@@ -102,7 +102,7 @@ export interface TabsTriggerProps
 - `line`：活动项下方/侧方有蚀刻渐变线，文字古金；非活动项次级文本。
 - `enclosed`：活动项有表面色与 hairline 边框，像档案标签页；不使用彩色填充。
 - 活动态不能只靠颜色；需线条/背景/字重共同表达。
-- TabsList 可横向滚动，滚动条克制；不换行挤压。
+- 横向滚动模式自动显示当前焦点项。
 - 内容区顶部与 List 有结构线分隔；内容继承页面正文排版。
 
 ## 组合与扩展
@@ -110,7 +110,7 @@ export interface TabsTriggerProps
 - 面板内容自由，可包含 FormField、Table、ArchiveCard 等。
 - 不提供 `items` 数据数组；需要数据驱动时由调用方 map 出 Trigger/Content。
 - 与 Accordion 的转换由调用方决定，不自动根据断点切换。
-- 不提供 Tab 关闭/新增；等待独立组件。
+- 新增时追加 Trigger 与 Content 并更新受控值。移除选中项时优先选取相邻可用项，受控模式仅通知。
 
 ## 无障碍
 
