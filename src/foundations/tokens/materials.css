@@ -20,17 +20,17 @@
 
   /* —— 入口：纹理图层混合模式（::before 与底色的合成方式）。
      normal 为普通半透明叠加；不透明亮度图类纹理（film 乳剂图）需要
-     multiply / screen 才能形成"底色场 + 对比划痕"的正确观感 —— */
+     中灰校准 才能形成"底色场 + 对比划痕"的正确观感 —— */
   --au-material-grain-blend: normal;
 
   /* —— 入口：氛围层（L1 Base 的色彩渐变子层，画在底色之上、伪元素之下），
-     不受任何强度缩放；无氛围材质保持 none —— */
+     受环境光强度控制；无氛围材质保持 none —— */
   --au-material-atmosphere-image: none;
 
   /* —— 档位：各材质的纹理增益基准（scale = 1 时的默认质感） —— */
   /* 哑光与胶片的纹理档位随主题变化，见 theme/default.css。 */
   /* 纸浆和短纤维共用一张透明底图，强度统一在此缩放。 */
-  --au-texture-paper-grain-opacity: 0.24;
+  --au-texture-paper-grain-opacity: 0.48;
 
   /* —— 入口：暗角强度（组件 ::after 消费），默认关闭 —— */
   --au-material-vignette-opacity: 0;

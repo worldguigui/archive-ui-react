@@ -1,3 +1,4 @@
+import { SurfaceLab } from './pages/SurfaceLab';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -12,7 +13,5 @@ if (!root) {
 }
 
 createRoot(root).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+  <StrictMode>{location.pathname === '/surfaces' ? <SurfaceLab /> : <App />}</StrictMode>,
 );

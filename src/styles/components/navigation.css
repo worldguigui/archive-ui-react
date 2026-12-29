@@ -39,7 +39,7 @@
   z-index: var(--au-z-dropdown);
   min-width: min(12rem, 80vw);
   max-width: 85vw;
-  background: var(--au-color-ground);
+  background: var(--au-color-bg-elevated);
   box-shadow: var(--au-shadow-deep);
   border: var(--au-border-width-hairline) solid var(--au-color-keyline);
   padding: var(--au-space-md);

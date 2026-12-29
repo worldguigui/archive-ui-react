@@ -23,38 +23,38 @@
   --au-color-border-disabled: #3a332e;
 
   /* 阴面与窗光相接，表面之间只保留微弱的明度差。 */
-  --au-surface-light: linear-gradient(
-    122deg,
-    rgba(218, 215, 207, 0.035),
-    transparent 38%,
-    rgba(14, 13, 12, 0.14)
-  );
-  --au-shadow-surface: 0 8px 26px rgba(15, 13, 11, 0.09);
+  --au-light-start: 245 199 141;
+  --au-light-end: 136 65 32;
+  --au-light-gain: 0.025;
+  --au-film-neutral: #707070;
+  --au-film-mode: screen;
+  --au-color-action-text: #2e2117;
+  --au-shadow-surface: 0 8px 26px rgba(10, 6, 3, 0.32);
   --au-gradient-canvas: linear-gradient(
     130deg,
-    rgba(78, 85, 89, 0.16),
-    rgba(57, 60, 62, 0.1) 55%,
+    rgba(88, 65, 46, 0.16),
+    rgba(63, 44, 32, 0.1) 55%,
     rgba(96, 88, 79, 0.09)
   );
 
   /* 背景：画布 → 表面 → 浮起，三级纵深 */
   --au-color-bg-canvas: var(--au-ink-black);
-  --au-color-bg-surface: #1e1d1b;
-  --au-color-bg-elevated: #292825;
+  --au-color-bg-surface: #1e1a16;
+  --au-color-bg-elevated: #2d231d;
 
   /* 文本 */
   --au-color-text-primary: var(--au-ivory);
-  --au-color-text-secondary: #bab5ad;
+  --au-color-text-secondary: #d5bfa1;
 
   /* 边框与线条 */
-  --au-color-border-subtle: #45423e;
-  --au-color-border-metal: #8c867d;
+  --au-color-border-subtle: #604933;
+  --au-color-border-metal: #a38359;
   /* 被光照亮的线条：hover / 选中态的边缘发亮色（集中使用，不做全局替换） */
   --au-color-border-lit: var(--au-ember);
 
   /* 强调色（集中使用） */
   --au-color-accent-primary: #a14b37;
-  --au-color-accent-gold: #c99a70;
+  --au-color-accent-gold: #ceb182;
 
   /* 材质只控制纹理与明暗衰减。 */
   --au-gradient-paper-falloff: radial-gradient(
@@ -63,10 +63,10 @@
     rgb(0 0 0 / 32%)
   );
   --au-texture-plain-grain-opacity: 0.24;
-  --au-texture-film-grain-opacity: 0.12;
+  --au-texture-film-grain-opacity: 0.36;
 
-  /* film 纹理图源：真实底片乳剂亮度图按主题成对（同为 multiply 混合）——
-     暗版 = 黑场 + 亮划痕（暗主题：黑场压暗、划痕透出主题底色）；
+  /* film 纹理图源：真实底片乳剂亮度图按主题成对（分别校准中灰）——
+     暗版 = 黑场 + 亮划痕（暗主题：浅划痕提亮）；
      亮版 = 反转亮度图，浅场 + 深划痕（亮主题：类似照片印刷，保证文字对比度） */
   --au-texture-film-grain-image: url('../../assets/textures/film-emulsion.webp');
 
@@ -97,12 +97,12 @@
   --au-color-bg-disabled: #ede6d7;
   --au-color-border-disabled: #c9bca6;
 
-  --au-surface-light: linear-gradient(
-    122deg,
-    rgba(255, 252, 243, 0.32),
-    transparent 45%,
-    rgba(119, 94, 72, 0.05)
-  );
+  --au-light-start: 255 252 243;
+  --au-light-end: 119 94 72;
+  --au-light-gain: 0.065;
+  --au-film-neutral: #909090;
+  --au-film-mode: multiply;
+  --au-color-action-text: var(--au-color-bg-canvas);
   --au-shadow-surface: 0 8px 26px rgba(75, 61, 45, 0.045);
   --au-gradient-canvas: linear-gradient(
     130deg,
@@ -135,7 +135,7 @@
     rgb(0 0 0 / 12%)
   );
   --au-texture-plain-grain-opacity: 0.16;
-  --au-texture-film-grain-opacity: 0.18;
+  --au-texture-film-grain-opacity: 0.42;
 
   /* film 纹理亮主题换用反转亮度图（multiply 下浅场不变、划痕压深） */
   --au-texture-film-grain-image: url('../../assets/textures/film-emulsion-light.webp');
@@ -199,11 +199,7 @@
   --au-color-air-clear: #58779c;
   --au-color-air-cool: var(--au-fog-blue);
   --au-color-air-warm: var(--au-parchment);
-  --au-color-ground: color-mix(
-    in srgb,
-    var(--au-color-bg-elevated) 84%,
-    var(--au-color-ambient, var(--au-color-bg-elevated))
-  );
+  --au-color-ground: var(--au-color-bg-surface);
   --au-color-edge: color-mix(
     in srgb,
     var(--au-color-border-subtle) 72%,
@@ -231,7 +227,6 @@
   );
   /* 纸墨反差用于实色操作。文字与表面随明暗主题互换。 */
   --au-color-action-bg: var(--au-color-text-primary);
-  --au-color-action-text: var(--au-color-bg-canvas);
   --au-color-action-accent: var(--au-color-accent-primary);
   --au-color-action-on-accent: #fff6e4;
   --au-color-action-gold: var(--au-color-text-gold);

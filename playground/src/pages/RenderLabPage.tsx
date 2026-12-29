@@ -31,7 +31,7 @@ const SOURCES = {
     url: filmEmulsion,
     meta:
       '1285×565 裁自真实底片乳剂带 · 29KB WebP 灰度亮度图 · 均匀明度、无烘焙暗角（宏观光影归 L3）· ' +
-      'multiply 混合 = 暗场 + 底色划痕 · 亮主题由主题层换用反转亮度图 film-emulsion-light.webp · cover 单幅，禁平铺',
+      '中灰校准 + overlay 混合，保留划痕 · 亮主题由主题层换用反转亮度图 film-emulsion-light.webp · cover 单幅，禁平铺',
     status: '状态：正式（C2 决议转正）· 消费槽位：Texture（film 材质）',
     integral: true,
   },

@@ -120,7 +120,7 @@
   height: calc(var(--au-field-height) - 2 * var(--au-border-width-hairline));
 }
 .au-number-input__control {
-  font-family: var(--au-font-family-numeric);
+  font-family: var(--au-font-family-mono);
   width: 6em;
 }
 .au-number-input:has(.au-number-input__step) {
@@ -333,7 +333,7 @@
 }
 .au-slider__value {
   font: inherit;
-  font-family: var(--au-font-family-numeric);
+  font-family: var(--au-font-family-mono);
 }
 .au-slider__mark {
   position: absolute;
@@ -351,7 +351,7 @@
   overscroll-behavior: contain;
   max-width: calc(100vw - var(--au-space-md));
   padding: var(--au-space-sm);
-  background: var(--au-color-ground);
+  background: var(--au-color-bg-elevated);
   box-shadow: var(--au-shadow-deep);
   border: var(--au-border-width-hairline) solid var(--au-color-rule);
   font-family: var(--au-font-family-ui);

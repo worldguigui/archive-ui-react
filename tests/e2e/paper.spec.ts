@@ -34,15 +34,15 @@ test('纸面明暗样张与实际 Panel 档位一致，纹理和暗角独立控�
   const darkSheet = await layers(dark);
   const lightSheet = await layers(light);
   expect(darkSheet).toMatchObject({
-    color: 'color(srgb 0.160784 0.156863 0.145098)',
-    grain: '0.24',
+    color: 'color(srgb 0.117647 0.101961 0.0862745)',
+    grain: '0.48',
     vignette: '0.22',
     repeat: 'repeat',
   });
   expect(lightSheet).toMatchObject({
-    color: 'color(srgb 0.980392 0.960784 0.92549)',
+    color: 'color(srgb 0.94902 0.921569 0.886275)',
     texture: darkSheet.texture,
-    grain: '0.24',
+    grain: '0.48',
     vignette: '0.22',
   });
   expect(lightSheet.light).not.toBe(darkSheet.light);
@@ -95,9 +95,9 @@ test('哑光和胶片按主题分配纹理强度，样品区复用正式材质',
   expect((await layers(light)).grain).toBe('0.16');
   await page.getByRole('button', { name: '胶片' }).click();
   const film = await layers(dark);
-  expect(film).toMatchObject({ grain: '0.12', vignette: '0.22', repeat: 'no-repeat' });
+  expect(film).toMatchObject({ grain: '0.36', vignette: '0.22', repeat: 'no-repeat' });
   expect(await layers(light)).toMatchObject({
-    grain: '0.18',
+    grain: '0.42',
     texture: expect.stringContaining('film-emulsion-light.webp'),
   });
   await page.getByRole('slider', { name: '纹理强度' }).press('Home');

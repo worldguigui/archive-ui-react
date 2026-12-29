@@ -7,7 +7,7 @@ test('画稿保留观察方式，局部主题独立于页面主题', async ({ pa
   const study = page.getByRole('region', { name: '画面与排版' });
   const picture = study.getByRole('img');
   const open = study.getByRole('button', { name: /打开组件图录/ });
-  await expect(open).toHaveCSS('background-color', 'rgb(232, 224, 209)');
+  await expect(open).toHaveCSS('background-color', 'rgb(239, 227, 203)');
   await expect(picture).toHaveAttribute('alt', /指节/);
   const gray = page.getByRole('button', { name: '灰阶' });
   await gray.focus();

@@ -28,7 +28,7 @@
 
 将 20 世纪印刷品、欧洲古典出版物、Art Deco 几何、电影摄影与现代交互放在同一版面中。以档案卡的层次组织信息，保留戏剧性、神秘感和时代错位感。
 
-1. **先读标题，再读编号。** 维多利亚式细节、早期印刷品与现代电影海报可以共存。衬线标题与等宽编号分开排，正文按杂志文章留白。
+1. **先读标题，再读编号。** 维多利亚式细节、早期印刷品与现代电影海报可以共存。衬线标题与衬线编号分开排，正文按杂志文章留白。
 2. **让媒介可辨。** 纸纤维、印刷颗粒、油墨浓淡、轻微褪色与暗角传递旧书、展览手册和历史文献的质地。正文区域保持清晰。
 3. **装饰服从阅读。** 图片负责叙事，刻度和细线负责定位。大块留白与局部细节形成对照，强调色只指向主要操作。
 
@@ -36,7 +36,7 @@
 
 | 场景 | 规则 | 预览 |
 | --- | --- | --- |
-| 章节与内文 | 标题默认常规字重，靠字号和留白分级。题签缩小并拉开字距，数字等宽 | [Typography](components/general/typography.md) |
+| 章节与内文 | 章节标题默认 600，靠字号和留白分级。题签缩小并拉开字距，数字等宽 | [Typography](components/general/typography.md) |
 | 表面与分隔 | 面板标题与正文用间距分开，跨组再用细线。静态面板不显示悬停辉光 | [Panel](components/data-display/panel.md) · [Divider](components/general/divider.md) |
 | 操作与状态 | 主操作用纸墨反差，锈红用于强调。轮廓和文字按钮保持透明。状态色保留独立映射 | [Button](components/general/button.md) · [Badge](components/general/badge.md) |
 | 人物与编号 | 人像用细框，档案编号用单侧强调线与等宽数字。装饰不遮挡文字和焦点 | [Avatar](components/general/avatar.md) · [Tag](components/general/tag.md) |
@@ -113,7 +113,7 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 | `--au-antique-gold` | `#B18A55` | Antique Gold | 古金强调（文字/金属装饰） |
 | `--au-metal-hi` / `--au-metal-lo` | `#C2A06B` / `#6D5237` | 旧金属高/低光 | 金属渐变端点 |
 | `--au-parchment` | `#D5C6A7` | Parchment | 暖灰色值 |
-| `--au-ivory` | `#E8E0D1` | Ivory | 主文本（暗色主题） |
+| `--au-ivory` | `#EFE3CB` | Ivory | 主文本（暗色主题） |
 | `--au-fog-blue` | `#667B89` | Fog Blue | 冷色氛围（雨夜/环境雾） |
 | `--au-moss` | `#58604B` | Moss | 植物园场景 |
 | `--au-wine` | `#542D2C` | Wine | 酒红正式场景 |
@@ -126,14 +126,14 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 | 语义 Token | 暗色（默认） | 亮色（`data-theme="light"`） | 用途 |
 |---|---|---|---|
 | `--au-color-bg-canvas` | Ink Black | `#E9E2D2` | 页面画布 |
-| `--au-color-bg-surface` | `#1E1D1B` | `#F2EBE2` | 一级表面 |
-| `--au-color-bg-elevated` | `#292825` | `#FAF5EC` | 浮起卡片 |
+| `--au-color-bg-surface` | `#1E1A16` | `#F2EBE2` | 一级表面 |
+| `--au-color-bg-elevated` | `#2D231D` | `#FAF5EC` | 浮起卡片 |
 | `--au-color-text-primary` | Ivory | `#29221E` | 主文本 |
-| `--au-color-text-secondary` | `#BAB5AD` | `#655E58` | 次要文本 |
-| `--au-color-border-subtle` | `#45423e` | `#D5CABE` | 结构线 |
-| `--au-color-border-metal` | `#8C867D` | `#897969` | 金属装饰线 |
+| `--au-color-text-secondary` | `#D5BFA1` | `#655E58` | 次要文本 |
+| `--au-color-border-subtle` | `#604933` | `#D5CABE` | 结构线 |
+| `--au-color-border-metal` | `#A38359` | `#897969` | 金属装饰线 |
 | `--au-color-accent-primary` | `#A14B37` | `#98442F` | 主强调 |
-| `--au-color-accent-gold` | `#C99A70` | `#795434` | 金色强调/标题 |
+| `--au-color-accent-gold` | `#CEB182` | `#795434` | 金色强调/标题 |
 | `--au-color-overlay` | `rgba(17,16,15,.82)` | `rgba(41,34,30,.55)` | 遮罩 |
 | `--au-color-shadow` | `rgba(0,0,0,.45)` | `rgba(53,45,37,.2)` | 阴影基色 |
 
@@ -180,20 +180,11 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 
 **禁止整页覆盖强噪点**——那会沦为廉价的做旧主题。纹理应在暗部可感知、在正文与交互区域克制。强度全部由 Token 控制：入口 `--au-texture-grain-opacity` / `--au-texture-dust-opacity`，各材质档位见 `src/foundations/tokens/materials.css`。
 
-### 纹理叠加方式（硬性规范）
+### 表面与照明
 
-纹理层与底色有两种正式叠加方式，经混合模式入口 `--au-material-grain-blend` 选择：
+普通面板采用 Surface，浮层采用 Elevated。材质在表面节点读取局部颜色与强度。plain 和 paper 通过透明明暗纹理叠加，film 先把两版乳剂平均灰度校准至约 128。三者均使用 overlay 与本地背景混合。图层隔离使嵌套卡片拥有独立底色。
 
-| 方式 | 混合模式 | 机制 | 适用 |
-|---|---|---|---|
-| 描纸式叠加 | `normal`（默认） | 半透明纹理如描图纸覆于底色之上 | Alpha 调制型资产（paper、plain） |
-| 正片叠底 | `multiply` | 颜色逐通道相乘：暗部压深、亮部透出底色 | 不透明亮度图资产（film 乳剂） |
-
-不透明资产禁用 normal（会以贴图方式盖死底色）；半透明资产禁用 multiply（会过度压暗）。
-
-### 氛围层（L1 子层）
-
-材质的身份氛围由 `--au-material-atmosphere-image` 承载（灯光渐变类，画在底色之上、纹理之下），**不参与任何强度缩放**——氛围是基底的一部分，不是可调效果。plain 的纵深渐变与 paper 的灯光进深均由此承载。
+`textureIntensity` 控制纹理，`lightingIntensity` 同时控制环境色、渐变和暗角。单独调节环境光与暗角可分别设置 `--au-atmosphere-scale` 和 `--au-vignette-scale`。色板、校准数据与示例见 [1.1.1 验收记录](surfaces.md)。
 
 ## 五、维度 03 · 光影语言
 
@@ -253,10 +244,10 @@ TS 侧 Token（`src/foundations/tokens/`）与 CSS 数值一一对应，仅供�
 |---|---|---|---|
 | Display | `--au-font-family-display` | 高对比衬线 | 大标题、章节名称 |
 | Editorial | `--au-font-family-editorial` | 古典衬线（中文宋体） | 正文、故事性内容 |
-| UI | `--au-font-family-ui` | 现代无衬线 | 表单、按钮、操作、密集数据 |
-| Numeric | `--au-font-family-numeric` | 等宽/窄体 | 编号、时间、统计 |
+| UI | `--au-font-family-ui` | 现代无衬线 | 表单、操作、密集数据 |
+| Numeric | `--au-font-family-numeric` | Georgia 衬线 | 编号、时间、统计 |
 
-字号：display 3rem / heading 1.75rem / title 1.25rem / body 0.9375rem / caption 0.75rem。字距：display 0.035em / heading 0.045em / label 0.1em。行高：editorial 1.85 / normal 1.6 / tight 1.35。
+字号：display 3rem / heading 1.75rem / title 1.25rem / body 0.9375rem / caption 0.8125rem。字距：display 0.035em / heading 0.065em / label 0.1em。行高：editorial 1.85 / normal 1.6 / tight 1.28。
 
 **两条硬性边界：**
 

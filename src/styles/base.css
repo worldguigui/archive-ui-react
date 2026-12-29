@@ -2,7 +2,7 @@
  * 基础样式。只作用于组件库自身的 class（au- 前缀），
  * 不重置宿主项目的全局样式。
  * 组件默认正文排版走 editorial 角色（衬线 + 编辑式行高）；
- * 表单、按钮等高效阅读场景由各组件显式切换为 ui 角色。
+ * 表单等高效阅读场景由各组件显式切换为 ui 角色。
  */
 [class^='au-'],
 [class*=' au-'] {
@@ -17,6 +17,27 @@
 
 /* 表面底色与环境光由主题统一提供。 */
 :is(.au-material--plain, .au-material--paper, .au-material--film) {
-  --au-material-base: var(--au-color-ground);
+  --au-ambient-strength: calc(var(--au-lighting-scale) * var(--au-atmosphere-scale, 1));
+  --au-material-base: color-mix(
+    in srgb,
+    var(--au-surface-color, var(--au-color-bg-surface)),
+    var(--au-color-ambient, var(--au-surface-color, var(--au-color-bg-surface)))
+      clamp(0%, calc(6% * var(--au-ambient-strength)), 100%)
+  );
+  --au-light-strength: calc(var(--au-light-gain) * var(--au-ambient-strength));
+  --au-surface-light: linear-gradient(
+    125deg,
+    rgb(var(--au-light-start) / var(--au-light-strength)),
+    transparent 40%,
+    rgb(var(--au-light-end) / calc(2 * var(--au-light-strength)))
+  );
+  --au-grain-base: transparent;
+  --au-grain-mode: normal;
+  --au-color-edge: color-mix(
+    in srgb,
+    var(--au-color-border-subtle) 72%,
+    var(--au-color-ambient, var(--au-color-border-subtle))
+  );
+  --au-color-contour: color-mix(in srgb, var(--au-color-edge) 58%, transparent);
   --au-material-atmosphere-image: var(--au-surface-light);
 }

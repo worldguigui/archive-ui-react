@@ -67,8 +67,8 @@ test('明暗主题共用真实的表面与字重，CSS 和主题编辑器的颜�
     const home = page.getByRole('button', { name: '首页' });
     await page.mouse.move(0, 0);
     await expect(home).toHaveCSS('box-shadow', 'none');
-    await expect(home).toHaveCSS('font-weight', '500');
-    await expect(page.locator('[id="components/typography"] h3')).toHaveCSS('font-weight', '400');
+    await expect(home).toHaveCSS('font-weight', '700');
+    await expect(page.locator('[id="components/typography"] h3')).toHaveCSS('font-weight', '600');
     await home.hover();
     await expect(home).toHaveCSS('box-shadow', /inset/);
     await page.getByRole('button', { name: '下一页' }).focus();

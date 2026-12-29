@@ -15,6 +15,7 @@
   letter-spacing: var(--au-letter-spacing-display);
 }
 .au-typography--heading {
+  font-weight: var(--au-font-weight-semibold);
   font-size: var(--au-font-size-heading);
 }
 .au-typography--title {
@@ -29,7 +30,7 @@
   font-size: var(--au-font-size-caption);
 }
 .au-typography--label {
-  font-family: var(--au-font-family-ui);
+  font-family: var(--au-font-family-editorial);
   letter-spacing: var(--au-letter-spacing-label);
 }
 .au-typography--numeric {

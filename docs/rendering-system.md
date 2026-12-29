@@ -37,7 +37,7 @@ archive-ui-react 的目标不是一套 CSS 皮肤库，而是一套**具有完�
 
 | 槽位 | 载体 | 消费的入口变量 | 强度缩放 |
 | --- | --- | --- | --- |
-| Base | 元素自身 `background` | `--au-material-base`、`--au-material-atmosphere-image`（氛围子层） | 不缩放（基底） |
+| Base | 元素自身 `background` | `--au-material-base`、`--au-material-atmosphere-image`（氛围子层） | 底色固定，环境光随 `--au-lighting-scale` 与 `--au-atmosphere-scale` 缩放 |
 | Texture | `::before` | `--au-material-grain-image` × 显示形态（`-size` / `-position` / `-repeat`） × 混合（`-blend`） × `--au-texture-grain-opacity` | `--au-texture-scale` |
 | Lighting | `::after` | `--au-material-vignette-image` × `--au-material-vignette-opacity` | `--au-lighting-scale` |
 

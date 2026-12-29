@@ -11,7 +11,7 @@ type StudioMaterial = (typeof MATERIALS)[number]['value'];
 
 /**
  * Materials：材质与光影校准实验台。
- * 滑杆只写两个语义响应系数（--au-texture-scale / --au-lighting-scale），
+ * 滑杆只写两个语义响应系数（--au-texture-scale / --au-vignette-scale），
  * 各材质类负责"档位 × 系数 → 入口变量"的曲线计算，
  * 实验台不覆盖任何材质专属配置 —— 验证"改参数即改质感，无需改组件实现"。
  */
@@ -24,7 +24,7 @@ export function MaterialsPage() {
 
   const studioStyle = {
     '--au-texture-scale': (texture / 100).toFixed(2),
-    '--au-lighting-scale': (lighting / 100).toFixed(2),
+    '--au-vignette-scale': (lighting / 100).toFixed(2),
   } as CSSProperties;
 
   // 校准反馈：读取预览面板图层槽位实际解析出的不透明度

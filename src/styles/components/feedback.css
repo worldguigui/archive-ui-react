@@ -108,7 +108,7 @@
   overscroll-behavior: contain;
   padding: var(--au-space-sm);
   box-shadow: var(--au-shadow-deep);
-  background: var(--au-color-ground);
+  background: var(--au-color-bg-elevated);
   border: var(--au-border-width-hairline) solid var(--au-color-keyline);
 }
 .au-menu--popup[data-nested] {

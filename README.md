@@ -164,6 +164,10 @@ archive-ui-react/
 
 ## 版本变更
 
+### v1.1.1 表面与排版
+
+暖棕面板、象牙白主按钮与衬线编号。运行 `pnpm dev` 后访问 [材质校准页](http://localhost:5173/surfaces)。详见 [校准记录](docs/surfaces.md)。
+
 ### v1.1.0 组件交互与表单可靠性
 
 - 修正 NumberInput 提交值，完善字段校验、错误关联和重置。

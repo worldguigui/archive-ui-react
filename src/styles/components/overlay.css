@@ -13,6 +13,7 @@
 .au-dialog,
 .au-popover {
   position: relative;
+  --au-surface-color: var(--au-color-bg-elevated);
   isolation: isolate;
   border: var(--au-border-width-hairline) solid var(--au-color-contour);
   background-color: var(--au-material-base);
@@ -29,6 +30,8 @@
   pointer-events: none;
   background-image: var(--au-material-grain-image);
   background-size: var(--au-material-grain-size, auto);
+  background-color: var(--au-grain-base);
+  background-blend-mode: var(--au-grain-mode);
   mix-blend-mode: var(--au-material-grain-blend, normal);
   opacity: var(--au-texture-grain-opacity);
 }

@@ -23,7 +23,7 @@
   border-radius: 0;
   background-color: var(--au-button-bg);
   color: var(--au-button-fg);
-  font-family: var(--au-font-family-ui);
+  font-family: var(--au-font-family-editorial);
   font-size: var(--au-button-font-size);
   font-weight: var(--au-font-weight-medium);
   line-height: 1;
@@ -92,6 +92,7 @@
 
 /* 实色面以明暗承担主次，悬停时才出现高光。 */
 .au-button--solid {
+  font-weight: var(--au-font-weight-bold);
   --au-button-bg: var(--au-color-action-bg);
   --au-button-fg: var(--au-color-action-text);
   --au-button-border: var(--au-button-bg);

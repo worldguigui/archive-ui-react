@@ -1,34 +1,38 @@
 /*
  * 字体 Token —— 四类字体角色。
- * 首版使用系统字体栈（中文宋体 + 英文衬线 + UI 无衬线 + 等宽数字），
+ * 首版使用系统字体栈（中文宋体 + 英文衬线 + UI 无衬线 + 衬线数字），
  * 自带字体文件属于后续计划（见 docs/design-system.md 字体章节）。
  *
  * 使用边界：衬线（display/editorial）用于有展示意义的文字；
- * 真正需要高效阅读与操作的内容（表单、按钮、密集数据）用 UI 无衬线。
+ * 真正需要高效阅读与操作的内容（表单、密集数据）用 UI 无衬线。
  */
 :root {
   --au-font-default-display:
-    'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif;
-  --au-font-default-editorial: Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif;
+    'Cormorant Garamond', 'Palatino Linotype', Georgia, 'Times New Roman', 'Songti SC', 'STSong',
+    'SimSun', 'Noto Serif CJK SC', serif;
+  --au-font-default-editorial:
+    Georgia, 'Times New Roman', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif;
   --au-font-default-ui:
     system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --au-font-default-numeric: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  --au-font-default-numeric: Georgia, 'Times New Roman', 'Songti SC', SimSun, serif;
 
   --au-font-size-display: 3rem;
   --au-font-size-heading: 1.75rem;
   --au-font-size-title: 1.25rem;
   --au-font-size-body: 0.9375rem;
-  --au-font-size-caption: 0.75rem;
+  --au-font-size-caption: 0.8125rem;
 
   --au-font-weight-regular: 400;
   --au-font-weight-medium: 500;
+  --au-font-family-mono: ui-monospace, Consolas, monospace;
+  --au-font-weight-semibold: 600;
   --au-font-weight-bold: 700;
 
   --au-letter-spacing-display: 0.035em;
-  --au-letter-spacing-heading: 0.045em;
+  --au-letter-spacing-heading: 0.065em;
   --au-letter-spacing-label: 0.1em;
 
-  --au-line-height-tight: 1.35;
+  --au-line-height-tight: 1.28;
   --au-line-height-normal: 1.6;
   --au-line-height-editorial: 1.85;
 }

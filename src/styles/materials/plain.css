@@ -1,14 +1,5 @@
-/*
- * plain 材质：哑光底材（强度等级 0-1，功能面板用）。
- * 视觉目标（plain 草案样品验收转正）：随环境变化的哑光底 + 纵深氛围渐变 +
- * 各向同性微颗粒，无方向性条纹；光影零响应（纯色表面不参与暗角）。
- *
- * 架构约定：材质类只写 custom properties（档位 × 响应系数），
- * 不写任何具体 CSS 属性 —— 具体属性由组件的图层槽位消费入口变量绘制，
- * 因此材质类与组件类之间不存在同特异性覆盖，与样式表顺序无关。
- */
 .au-material--plain {
-  --au-material-grain-blend: normal;
+  --au-material-grain-blend: overlay;
   --au-material-grain-size: auto;
   --au-material-grain-repeat: repeat;
   --au-material-grain-position: 0% 0%;

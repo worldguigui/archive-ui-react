@@ -10,10 +10,11 @@
  * 不写任何具体 CSS 属性 —— 本文件是唯一的绘制方，与样式表顺序无关。
  */
 .au-panel {
+  --au-surface-color: var(--au-color-bg-surface);
   position: relative;
   display: flex;
   flex-direction: column;
-  /* L1 Base：底色（主题层材质基色）+ 氛围子层（材质类可写，不缩放） */
+  /* L1 Base：底色（主题层材质基色）+ 氛围子层（材质类可写，独立缩放） */
   background-color: var(--au-material-base);
   background-image: var(--au-material-atmosphere-image, none);
   /* 隔离层叠上下文：::before 的混合模式只与面板自身底色合成，不外泄页面背景 */
@@ -26,7 +27,7 @@
 
 /* 纹理层：颗粒图源、显示形态（size/position/repeat）、混合模式与强度都来自入口变量，
    "暗部可感知，正文克制"；可平铺材质走默认值，整幅资产由材质类改写为 cover 单幅。
-   mix-blend-mode 与面板底色（及氛围层）合成 —— 不透明亮度图纹理依赖 multiply；
+   mix-blend-mode 与面板底色（及氛围层）合成 —— 胶片先校正中灰；
    normal 时等于普通半透明叠加，无副作用 */
 .au-panel::before {
   content: '';
@@ -36,7 +37,9 @@
   background-size: var(--au-material-grain-size, auto);
   background-position: var(--au-material-grain-position, 0% 0%);
   background-repeat: var(--au-material-grain-repeat, repeat);
-  background-blend-mode: var(--au-material-grain-blend, normal);
+
+  background-color: var(--au-grain-base);
+  background-blend-mode: var(--au-grain-mode);
   mix-blend-mode: var(--au-material-grain-blend, normal);
   opacity: var(--au-texture-grain-opacity);
   pointer-events: none;
@@ -64,7 +67,7 @@
 .au-panel__title {
   font-family: var(--au-font-family-display);
   font-size: var(--au-font-size-title);
-  font-weight: var(--au-font-weight-regular);
+  font-weight: var(--au-font-weight-semibold);
   line-height: var(--au-line-height-tight);
   letter-spacing: var(--au-letter-spacing-display);
   color: var(--au-color-text-primary);
@@ -79,13 +82,13 @@
   line-height: var(--au-line-height-editorial);
 }
 
-/* 底部：标注体（UI 无衬线 + 大字距），承担"记录编号"类的次要信息 */
+/* 底部：标注体（衬线 + 大字距），承担"记录编号"类的次要信息 */
 .au-panel__footer {
   position: relative;
   z-index: 1;
   padding: var(--au-space-sm) var(--au-space-lg);
   border-top: var(--au-border-width-hairline) solid var(--au-color-contour);
-  font-family: var(--au-font-family-ui);
+  font-family: var(--au-font-family-editorial);
   font-size: var(--au-font-size-caption);
   letter-spacing: var(--au-letter-spacing-heading);
   color: var(--au-color-text-secondary);

@@ -98,8 +98,8 @@ test('实色按钮的纸墨映射随主题反转，静态面板悬停保持原�
   const shadow = await panel.evaluate((el) => getComputedStyle(el).boxShadow);
   await panel.hover();
   await expect(panel).toHaveCSS('box-shadow', shadow);
-  await expect(button).toHaveCSS('background-color', 'rgb(232, 224, 209)');
-  await expect(button).toHaveCSS('color', 'rgb(17, 16, 15)');
+  await expect(button).toHaveCSS('background-color', 'rgb(239, 227, 203)');
+  await expect(button).toHaveCSS('color', 'rgb(46, 33, 23)');
   await page.getByRole('button', { name: '切换到亮色' }).click();
   await expect(button).toHaveCSS('background-color', 'rgb(41, 34, 30)');
   await expect(button).toHaveCSS('color', 'rgb(233, 226, 210)');

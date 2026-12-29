@@ -273,7 +273,7 @@
   border: var(--au-border-width-hairline) solid var(--au-color-keyline);
 }
 .au-table--striped tbody tr:nth-child(even) {
-  background: var(--au-color-ground);
+  background: var(--au-color-bg-elevated);
 }
 .au-table tr[data-interactive='true']:not([aria-disabled='true']):hover {
   background: var(--au-color-hover);
