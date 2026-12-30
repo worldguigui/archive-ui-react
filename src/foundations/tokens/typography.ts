@@ -1,20 +1,12 @@
-/**
- * 字体 Token —— 四类字体角色，与 src/foundations/tokens/typography.css 对应。
- * 首版使用系统字体栈，自带字体文件为后续计划。
- */
+/** 系统字体与 typography.css 的默认值保持一致。 */
+const systemFont = 'system-ui, sans-serif';
 export const typography = {
   fontFamily: {
-    /** 展示衬线：大标题、章节名称 */
-    display:
-      "'Cormorant Garamond', 'Palatino Linotype', Georgia, 'Times New Roman', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif",
-    /** 编辑衬线：正文、故事性内容 */
-    editorial:
-      "Georgia, 'Times New Roman', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif",
-    /** UI 无衬线：表单、密集信息 */
-    ui: "system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
-    /** 衬线数字：编号、时间、统计 */
-    mono: 'ui-monospace, Consolas, monospace',
-    numeric: "Georgia, 'Times New Roman', 'Songti SC', SimSun, serif",
+    display: systemFont,
+    editorial: systemFont,
+    ui: systemFont,
+    numeric: systemFont,
+    mono: 'ui-monospace, monospace',
   },
   fontSize: {
     display: '3rem',

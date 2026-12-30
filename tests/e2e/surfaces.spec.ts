@@ -159,3 +159,15 @@ test('局部底色、环境光、暗角与总光照独立响应', async ({ page 
   });
   expect(await sample.screenshot()).toEqual(base);
 });
+
+test('默认排版使用系统字体，宿主可统一覆盖', async ({ page }) => {
+  await page.goto('/surfaces');
+  const selectors = ['.au-typography--heading', '.au-typography--numeric', '.au-button'];
+  for (const selector of selectors) {
+    await expect(page.locator(selector).first()).toHaveCSS('font-family', 'system-ui, sans-serif');
+  }
+  await page.addStyleTag({ content: ':root { --au-font-family: monospace; }' });
+  for (const selector of selectors) {
+    await expect(page.locator(selector).first()).toHaveCSS('font-family', 'monospace');
+  }
+});

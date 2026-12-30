@@ -1,20 +1,11 @@
-/*
- * 字体 Token —— 四类字体角色。
- * 首版使用系统字体栈（中文宋体 + 英文衬线 + UI 无衬线 + 衬线数字），
- * 自带字体文件属于后续计划（见 docs/design-system.md 字体章节）。
- *
- * 使用边界：衬线（display/editorial）用于有展示意义的文字；
- * 真正需要高效阅读与操作的内容（表单、密集数据）用 UI 无衬线。
- */
+/* 宿主可在 :root 设置 --au-font-family，或单独覆盖各角色。 */
 :root {
-  --au-font-default-display:
-    'Cormorant Garamond', 'Palatino Linotype', Georgia, 'Times New Roman', 'Songti SC', 'STSong',
-    'SimSun', 'Noto Serif CJK SC', serif;
-  --au-font-default-editorial:
-    Georgia, 'Times New Roman', 'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', serif;
-  --au-font-default-ui:
-    system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --au-font-default-numeric: Georgia, 'Times New Roman', 'Songti SC', SimSun, serif;
+  --au-font-family: system-ui, sans-serif;
+  --au-font-family-mono: ui-monospace, monospace;
+  --au-font-default-display: var(--au-font-family);
+  --au-font-default-editorial: var(--au-font-family);
+  --au-font-default-ui: var(--au-font-family);
+  --au-font-default-numeric: var(--au-font-family);
 
   --au-font-size-display: 3rem;
   --au-font-size-heading: 1.75rem;
@@ -24,7 +15,6 @@
 
   --au-font-weight-regular: 400;
   --au-font-weight-medium: 500;
-  --au-font-family-mono: ui-monospace, Consolas, monospace;
   --au-font-weight-semibold: 600;
   --au-font-weight-bold: 700;
 
@@ -45,20 +35,20 @@
   --au-font-family-numeric: var(--au-font-default-numeric);
 }
 [data-au-font='2'] {
-  --au-font-family-display: 'Baskerville', 'Times New Roman', 'STKaiti', 'KaiTi', serif;
-  --au-font-family-editorial: 'Palatino Linotype', 'STKaiti', 'KaiTi', serif;
-  --au-font-family-ui: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --au-font-family-numeric: 'Consolas', monospace;
+  --au-font-family-display: serif;
+  --au-font-family-editorial: serif;
+  --au-font-family-ui: system-ui;
+  --au-font-family-numeric: monospace;
 }
 [data-au-font='3'] {
-  --au-font-family-display: Georgia, 'FangSong', 'STFangsong', serif;
-  --au-font-family-editorial: 'Times New Roman', 'FangSong', 'STFangsong', serif;
-  --au-font-family-ui: Arial, 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
-  --au-font-family-numeric: 'Courier New', monospace;
+  --au-font-family-display: serif;
+  --au-font-family-editorial: system-ui;
+  --au-font-family-ui: sans-serif;
+  --au-font-family-numeric: monospace;
 }
 [data-au-font='4'] {
-  --au-font-family-display: 'Gill Sans', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --au-font-family-editorial: 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --au-font-family-ui: 'Trebuchet MS', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --au-font-family-numeric: 'Cascadia Mono', 'Consolas', monospace;
+  --au-font-family-display: sans-serif;
+  --au-font-family-editorial: sans-serif;
+  --au-font-family-ui: sans-serif;
+  --au-font-family-numeric: monospace;
 }
